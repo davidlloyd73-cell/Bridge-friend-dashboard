@@ -106,4 +106,36 @@ export const CONFIG = {
   SESSION: {
     NIGHT_ENDS_AT_HOUR: 5,
   },
+
+  // ---------------------------------------------------------------------------
+  // THE BRIDGE PROBLEMS' ANSWER LOG (spaced repetition on the hub page).
+  //
+  // Every answered problem is posted to a second Google Form, which drops it
+  // into its own tab of the same spreadsheet; the hub reads that tab back with
+  // the API key above. README.md ("Spaced repetition") has the step-by-step for
+  // making the Form and finding these values.
+  //
+  //   • FORM_ID — the long id in the Form's PUBLIC address:
+  //       https://docs.google.com/forms/d/e/THIS_PART/viewform
+  //   • ENTRY   — one "entry.123456789" id per question, in the Form's order.
+  //   • RANGE   — the responses tab and its nine columns (A = Google's own
+  //               Timestamp, then the eight questions).
+  //
+  // LEAVE FORM_ID EMPTY and the problems still work: answers are then kept on
+  // each device only, and the page says so.
+  // ---------------------------------------------------------------------------
+  PUZZLE_LOG: {
+    FORM_ID: "",
+    ENTRY: {
+      player: "",   // 1. Player
+      at: "",       // 2. Answered at
+      rule: "",     // 3. Rule
+      type: "",     // 4. Type
+      seed: "",     // 5. Seed
+      correct: "",  // 6. Correct
+      answer: "",   // 7. Answer
+      secs: "",     // 8. Seconds
+    },
+    RANGE: "Puzzle log!A:I",
+  },
 };

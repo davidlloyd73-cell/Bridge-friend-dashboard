@@ -111,6 +111,9 @@ Open that URL — the dashboard is live. 🎉
 | `styles.css` | Dashboard styling. Imports `tokens.css`; declares no colours of its own. |
 | `bridge-puzzle.js` | The hub's **Bridge problem** window: deals a random hand and works out the answer from Andrew Robson's flip chart (cards 1–17, 19–26, plus the Conventions flipper's Losing Trick Count, Stayman, Weak Twos, Transfers and Coping with Intervention pages). House agreements: Acol 12–14 1NT, **Three Weak Twos** (so 20–22 unbalanced opens one of a suit; card 18's strong twos aren't used), **transfers** over 1NT/2NT, card 3's points line for raises, LTC for opener after a raise. Bidding, defence (leads, 2nd/3rd/4th hand, covering) and declarer "which card first?" problems. Hands the chart doesn't clearly settle are thrown away and re-dealt. Also signalling (card 26) and a doubled-scoring quiz (card 13). From Robson's book *Bridge: A Pack of Do's and Don'ts* (one tip per playing card): **Tip 2♣** (balanced or unbalanced? quiz, and opener's planned rebid — no-trumps with a balanced 15–16, a second suit with five-four, repeat a six-card suit) and **Tip 3♣** (higher ranking of two equal-length suits, except 1♥ with four-four in the majors). Pure logic, no page code. |
 | `puzzle-ui.js` / `puzzle.css` | Draws that window: auction grid (N E S W, dealer and "You" marked), your hand by suit, a bidding box with only legal bids or clickable cards, then right/wrong with the reason and **Next problem**. `hub.html?p=<number>` reopens a problem by its number. |
+| `srs.js` | **Spaced repetition** for the bridge problems: the Leitner ladder, replaying a player's log into a schedule, choosing the next problem, and dealing a hand for a chosen rule. Pure logic, no page code. See "Spaced repetition" below. |
+| `puzzle-log.js` | The answer log behind it: queues every answer on the device, posts it to a Google Form, reads the Form's tab back, and drops a queued row only once it has been read back. |
+| `scripts/test_srs.mjs` / `scripts/test_puzzle_ui.mjs` | Tests for the scheduling and the log, and a run of the whole problem window against a stand-in page (two players, two devices, offline). Run both with `node` after changing either file. |
 | `scripts/test_puzzle.mjs` | Tests for the problems: the flip chart's own examples plus 20,000 generated problems. Run `node scripts/test_puzzle.mjs` after changing a rule. |
 | `nightcheck.js` | **Tonight's check** at the top of the Tonight tab: slips in the current session's entries, so they can be fixed while everyone's still at the table. "Fix" (changes the scores): a missing or doubled entry, a mistyped hand number (with a suggested correction, e.g. 696 → 896), or points that don't pair up (partners score the same; only one side scores). "Check": partners disagree on the contract or tricks. Hands still being entered (last entry under 4 minutes ago) are left alone; the panel disappears 18 hours after the session. A new "Fix" pops up a notice too. |
 | `art/` | Cartoon artwork made for this site with OpenAI's image model (21 Nov 2026): the Bridge page banner (`banner-*.webp`, a painting of the four players made from a photo of them, hidden inside the hub's window), the Kibitzer owl badge on the hub's Bridge problem box (`kibitzer-256.webp`), and the trophy shown on the Race page when a round is won (`trophy-512.webp`). Originals are in David's Downloads. |
@@ -234,9 +237,11 @@ change anything, bump that value **everywhere** — each of those is a separate
 fetch, so bumping only the `<script>` tags would leave browsers running a cached
 `data.js` (where most of the logic lives) or a cached `tokens.css` (where every
 colour lives). The hub (`hub.html`) uses the same value on its own files, and
-both `index.html` and `hub.html` load `switch.css` with it. Thirty-two places in
-total, counting `hub.html`'s `puzzle.css` and `puzzle-ui.js` and that file's
-import of `bridge-puzzle.js`; grep for the current value to find them.
+both `index.html` and `hub.html` load `switch.css` with it. About forty places in
+total, counting `hub.html`'s `puzzle.css` and `puzzle-ui.js`, that file's imports
+of `bridge-puzzle.js`, `config.js`, `srs.js` and `puzzle-log.js`, and the one in
+`scripts/test_puzzle_ui.mjs`; grep for the current value to find them all
+(`grep -rhoE "\?v=[0-9a-z]+" . --exclude-dir=.git | sort | uniq -c`).
 
 ### Player colours
 David = **blue**, Vivienne = **green**, Hamish = **orange**, Caroline =
@@ -244,6 +249,118 @@ David = **blue**, Vivienne = **green**, Hamish = **orange**, Caroline =
 `tokens.css` (`--c-david` … `--c-unknown`) **and** the matching hex values in the
 `COLORS` object near the top of `data.js` — Chart.js draws to canvas and cannot
 read a CSS custom property, so those two lists are kept in step by hand.
+
+---
+
+## 🧠 Spaced repetition for the bridge problems
+
+The hub's Bridge problem box remembers what each of you finds hard and brings
+it back at growing intervals.
+
+**How it works**
+
+- The first time on a device it asks who is playing (David, Vivienne, Hamish or
+  Caroline) and remembers. "Change" next to "Playing as …" switches player.
+  There are no passwords.
+- What is being learnt is a **rule**: the line under each explanation, such as
+  "Card 9 · Overcalling suits (SQOT)". A review is a freshly dealt hand that
+  tests the rule, not the same hand again.
+- Each rule climbs a ladder: back in the same sitting, then after **1, 3, 7, 16,
+  35 and 90 days**. A right answer when the rule is due moves it up a step. A
+  wrong answer sends it back to the bottom, and it returns after three to five
+  other problems. A right answer before a rule is due counts in the score but
+  doesn't move it, so a rule can't be rushed up the ladder in one evening.
+- The next problem is chosen in this order: a rule missed earlier in the
+  sitting; rules that are due, most overdue first; the exact hand you last got
+  wrong, once, on a later day; a rule you have never met (at most five new ones
+  a day); and if nothing is due, your weakest rule.
+- "Due today · New · Learnt" sits above the problem ("learnt" is step 4, the
+  16-day interval, or higher). **My progress** and **The four of us** are under it.
+- A day runs from 4am to 4am, so a problem after midnight belongs to the evening.
+- `hub.html?p=4821` still opens problem 4821 exactly, and answering it counts.
+  Hands dealt for a chosen rule have seven-digit numbers and show their type,
+  e.g. "Problem 3141592 (ltc)"; reopen one with `hub.html?p=3141592&t=ltc`.
+
+To tune it, edit the constants at the top of `srs.js` (`LADDER_DAYS`,
+`LEARNT_STEP`, `NEW_PER_DAY`, `REQUEUE_GAP`).
+
+**Where the answers are kept**
+
+Every answer is one row: when, who, the rule, the problem type and number,
+right or wrong, the answer given and the seconds taken. A player's schedule is
+rebuilt from those rows every time, so the log is the only record.
+
+Until the Form below exists, rows are kept **on each device only** and the page
+says so. Once `PUZZLE_LOG` in `config.js` is filled in, each row is also posted
+to a Google Form and read back from its tab of the scores spreadsheet, so a
+player's schedule follows them from phone to laptop and the group table covers
+everyone. Rows already saved on a device are sent up the first time it loads
+after that.
+
+A web page cannot be told whether a post to a Google Form arrived. So each row
+is queued on the device first, and leaves the queue only when it turns up in a
+later read of the sheet; until then it is posted again every so often. The sheet
+may therefore collect the odd duplicate row, which the page ignores. Problems
+never wait for the network: offline, the page works from the queue and the last
+copy of the sheet it read.
+
+Like the scores, this tab can be read by anyone with the sheet link, and anyone
+with the Form link could post rows to it.
+
+**Setting up the Form (once, by hand)**
+
+1. Go to <https://forms.google.com> and start a **Blank form**. Title it
+   `Bridge puzzle log`.
+2. Open **Settings**. Under *Responses*: "Collect email addresses" → **Do not
+   collect**; "Limit to 1 response" → **off**. Make sure the form does not
+   require signing in.
+3. Add **eight questions**, each of type **Short answer**, none marked
+   Required, with exactly these titles in this order:
+   1. `Player`
+   2. `Answered at`
+   3. `Rule`
+   4. `Type`
+   5. `Seed`
+   6. `Correct`
+   7. `Answer`
+   8. `Seconds`
+4. Open the form's **Responses** tab → **Link to Sheets** → **Select existing
+   spreadsheet** → choose the bridge scores spreadsheet. Google adds a new tab
+   (named something like "Form responses 2") with the columns `Timestamp`,
+   `Player`, `Answered at`, … `Seconds`. Leave row 1 as it is.
+5. **Rename that tab** to `Puzzle log` (double-click the tab's name at the
+   bottom of the sheet). If you prefer another name, put it in `RANGE` instead.
+6. **Publish** the form (the button top right) so that anyone with the link can
+   respond, and copy its link without shortening it. It looks like
+   `https://docs.google.com/forms/d/e/1FAIpQLS…long…/viewform`. The part between
+   `/e/` and `/viewform` is the **FORM_ID**.
+7. Find the eight **entry ids**: in the form editor click the three dots (⋮) →
+   **Pre-fill form** (older forms: "Get pre-filled link"). Type `1` in the
+   first box, `2` in the second, and so on to `8`, click **Get link**, then
+   **Copy link**, and paste it somewhere you can read it. It ends like
+   `…&entry.1234567890=1&entry.987654321=2&…`. The id whose value is `1` is
+   Player, `2` is Answered at, and so on.
+8. Put them in `config.js`:
+
+   ```js
+   PUZZLE_LOG: {
+     FORM_ID: "1FAIpQLS…",
+     ENTRY: {
+       player: "entry.1234567890",
+       at: "entry.987654321",
+       rule: "entry.…", type: "entry.…", seed: "entry.…",
+       correct: "entry.…", answer: "entry.…", secs: "entry.…",
+     },
+     RANGE: "Puzzle log!A:I",
+   },
+   ```
+
+   Then bump the `?v=` value everywhere (see Cache-busting) and push.
+9. Check it: answer one problem on the live hub page. Within a few seconds a
+   row should appear in the `Puzzle log` tab, and after about twenty seconds (or
+   on the next load) the "1 answer waiting to reach the shared log" note should
+   go. If the note never goes, the row is not being read back: check the tab
+   name in `RANGE` and that the eight column headings match the titles above.
 
 ---
 
