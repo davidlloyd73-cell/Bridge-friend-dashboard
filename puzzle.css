@@ -111,3 +111,37 @@ html.pz-noscroll { overflow: hidden; }
   .win-puzzle.is-popped { animation: pz-pop .16s ease-out; }
   @keyframes pz-pop { from { transform: scale(.96); opacity: .6; } to { transform: none; opacity: 1; } }
 }
+
+/* Spaced repetition: who is playing, the counts, and the progress panels. */
+.pz-bar { margin: 0 0 8px; }
+.pz-bar:empty { display: none; }
+.pz-playing { margin: 0; font-size: .9rem; color: var(--ink-soft); }
+.pz-playing strong { color: var(--ink); }
+.pz-link { font: inherit; color: var(--teal); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+.pz-link:focus-visible, .pz-who-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pz-counts { margin: 2px 0 0; font: 600 .85rem var(--font-mono); color: var(--gold); }
+.pz-note { margin: 2px 0 0; font-size: .78rem; }
+.pz-reason { margin: 0 0 6px; font: 600 .72rem var(--font-body); color: var(--teal); text-transform: uppercase; letter-spacing: .05em; }
+.pz-back { margin: 0 0 8px; font-weight: 600; color: var(--ink); }
+
+.pz-who-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 360px; margin: 8px 0; }
+.pz-who-btn { font: 600 1.05rem var(--font-body); min-height: 52px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--navy-700); color: var(--ink); cursor: pointer; }
+.pz-who-btn:hover { border-color: var(--teal); }
+
+.pz-panels { margin-top: 12px; display: grid; gap: 6px; }
+.pz-panels[hidden] { display: none; }
+.pz-panel { border-top: 1px solid var(--line); padding-top: 6px; }
+.pz-panel summary { cursor: pointer; font: 600 .9rem var(--font-body); color: var(--ink-soft); min-height: 32px; display: flex; align-items: center; gap: 6px; }
+.pz-panel summary::before { content: "▸"; color: var(--gold); }
+.pz-panel[open] summary::before { content: "▾"; }
+.pz-panel summary::-webkit-details-marker { display: none; }
+.pz-panel-body { padding: 4px 0 6px; }
+.pz-table-wrap { overflow-x: auto; }
+.pz-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.pz-table th { text-align: left; font: 600 .7rem var(--font-body); color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+  padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.pz-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+.pz-table td:first-child { color: var(--ink); }
+.pz-table td:not(:first-child) { white-space: nowrap; font-family: var(--font-mono); }
+.win-puzzle.is-popped .pz-bar, .win-puzzle.is-popped .pz-panels { font-size: 1.1rem; }
