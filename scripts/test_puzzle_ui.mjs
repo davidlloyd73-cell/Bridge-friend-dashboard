@@ -71,7 +71,7 @@ async function device({ storage = fakeStorage(), search = "", config = null, fet
   globalThis.fetch = fetchFn;
   // A fresh copy of the modules each time, so each device has its own state.
   const tag = `ui${++importCount}`;
-  const cfgMod = await import(`../config.js?v=20261128a`);
+  const cfgMod = await import(`../config.js?v=20261128b`);
   const saved = cfgMod.CONFIG.PUZZLE_LOG, savedSheet = cfgMod.CONFIG.SHEET_ID;
   if (config) { cfgMod.CONFIG.PUZZLE_LOG = config.PUZZLE_LOG; cfgMod.CONFIG.SHEET_ID = config.SHEET_ID; }
   const ui = await import(`../puzzle-ui.js?${tag}`);
