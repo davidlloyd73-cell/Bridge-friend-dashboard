@@ -147,3 +147,18 @@ html.pz-noscroll { overflow: hidden; }
 .pz-table td:not(:first-child):not(:last-child) { white-space: nowrap; }
 .pz-table td:last-child { min-width: 6.5em; }
 .win-puzzle.is-popped .pz-bar, .win-puzzle.is-popped .pz-panels { font-size: 1.1rem; }
+
+/* Phone width: the progress tables must shrink with the window, not widen the page. */
+.pz-panels { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.pz-panel, .pz-panel-body, .pz-table-wrap { min-width: 0; max-width: 100%; }
+.pz-table td:first-child { overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .win-puzzle .win-head { flex-wrap: wrap; align-items: center; }
+  .win-puzzle .win-head .win-links { order: 3; flex-basis: 100%; }
+  .pz-table { font-size: .76rem; }
+  .pz-table th, .pz-table td { padding-right: 6px; }
+}
+/* Popped out on a big screen: the bar and panels grow with the problem. */
+@media (min-width: 760px) {
+  .win-puzzle.is-popped .pz-bar, .win-puzzle.is-popped .pz-panels { zoom: 1.3; }
+}
