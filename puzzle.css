@@ -151,12 +151,15 @@ html.pz-noscroll { overflow: hidden; }
 /* Phone width: the progress tables must shrink with the window, not widen the page. */
 .pz-panels { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .pz-panel, .pz-panel-body, .pz-table-wrap { min-width: 0; max-width: 100%; }
-.pz-table td:first-child { overflow-wrap: anywhere; }
+.pz-table td:first-child { overflow-wrap: break-word; }
 @media (max-width: 520px) {
   .win-puzzle .win-head { flex-wrap: wrap; align-items: center; }
   .win-puzzle .win-head .win-links { order: 3; flex-basis: 100%; }
   .pz-table { font-size: .76rem; }
-  .pz-table th, .pz-table td { padding-right: 6px; }
+  .pz-table th, .pz-table td { padding-right: 5px; }
+  .pz-table th { white-space: normal; letter-spacing: 0; }
+  .pz-table td:not(:first-child):not(:last-child) { white-space: normal; }
+  .pz-table td:last-child { font-family: var(--font-body); min-width: 5em; overflow-wrap: anywhere; }
 }
 /* Popped out on a big screen: the bar and panels grow with the problem. */
 @media (min-width: 760px) {
