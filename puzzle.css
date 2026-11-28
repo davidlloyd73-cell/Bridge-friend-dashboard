@@ -143,5 +143,7 @@ html.pz-noscroll { overflow: hidden; }
   padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .pz-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
 .pz-table td:first-child { color: var(--ink); }
-.pz-table td:not(:first-child) { white-space: nowrap; font-family: var(--font-mono); }
+.pz-table td:not(:first-child) { font-family: var(--font-mono); }
+.pz-table td:not(:first-child):not(:last-child) { white-space: nowrap; }
+.pz-table td:last-child { min-width: 6.5em; }
 .win-puzzle.is-popped .pz-bar, .win-puzzle.is-popped .pz-panels { font-size: 1.1rem; }
