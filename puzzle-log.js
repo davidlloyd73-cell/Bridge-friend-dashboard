@@ -19,7 +19,7 @@
 // Storage and fetch are passed in, so this runs in Node for the tests.
 // =============================================================================
 
-import { mergeRows, parseSheetRows, rowKey, cleanRow } from "./srs.js?v=20261129b";
+import { mergeRows, parseSheetRows, rowKey, cleanRow } from "./srs.js?v=20261129c";
 
 const K_QUEUE = "bridgePuzzleQueue";
 const K_CACHE = "bridgePuzzleLogCache";
