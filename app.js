@@ -5,16 +5,16 @@
 // Fetch/parse/compute logic lives in data.js (shared with race.js).
 // =============================================================================
 
-import { celebrate } from "./celebrations.js?v=20261128c";
-import { buildRecap, nightLines } from "./recap.js?v=20261128c";
-import { initCommentator } from "./commentator.js?v=20261128c";
-import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261128c";
-import { CONFIG } from "./config.js?v=20261128c";
+import { celebrate } from "./celebrations.js?v=20261129a";
+import { buildRecap, nightLines } from "./recap.js?v=20261129a";
+import { initCommentator } from "./commentator.js?v=20261129a";
+import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261129a";
+import { CONFIG } from "./config.js?v=20261129a";
 import {
   PLAYERS, COLORS, colorHex, COL, fmtNum, fmtDate, fmtClock, escapeHtml,
   fetchRows, buildModel, parseUKDate,
   ROUND, ROUND_START, verifyRound,
-} from "./data.js?v=20261128c";
+} from "./data.js?v=20261129a";
 
 // ---- Polling / backoff state ----
 let pollTimer = null;
@@ -1594,4 +1594,4 @@ if (typeof document !== "undefined") {
 
 // Exported for unit testing (no effect in the browser). Re-exported from
 // data.js, which is now the single source of truth for parsing/computing.
-export { buildModel, parseUKDate } from "./data.js?v=20261128c";
+export { buildModel, parseUKDate } from "./data.js?v=20261129a";
