@@ -126,4 +126,83 @@
   showWeather();
   showTube();
   setInterval(showTube, 5 * 60 * 1000);
+
+  // ---- Recipe of the day (recipe.json, from scripts/fetch_recipe.py) --------
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // Older browsers, and pages not served over https.
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(new Error("copy refused")); }
+      catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  function recipe(r) {
+    var box = document.getElementById("recipe");
+    if (!box) return;
+    box.textContent = "";
+    if (!r || !r.name || !r.ingredients || !r.ingredients.length) {
+      box.appendChild(el("p", "muted", "No recipe today. Try again later."));
+      return;
+    }
+    var meta = document.getElementById("recipe-meta");
+    if (meta) meta.textContent = r.category || "";
+
+    var link = function (cls, text) {
+      var a = el("a", cls, text);
+      a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+      return a;
+    };
+    if (r.image) {
+      var pic = link("recipe-pic");
+      var img = document.createElement("img");
+      img.src = r.image; img.alt = r.name; img.loading = "lazy";
+      img.onerror = function () { pic.remove(); };
+      pic.appendChild(img);
+      box.appendChild(pic);
+    }
+    box.appendChild(el("h3", "recipe-name")).appendChild(link(null, r.name));
+
+    var head = el("div", "recipe-row");
+    head.appendChild(el("h4", "sub", "Ingredients"));
+    var btn = el("button", "recipe-copy", "Copy list");
+    btn.type = "button";
+    var said = el("span", "recipe-said");
+    said.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", function () {
+      var text = r.name + "\n" + r.ingredients.map(function (x) { return "- " + x; }).join("\n");
+      copyText(text).then(
+        function () { said.textContent = "Copied"; btn.textContent = "✓ Copied"; },
+        function () { said.textContent = "Couldn't copy. Press and hold the list instead."; }
+      ).then(function () { setTimeout(function () { btn.textContent = "Copy list"; said.textContent = ""; }, 2500); });
+    });
+    head.appendChild(btn);
+    box.appendChild(head);
+    box.appendChild(said);
+    var ul = el("ul", "recipe-ings");
+    r.ingredients.forEach(function (x) { ul.appendChild(el("li", null, x)); });
+    box.appendChild(ul);
+
+    if (r.outline && r.outline.length) {
+      box.appendChild(el("h4", "sub", "Method in brief"));
+      var ol = el("ol", "recipe-steps");
+      r.outline.forEach(function (x) { ol.appendChild(el("li", null, x)); });
+      box.appendChild(ol);
+      box.appendChild(el("p", "recipe-note", "Our own short summary. The full method, in his words, is on his site."));
+    }
+    box.appendChild(link("recipe-go", (r.outline && r.outline.length ? "Full method" : "Cook it: the method") + " on " + (r.source || "his site") + " →"));
+    box.appendChild(el("p", "recipe-note", "Recipe by Ottolenghi. A new one each day."));
+  }
+
+  fetch("recipe.json?t=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(recipe)
+    .catch(function () { recipe(null); });
 })();
