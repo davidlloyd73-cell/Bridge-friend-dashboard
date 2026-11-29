@@ -1,0 +1,34 @@
+name: Tests
+
+# Runs the checks on every change, so a new feature can't quietly break an old one.
+on:
+  push:
+    branches: [main]
+    # The news robot commits these every few hours; no code changes with them.
+    paths-ignore: ["news.json", "recipe.json"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bridge problems (the deals and their rules)
+        run: node scripts/test_puzzle.mjs
+      - name: Spaced repetition
+        run: node scripts/test_srs.mjs
+      - name: Problem box on the hub
+        run: node scripts/test_puzzle_ui.mjs
+      - name: Every script parses
+        run: for f in *.js; do node --check "$f" || exit 1; done
+      - name: Data files are valid
+        run: python3 -c "import json; [json.load(open(f)) for f in ('news.json','recipe.json','recipe-outlines.json','manifest.webmanifest')]"
+      - name: One site version everywhere
+        run: python3 scripts/bump_version.py --check
