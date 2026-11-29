@@ -125,16 +125,16 @@ export const CONFIG = {
   // each device only, and the page says so.
   // ---------------------------------------------------------------------------
   PUZZLE_LOG: {
-    FORM_ID: "",
+    FORM_ID: "1FAIpQLScaFKvmfOtmC_Uvu2XpQf87wFw6ExzzGKOCpSjkOF8JR5w-Nw",
     ENTRY: {
-      player: "",   // 1. Player
-      at: "",       // 2. Answered at
-      rule: "",     // 3. Rule
-      type: "",     // 4. Type
-      seed: "",     // 5. Seed
-      correct: "",  // 6. Correct
-      answer: "",   // 7. Answer
-      secs: "",     // 8. Seconds
+      player: "entry.1386943146",   // 1. Player
+      at: "entry.1434688897",       // 2. Answered at
+      rule: "entry.565252532",      // 3. Rule
+      type: "entry.1939086238",     // 4. Type
+      seed: "entry.1373635053",     // 5. Seed
+      correct: "entry.976740897",   // 6. Correct
+      answer: "entry.1928100596",   // 7. Answer
+      secs: "entry.559831364",      // 8. Seconds
     },
     RANGE: "Puzzle log!A:I",
   },
