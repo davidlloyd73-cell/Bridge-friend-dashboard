@@ -73,7 +73,10 @@ async function device({ storage = fakeStorage(), search = "", config = null, fet
   const tag = `ui${++importCount}`;
   const cfgMod = await import(`../config.js?v=20261129a`);
   const saved = cfgMod.CONFIG.PUZZLE_LOG, savedSheet = cfgMod.CONFIG.SHEET_ID;
-  if (config) { cfgMod.CONFIG.PUZZLE_LOG = config.PUZZLE_LOG; cfgMod.CONFIG.SHEET_ID = config.SHEET_ID; }
+  // Never the real Form: a device is local-only unless the test hands it a
+  // pretend log, whatever config.js says.
+  cfgMod.CONFIG.PUZZLE_LOG = config ? config.PUZZLE_LOG : { FORM_ID: "", ENTRY: {}, RANGE: "" };
+  if (config) cfgMod.CONFIG.SHEET_ID = config.SHEET_ID;
   const ui = await import(`../puzzle-ui.js?${tag}`);
   ui.initPuzzle(host, meta);
   cfgMod.CONFIG.PUZZLE_LOG = saved; cfgMod.CONFIG.SHEET_ID = savedSheet;
