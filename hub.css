@@ -88,3 +88,6 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-ra
 .recipe-go { display: inline-block; margin-top: 12px; font: 600 .92rem var(--font-body); padding: 9px 16px; border-radius: 999px;
   border: 1px solid var(--teal); color: var(--teal); text-decoration: none; }
 .recipe-go:hover { background: var(--navy-700); }
+/* The recipe box is tall: on wide screens let it run down two rows so the
+   windows beside it stack instead of leaving a gap. */
+@media (min-width: 760px) { .win-recipe { grid-row: span 2; } }
