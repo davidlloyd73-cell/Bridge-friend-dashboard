@@ -12,3 +12,6 @@ Thumbs.db
 
 # Note: config.js is intentionally committed — it holds the (low-sensitivity,
 # Sheets-only) API key needed for the static site to read public scores.
+
+# Python leftovers
+__pycache__/

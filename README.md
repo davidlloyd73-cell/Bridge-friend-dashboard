@@ -231,18 +231,26 @@ if the round's first session isn't the date you configured.
 
 ### ♻️ Cache-busting
 
-Both HTML files load their scripts with a `?v=` query, `app.js`/`race.js`/`data.js`
-carry the **same** query on their `./data.js` and `./config.js` imports, and
-`styles.css`/`race.css` carry it on their `@import` of `tokens.css`. When you
-change anything, bump that value **everywhere** — each of those is a separate
-fetch, so bumping only the `<script>` tags would leave browsers running a cached
-`data.js` (where most of the logic lives) or a cached `tokens.css` (where every
-colour lives). The hub (`hub.html`) uses the same value on its own files, and
-both `index.html` and `hub.html` load `switch.css` with it. About forty places in
-total, counting `hub.html`'s `puzzle.css` and `puzzle-ui.js`, that file's imports
-of `bridge-puzzle.js`, `config.js`, `srs.js` and `puzzle-log.js`, and the one in
-`scripts/test_puzzle_ui.mjs`; grep for the current value to find them all
-(`grep -rhoE "\?v=[0-9a-z]+" . --exclude-dir=.git | sort | uniq -c`).
+Every script, stylesheet and import carries the same `?v=` value (the site
+version, e.g. `20261129d`), so browsers fetch fresh copies after a change. When
+you change anything, move them all on together with one command:
+
+```
+python3 scripts/bump_version.py
+```
+
+It picks today's date plus a letter and rewrites every reference (about forty,
+across the HTML, CSS, JS and one test). Never edit them by hand: a single one
+left behind leaves browsers running an old file. `python3
+scripts/bump_version.py --check` confirms they all agree, and the automatic
+tests run that check on every change.
+
+### ✅ Automatic tests
+
+`.github/workflows/tests.yml` runs on every push and pull request: the three
+test files in `scripts/`, a syntax check of every script, a check that the data
+files are valid, and the site-version check above. A red cross on GitHub means
+something broke; nothing is blocked, it is a warning to look.
 
 ### Player colours
 David = **blue**, Vivienne = **green**, Hamish = **orange**, Caroline =
