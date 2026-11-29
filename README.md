@@ -114,6 +114,9 @@ Open that URL — the dashboard is live. 🎉
 | `srs.js` | **Spaced repetition** for the bridge problems: the Leitner ladder, replaying a player's log into a schedule, choosing the next problem, and dealing a hand for a chosen rule. Pure logic, no page code. See "Spaced repetition" below. |
 | `puzzle-log.js` | The answer log behind it: queues every answer on the device, posts it to a Google Form, reads the Form's tab back, and drops a queued row only once it has been read back. |
 | `scripts/test_srs.mjs` / `scripts/test_puzzle_ui.mjs` | Tests for the scheduling and the log, and a run of the whole problem window against a stand-in page (two players, two devices, offline). Run both with `node` after changing either file. |
+| `scripts/test_scoreboard.mjs` | Smoke test for the scoreboard: feeds it a small known set of hands through a stand-in page and Sheet, and checks it starts, adds up correctly and draws every section. |
+| `scripts/bump_version.py` | Moves the site version (`?v=`) on everywhere in one go. |
+| `scripts/backup_sheets.py` | Weekly private backup of the scores and the puzzle answers to `~/Bridge-backups` (see Backups). |
 | `scripts/test_puzzle.mjs` | Tests for the problems: the flip chart's own examples plus 20,000 generated problems. Run `node scripts/test_puzzle.mjs` after changing a rule. |
 | `scripts/fetch_recipe.py` / `recipe.json` / `recipe-outlines.json` | The hub's **Ottolenghi today** window. Once a day the news Action picks one recipe from ottolenghi.co.uk (the same one all day) and saves its title, picture address, category and ingredients list to `recipe.json`, with a link to his page for the method. **His method and introduction are not copied: they are his copyright.** `recipe-outlines.json` holds short outlines of the method written in our own words for some recipes (keyed by the last part of the recipe's address); on even days the pick comes from those, on odd days from the whole site (about 650). To add an outline, read the recipe, write three to five short steps in your own words, and add it to that file. The "Copy list" button copies the ingredients for a shopping list. |
 | `nightcheck.js` | **Tonight's check** at the top of the Tonight tab: slips in the current session's entries, so they can be fixed while everyone's still at the table. "Fix" (changes the scores): a missing or doubled entry, a mistyped hand number (with a suggested correction, e.g. 696 → 896), or points that don't pair up (partners score the same; only one side scores). "Check": partners disagree on the contract or tricks. Hands still being entered (last entry under 4 minutes ago) are left alone; the panel disappears 18 hours after the session. A new "Fix" pops up a notice too. |
@@ -247,8 +250,8 @@ tests run that check on every change.
 
 ### ✅ Automatic tests
 
-`.github/workflows/tests.yml` runs on every push and pull request: the three
-test files in `scripts/`, a syntax check of every script, a check that the data
+`.github/workflows/tests.yml` runs on every push and pull request: the four
+test files in `scripts/` (including the scoreboard smoke test), a syntax check of every script, a check that the data
 files are valid, and the site-version check above. A red cross on GitHub means
 something broke; nothing is blocked, it is a warning to look.
 
@@ -372,6 +375,40 @@ with the Form link could post rows to it.
    name in `RANGE` and that the eight column headings match the titles above.
 
 ---
+
+## 💾 Backups
+
+The scores and the puzzle answers live only in the Google spreadsheet, so a
+copy of both tabs is taken once a week to a private folder on David's Mac
+mini: `~/Bridge-backups`, outside this repository and readable only by him.
+Nothing is published.
+
+| To do this | Type this in Terminal |
+|---|---|
+| Take a backup now | `python3 ~/Bridge-friend-dashboard/scripts/backup_sheets.py` |
+| See when the last good one was | `python3 ~/Bridge-friend-dashboard/scripts/backup_sheets.py --status` |
+| Check the newest backup is intact | `python3 ~/Bridge-friend-dashboard/scripts/backup_sheets.py --verify` |
+| Switch the weekly run on / off | the same with `--install` / `--uninstall` |
+
+- **What is kept:** one dated folder per backup with `scores.csv`,
+  `puzzle-log.csv`, the same as `.json`, the whole workbook as `.xlsx`, and a
+  `manifest.json` of row counts and checksums. Folders are kept for 12 months.
+- **Checked before it counts:** the download goes to a hidden working folder;
+  the headings, the rows and the files as written to disk are all checked, and
+  only then is the folder given its dated name. A failed or doubtful download
+  leaves every earlier backup exactly as it was, writes a line in
+  `backup.log`, and puts a notice on the Mac's screen.
+- **A shrunken sheet is refused:** if a tab has lost more than a tenth of its
+  rows since the last backup, that is treated as an accident, not saved. If the
+  loss was intended, run it once with `--allow-shrink`.
+- **The schedule:** macOS launchd (`~/Library/LaunchAgents/com.bridgefriends.backup.plist`)
+  looks every morning at 09:30 and at login, and takes a backup when the last
+  good one is about a week old. A week when the Mac was off is caught up the
+  next time it is on.
+- **Getting data back:** the steps are in `~/Bridge-backups/HOW-TO-RESTORE.txt`
+  (rewritten by every backup, so it is always beside the files).
+- **Another Mac:** clone this repository to `~/Bridge-friend-dashboard` and run
+  `--install` there. The backup itself lives only on the machine that took it.
 
 ## 🖥️ Running it locally (optional, for tinkering)
 
