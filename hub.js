@@ -172,18 +172,30 @@
 
     var head = el("div", "recipe-row");
     head.appendChild(el("h4", "sub", "Ingredients"));
-    var btn = el("button", "recipe-copy", "Copy list");
-    btn.type = "button";
     var said = el("span", "recipe-said");
     said.setAttribute("aria-live", "polite");
-    btn.addEventListener("click", function () {
-      var text = r.name + "\n" + r.ingredients.map(function (x) { return "- " + x; }).join("\n");
-      copyText(text).then(
-        function () { said.textContent = "Copied"; btn.textContent = "✓ Copied"; },
-        function () { said.textContent = "Couldn't copy. Press and hold the list instead."; }
-      ).then(function () { setTimeout(function () { btn.textContent = "Copy list"; said.textContent = ""; }, 2500); });
-    });
-    head.appendChild(btn);
+    var list = r.ingredients.map(function (x) { return "- " + x; }).join("\n");
+    var steps = r.outline && r.outline.length ? r.outline : null;
+    // "Copy recipe" is the list plus our own short method and the way back to
+    // his page. His method is never copied: it isn't on this page at all.
+    var whole = r.name + "\n\nIngredients\n" + list +
+      (steps ? "\n\nMethod in brief (our summary)\n" + steps.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") : "") +
+      "\n\nFull method: " + r.url;
+    var copier = function (label, cls, text) {
+      var btn = el("button", cls, label);
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        copyText(text).then(
+          function () { said.textContent = "Copied"; btn.textContent = "✓ Copied"; },
+          function () { said.textContent = "Couldn't copy. Press and hold the list instead."; }
+        ).then(function () { setTimeout(function () { btn.textContent = label; said.textContent = ""; }, 2500); });
+      });
+      return btn;
+    };
+    var btns = el("div", "recipe-btns");
+    btns.appendChild(copier("Copy list", "recipe-copy", r.name + "\n" + list));
+    btns.appendChild(copier("Copy recipe", "recipe-copy recipe-copy-all", whole));
+    head.appendChild(btns);
     box.appendChild(head);
     box.appendChild(said);
     var ul = el("ul", "recipe-ings");

@@ -77,6 +77,8 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-ra
 .recipe-row .sub { margin: 10px 0 6px; }
 .recipe-copy { font: 600 .82rem var(--font-body); min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 0;
   background: var(--gold); color: var(--navy-900); cursor: pointer; flex: none; }
+.recipe-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.recipe-copy-all { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
 .recipe-copy:focus-visible, .recipe-go:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .recipe-said { display: block; font-size: .78rem; color: var(--muted); min-height: 0; }
 .recipe-ings { list-style: none; margin: 0; padding: 0; user-select: text; }
