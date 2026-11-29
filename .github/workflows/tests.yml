@@ -26,6 +26,8 @@ jobs:
         run: node scripts/test_srs.mjs
       - name: Problem box on the hub
         run: node scripts/test_puzzle_ui.mjs
+      - name: Scoreboard smoke test
+        run: node scripts/test_scoreboard.mjs
       - name: Every script parses
         run: for f in *.js; do node --check "$f" || exit 1; done
       - name: Data files are valid
