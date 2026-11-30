@@ -1,31 +1,29 @@
 {
- "name": "Chicken musakhan",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Chicken_musakhan.jpg?v=1716838494&width=1000",
- "category": "Mains",
+ "name": "Hot charred cherry tomatoes with cold yoghurt",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Hot_charred_cherry_tomatoes_with_cold_yoghurt.jpg?v=1717600007&width=1000",
+ "category": "Sides",
  "ingredients": [
-  "1 chicken (about 1.7kg), divided into 4 pieces (1.4kg) or 1kg chicken supremes (between 4 and 6, depending on size), skin on, if you prefer",
-  "120ml olive oil, plus 2–3 tbsp extra, to finish",
-  "1 tbsp ground cumin",
-  "3 tbsp sumac",
-  "½ tsp ground cinnamon",
-  "½ tsp ground allspice",
-  "30g pine nuts",
-  "3 large red onions, thinly sliced 2–3mm thick (500g)",
-  "4 taboon breads, or any flatbread (such as Arabic flatbread or naan bread) (330g)",
-  "5g parsley leaves, roughly chopped",
-  "salt and black pepper",
-  "300g greek-style yoghurt",
-  "1 lemon, quartered"
+  "350g cherry tomatoes",
+  "3 tbsp olive oil",
+  "¾ tsp cumin seeds",
+  "½ tsp light brown sugar",
+  "3 garlic cloves, finely sliced",
+  "3 thyme sprigs",
+  "5g fresh oregano: 3 sprigs left whole and the rest picked, to serve",
+  "1 lemon: finely shave the skin of ½ to get 3 strips and finely grate the other ½ to get 1 tsp zest",
+  "350g extra thick Greek-style yoghurt (such as Total), fridge-cold",
+  "1 tsp urfa chilli flakes (or ½ tsp regular chilli flakes)",
+  "flaked sea salt and black pepper"
  ],
- "slug": "chicken-musakhan",
- "url": "https://ottolenghi.co.uk/pages/recipes/chicken-musakhan",
+ "slug": "hot-charred-cherry-tomatoes-cold-yoghurt",
+ "url": "https://ottolenghi.co.uk/pages/recipes/hot-charred-cherry-tomatoes-cold-yoghurt",
  "source": "ottolenghi.co.uk",
  "outline": [
-  "Rub the chicken with oil, cumin, sumac, cinnamon, allspice, salt and pepper and roast at 200°C fan until cooked (30 to 45 minutes depending on the cut). Keep the juices.",
-  "Fry the pine nuts in oil until golden and lift them out. In the same pan soften the onions slowly for about 15 minutes without browning, then stir in sumac and cumin.",
-  "Crisp the torn bread under the grill and lay it on a platter.",
-  "Layer on half the onions, the chicken and its juices, then the rest of the onions. Finish with pine nuts, parsley, sumac and oil, with yoghurt and lemon on the side."
+  "Toss the tomatoes with the oil, cumin seeds, sugar, garlic, herbs and lemon strips and pack them snugly in a small tray.",
+  "Roast at 200°C fan for 20 minutes, then grill for 6 to 8 minutes until they blacken on top.",
+  "Mix the yoghurt with lemon zest and salt and keep it cold.",
+  "Spread the cold yoghurt on a platter, spoon the hot tomatoes and juices over, and finish with oregano and Urfa chilli. Eat with bread."
  ],
  "note": "",
- "date": "2026-11-29"
+ "date": "2026-11-30"
 }
