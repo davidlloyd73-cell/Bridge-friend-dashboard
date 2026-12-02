@@ -1,29 +1,32 @@
 {
- "name": "Hot charred cherry tomatoes with cold yoghurt",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Hot_charred_cherry_tomatoes_with_cold_yoghurt.jpg?v=1717600007&width=1000",
- "category": "Sides",
+ "name": "One-pot chicken with orzo, porcini and cinnamon",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/One-pot_chicken_orzo.jpg?v=1726665027&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "350g cherry tomatoes",
-  "3 tbsp olive oil",
-  "¾ tsp cumin seeds",
-  "½ tsp light brown sugar",
-  "3 garlic cloves, finely sliced",
-  "3 thyme sprigs",
-  "5g fresh oregano: 3 sprigs left whole and the rest picked, to serve",
-  "1 lemon: finely shave the skin of ½ to get 3 strips and finely grate the other ½ to get 1 tsp zest",
-  "350g extra thick Greek-style yoghurt (such as Total), fridge-cold",
-  "1 tsp urfa chilli flakes (or ½ tsp regular chilli flakes)",
-  "flaked sea salt and black pepper"
+  "3-4 dried cascabel chillies (25g)",
+  "4 cinnamon sticks",
+  "30g dried porcini",
+  "1 whole chicken (1.5kg)",
+  "salt and pepper",
+  "2 lemons, 1 halved and the other cut into 4 wedges",
+  "60ml olive oil",
+  "500g celery (about 6-8 sticks), cut at a slight angle into 4cm lengths",
+  "2 onions, peeled, and each cut into 8 wedges",
+  "6 garlic cloves, peeled and thinly sliced",
+  "8 thyme sprigs",
+  "320g orzo",
+  "1 tbsp flat-leaf parsley leaves, roughly chopped"
  ],
- "slug": "hot-charred-cherry-tomatoes-cold-yoghurt",
- "url": "https://ottolenghi.co.uk/pages/recipes/hot-charred-cherry-tomatoes-cold-yoghurt",
+ "slug": "one-pot-chicken-orzo-porcini-cinnamon",
+ "url": "https://ottolenghi.co.uk/pages/recipes/one-pot-chicken-orzo-porcini-cinnamon",
  "source": "ottolenghi.co.uk",
  "outline": [
-  "Toss the tomatoes with the oil, cumin seeds, sugar, garlic, herbs and lemon strips and pack them snugly in a small tray.",
-  "Roast at 200°C fan for 20 minutes, then grill for 6 to 8 minutes until they blacken on top.",
-  "Mix the yoghurt with lemon zest and salt and keep it cold.",
-  "Spread the cold yoghurt on a platter, spoon the hot tomatoes and juices over, and finish with oregano and Urfa chilli. Eat with bread."
+  "Toast the chillies and cinnamon in a dry pan, then soak them with the porcini in boiling water for at least 15 minutes.",
+  "Season the chicken, put half a lemon inside and brown it all over in a lidded casserole. Take it out and soften the celery and onion, then the garlic and thyme.",
+  "Return the chicken, pour over the porcini liquid and aromatics, cover and bake at 180°C fan for 50 minutes.",
+  "Stir in the orzo and bake covered for 20 minutes, then uncover and brown in a hotter oven for 10.",
+  "Rest briefly, then finish with lemon juice and parsley."
  ],
  "note": "",
- "date": "2026-11-30"
+ "date": "2026-12-02"
 }
