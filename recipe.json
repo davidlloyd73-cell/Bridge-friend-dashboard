@@ -1,32 +1,20 @@
 {
- "name": "One-pot chicken with orzo, porcini and cinnamon",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/One-pot_chicken_orzo.jpg?v=1726665027&width=1000",
+ "name": "Orange glazed sausages and onions",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/IMG_2515.jpg?v=1774454846&width=1000",
  "category": "Mains",
  "ingredients": [
-  "3-4 dried cascabel chillies (25g)",
-  "4 cinnamon sticks",
-  "30g dried porcini",
-  "1 whole chicken (1.5kg)",
-  "salt and pepper",
-  "2 lemons, 1 halved and the other cut into 4 wedges",
-  "60ml olive oil",
-  "500g celery (about 6-8 sticks), cut at a slight angle into 4cm lengths",
-  "2 onions, peeled, and each cut into 8 wedges",
-  "6 garlic cloves, peeled and thinly sliced",
-  "8 thyme sprigs",
-  "320g orzo",
-  "1 tbsp flat-leaf parsley leaves, roughly chopped"
+  "2 large onions, peeled, halved and each half cut into 6 wedges (325g)",
+  "A few thyme sprigs (optional)",
+  "6 pork sausages (400g)",
+  "90ml Ottolenghi orange marmalade dressing",
+  "1 tbsp olive oil",
+  "1 tsp light brown soft sugar",
+  "Fine sea salt and black pepper"
  ],
- "slug": "one-pot-chicken-orzo-porcini-cinnamon",
- "url": "https://ottolenghi.co.uk/pages/recipes/one-pot-chicken-orzo-porcini-cinnamon",
+ "slug": "orange-glazed-sausages-onions",
+ "url": "https://ottolenghi.co.uk/pages/recipes/orange-glazed-sausages-onions",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Toast the chillies and cinnamon in a dry pan, then soak them with the porcini in boiling water for at least 15 minutes.",
-  "Season the chicken, put half a lemon inside and brown it all over in a lidded casserole. Take it out and soften the celery and onion, then the garlic and thyme.",
-  "Return the chicken, pour over the porcini liquid and aromatics, cover and bake at 180°C fan for 50 minutes.",
-  "Stir in the orzo and bake covered for 20 minutes, then uncover and brown in a hotter oven for 10.",
-  "Rest briefly, then finish with lemon juice and parsley."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-02"
+ "date": "2026-12-03"
 }
