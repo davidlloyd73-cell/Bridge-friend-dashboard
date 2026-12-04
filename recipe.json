@@ -1,20 +1,29 @@
 {
- "name": "Orange glazed sausages and onions",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/IMG_2515.jpg?v=1774454846&width=1000",
- "category": "Mains",
+ "name": "Baked feta and dill frittata",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Baked-feta-and-dill-frittata.jpg?v=1715244795&width=1000",
+ "category": "Picnic",
  "ingredients": [
-  "2 large onions, peeled, halved and each half cut into 6 wedges (325g)",
-  "A few thyme sprigs (optional)",
-  "6 pork sausages (400g)",
-  "90ml Ottolenghi orange marmalade dressing",
-  "1 tbsp olive oil",
-  "1 tsp light brown soft sugar",
-  "Fine sea salt and black pepper"
+  "8 large eggs",
+  "fine sea salt and black pepper",
+  "200g feta",
+  "50ml olive oil",
+  "1½ tsp cumin seeds, coarsely ground in a mortar",
+  "1 onion, peeled and finely chopped (180g)",
+  "120g baby spinach",
+  "45g dill, finely chopped",
+  "¼ tsp aleppo chilli",
+  "½ lemon, cut into 4 wedges"
  ],
- "slug": "orange-glazed-sausages-onions",
- "url": "https://ottolenghi.co.uk/pages/recipes/orange-glazed-sausages-onions",
+ "slug": "baked-feta-dill-frittata",
+ "url": "https://ottolenghi.co.uk/pages/recipes/baked-feta-dill-frittata",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Beat the eggs with salt and pepper. Trim the feta block to about 1.5cm thick and crumble any offcuts into the eggs.",
+  "In a small ovenproof non-stick pan, fry the cumin in oil, soften the onion, then wilt in the spinach and most of the dill.",
+  "Pour in the eggs, stir, and sit the feta block in the middle so it is mostly submerged. Drizzle with oil and cumin.",
+  "Bake at 165°C for 15 minutes, then give it 2 minutes under a hot grill.",
+  "Slide out and finish with dill and Aleppo chilli. Good warm or at room temperature, with lemon."
+ ],
  "note": "",
- "date": "2026-12-03"
+ "date": "2026-12-04"
 }
