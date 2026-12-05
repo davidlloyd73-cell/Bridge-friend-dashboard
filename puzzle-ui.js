@@ -10,10 +10,10 @@
 import {
   makeProblem, legalBids, bidText, parseCard, cardId, rankStr, SYM, SEAT_NAME,
   TYPES,
-} from "./bridge-puzzle.js?v=20261205a";
-import { CONFIG } from "./config.js?v=20261205a";
-import * as srs from "./srs.js?v=20261205a";
-import { createLog } from "./puzzle-log.js?v=20261205a";
+} from "./bridge-puzzle.js?v=20261205b";
+import { CONFIG } from "./config.js?v=20261205b";
+import * as srs from "./srs.js?v=20261205b";
+import { createLog } from "./puzzle-log.js?v=20261205b";
 
 const STORE = "bridgePuzzleStreak";
 const K_PLAYER = "bridgePuzzlePlayer";
@@ -374,7 +374,8 @@ export function initPuzzle(host, meta) {
       });
       if (p.hand) {
         const hands = h("div", "pz-hands");
-        hands.appendChild(handBlock("Your hand", p.hand));
+        if (p.dummyHand) hands.appendChild(handBlock("Dummy (North)", p.dummyHand));
+        hands.appendChild(handBlock(p.dummyHand ? "Your hand (South)" : "Your hand", p.hand));
         host.appendChild(hands);
       }
       host.appendChild(opts);
