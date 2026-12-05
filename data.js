@@ -4,7 +4,7 @@
 // race.js (race-to-50000 page) so the two pages never disagree on totals.
 // =============================================================================
 
-import { CONFIG } from "./config.js?v=20261129e";
+import { CONFIG } from "./config.js?v=20261205a";
 
 // ---- Fixed players & their signature colours -------------------------------
 // COLORS holds CSS custom-property references, not hex, so every inline style
@@ -494,6 +494,20 @@ function rollRounds(records) {
   return past;
 }
 
+/**
+ * What kind of contract this is: "part", "game" (3NT, 4 of a major, 5 of a
+ * minor, and anything higher short of a slam), "slam" (6) or "grand" (7).
+ * Shared with trophies.js so the two can't disagree about what a game is.
+ */
+export function classOf(level, suit) {
+  if (level >= 7) return "grand";
+  if (level === 6) return "slam";
+  const s = String(suit).toLowerCase();
+  const major = s === "hearts" || s === "spades";
+  const nt = s === "no trumps" || s === "notrumps" || s === "nt";
+  return (nt ? level >= 3 : major ? level >= 4 : level >= 5) ? "game" : "part";
+}
+
 export function buildModel(rows) {
   // Drop the header row; ignore fully-empty rows.
   const dataRows = rows.slice(1).filter((r) => r && r.length && String(r[COL.PLAYER] ?? "").trim() !== "");
@@ -864,14 +878,6 @@ export function buildModel(rows) {
   // the bonus threshold: 3NT, 4 of a major, 5 of a minor; below that is a
   // part-score; 6 is a small slam and 7 a grand slam.
   const CLASSES = ["part", "game", "slam", "grand"];
-  const classOf = (level, suit) => {
-    if (level >= 7) return "grand";
-    if (level === 6) return "slam";
-    const s = String(suit).toLowerCase();
-    const major = s === "hearts" || s === "spades";
-    const nt = s === "no trumps" || s === "notrumps" || s === "nt";
-    return (nt ? level >= 3 : major ? level >= 4 : level >= 5) ? "game" : "part";
-  };
   const tally = () => {
     const t = { doubled: { of: 0, made: 0 }, suits: {} };
     CLASSES.forEach((c) => (t[c] = { of: 0, made: 0 }));
@@ -1200,6 +1206,9 @@ export function buildModel(rows) {
     roundLabel: ROUND.LABEL, roundStart: ROUND_START, contracts, luck, luckBands, quirks,
     handsPlayed, hcpPerHand, hcpStats, hcpSession, hcpClashes, hcpAudit,
     sessions, allTime, sessionsRound, raceRound, latestRoundSession,
+    // Hand-level pieces for trophies.js: the de-duplicated HCP per hand, the
+    // four-seat hands with their sides, and each hand's contract and result.
+    handHcp, wholeHands, declarerByHand,
     latestHand, latestSession, latestSessionHands, latestSessionHcp,
     rowCount: records.length,
     newestTsMs: latestRec ? latestRec.tsMs : 0,

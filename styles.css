@@ -1,4 +1,4 @@
-@import url("tokens.css?v=20261129e");
+@import url("tokens.css?v=20261205a");
 
 /* =============================================================================
    styles.css — Bridge Friends Live Dashboard
@@ -467,6 +467,25 @@ table.standings th .swatch {
   font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--gold);
 }
 .record-who { font-size: .95rem; }
+
+/* ---------- Trophies (Round tab): Records cards with a line of explanation ---------- */
+.trophies-grid { margin-bottom: 10px; }
+.trophies-grid + p a { color: var(--teal); }
+.trophy-card { position: relative; }
+.trophy-blurb { color: var(--ink-soft); min-height: 2.4em; }
+.trophy-card .record-big { font-size: clamp(1.4rem, 5vw, 1.7rem); }
+.trophy-victor { border-top-color: var(--teal); grid-column: 1 / -1; padding-right: 92px; min-height: 104px; }
+.trophy-victor .record-big { color: var(--teal); }
+.trophy-victor .trophy-blurb { min-height: 0; }
+.trophy-booby { border-top-color: var(--bad); }
+.trophy-booby .record-big { color: var(--bad); }
+.trophy-art { position: absolute; top: 12px; right: 12px; width: 68px; height: auto; border-radius: 8px; }
+.so-far {
+  margin-left: 4px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line);
+  font-size: .64rem; letter-spacing: .04em; color: var(--ink-soft); white-space: nowrap;
+}
+/* The small trophy beside the round's efficiency leader. */
+.trophy-icon { width: 1.05em; height: auto; vertical-align: -0.2em; margin-left: 3px; border-radius: 3px; }
 
 /* ---------- Night insights (This session) ---------- */
 .night-insights {

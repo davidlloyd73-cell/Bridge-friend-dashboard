@@ -118,8 +118,11 @@ globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, addListe
 globalThis.addEventListener = () => {};
 globalThis.requestAnimationFrame = (f) => setTimeout(f, 0);
 if (!globalThis.location) globalThis.location = { search: "", hash: "", href: "https://example.test/" };
-let sheetReads = 0;
+let sheetReads = 0, logReads = 0;
 globalThis.fetch = async (url) => {
+  // The bridge problems' answer log (for the Teacher's Pet trophy) is down
+  // tonight. The scoreboard must draw anyway.
+  if (decodeURIComponent(String(url)).includes("Puzzle log")) { logReads++; throw new Error("the answer log is unreachable"); }
   if (String(url).includes("sheets.googleapis.com")) { sheetReads++; return { ok: true, status: 200, json: async () => ({ values: rows }) }; }
   throw new Error("unexpected request in a test: " + url);
 };
@@ -161,6 +164,15 @@ for (const p of PLAYERS) check(`${p}'s total (${fmt(expect[p])}) is shown`, ever
 check("nothing on the page reads undefined or NaN", !/\b(undefined|NaN)\b/.test(everything.replace(/<[^>]*>/g, " ")),
   (everything.replace(/<[^>]*>/g, " ").match(/.{0,40}\b(undefined|NaN)\b.{0,20}/) || [""])[0]);
 check("the charts were drawn", charts.length >= 1, String(charts.length));
+
+// The trophies: drawn from the scores alone, with the answer log unreachable.
+const trophies = made.has("#trophies-grid") ? made.get("#trophies-grid").innerHTML : "";
+check("the answer log was asked for, in the background", logReads === 1, String(logReads));
+check("the Trophies panel is drawn", /Victor Ludorum/.test(trophies) && /The Desert/.test(trophies) && /The Geoffrey/.test(trophies));
+check("... all eight of them", (trophies.match(/class="record trophy-card/g) || []).length === 8, String((trophies.match(/class="record trophy-card/g) || []).length));
+check("Teacher's Pet reads 'Not available' when the log can't be read", /Teacher&#39;s Pet[\s\S]*Not available/.test(trophies));
+check("the round is live, so holders are marked 'so far'", /so far/.test(trophies));
+check("the efficiency leader has the small trophy beside the figure", /trophy-icon/.test(made.get("#player-cards-2026").innerHTML) && /trophy-icon/.test(made.get("#standings-2026-body").innerHTML));
 
 console.log(failed ? `\n${failed} FAILED, ${passed} passed` : `ALL PASS (${passed} checks)`);
 process.exit(failed ? 1 : 0);

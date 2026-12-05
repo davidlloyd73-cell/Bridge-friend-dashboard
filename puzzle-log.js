@@ -19,7 +19,7 @@
 // Storage and fetch are passed in, so this runs in Node for the tests.
 // =============================================================================
 
-import { mergeRows, parseSheetRows, rowKey, cleanRow } from "./srs.js?v=20261129e";
+import { mergeRows, parseSheetRows, rowKey, cleanRow } from "./srs.js?v=20261205a";
 
 const K_QUEUE = "bridgePuzzleQueue";
 const K_CACHE = "bridgePuzzleLogCache";
@@ -29,6 +29,33 @@ const FIELDS = ["player", "at", "rule", "type", "seed", "correct", "answer", "se
 export function isConfigured(cfg) {
   const L = cfg && cfg.PUZZLE_LOG;
   return !!(L && L.FORM_ID && L.RANGE && L.ENTRY && FIELDS.every((f) => /^entry\.\d+$/.test(L.ENTRY[f] || "")));
+}
+
+/** Read the Form's response tab once. Throws if it can't be read. */
+async function fetchSheetRows(config, fetchFn, timeoutMs) {
+  const range = encodeURIComponent(config.PUZZLE_LOG.RANGE);
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/${range}` +
+    `?key=${config.API_KEY}&majorDimension=ROWS&valueRenderOption=UNFORMATTED_VALUE`;
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+  try {
+    const res = await fetchFn(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+    if (!res.ok) throw new Error(`Sheets API ${res.status}`);
+    const data = await res.json();
+    return parseSheetRows(Array.isArray(data.values) ? data.values : []);
+  } finally { if (timer) clearTimeout(timer); }
+}
+
+/**
+ * A look at the shared log for pages that only read it (the scoreboard's
+ * Teacher's Pet trophy). Resolves to the rows, oldest first, or to null when
+ * the log isn't set up or can't be read. Never throws, never posts, and never
+ * touches this device's queue, so it can't disturb the hub's own copy.
+ */
+export async function readLogRows({ config, fetchFn, timeoutMs = 15000 }) {
+  if (!isConfigured(config)) return null;
+  try { return mergeRows(await fetchSheetRows(config, fetchFn, timeoutMs)); }
+  catch { return null; }
 }
 
 export function createLog({ config, storage, fetchFn, now = () => Date.now(), retryMs = 30000, timeoutMs = 15000 }) {
@@ -63,19 +90,7 @@ export function createLog({ config, storage, fetchFn, now = () => Date.now(), re
       .catch(() => { /* offline: it stays queued */ });
   }
 
-  async function readSheet() {
-    const range = encodeURIComponent(L.RANGE);
-    const url = `https://sheets.googleapis.com/v4/spreadsheets/${config.SHEET_ID}/values/${range}` +
-      `?key=${config.API_KEY}&majorDimension=ROWS&valueRenderOption=UNFORMATTED_VALUE`;
-    const ctl = typeof AbortController === "function" ? new AbortController() : null;
-    const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
-    try {
-      const res = await fetchFn(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
-      if (!res.ok) throw new Error(`Sheets API ${res.status}`);
-      const data = await res.json();
-      return parseSheetRows(Array.isArray(data.values) ? data.values : []);
-    } finally { if (timer) clearTimeout(timer); }
-  }
+  const readSheet = () => fetchSheetRows(config, fetchFn, timeoutMs);
 
   return {
     shared,
