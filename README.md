@@ -115,6 +115,8 @@ Open that URL — the dashboard is live. 🎉
 | `puzzle-log.js` | The answer log behind it: queues every answer on the device, posts it to a Google Form, reads the Form's tab back, and drops a queued row only once it has been read back. |
 | `scripts/test_srs.mjs` / `scripts/test_puzzle_ui.mjs` | Tests for the scheduling and the log, and a run of the whole problem window against a stand-in page (two players, two devices, offline). Run both with `node` after changing either file. |
 | `scripts/test_scoreboard.mjs` | Smoke test for the scoreboard: feeds it a small known set of hands through a stand-in page and Sheet, and checks it starts, adds up correctly and draws every section. |
+| `trophies.js` | The **round trophies**: who holds each one in the round being played and in every round already won. Pure logic, no page code; every threshold is in the `RULES` block at the top. See "Trophies" below. |
+| `scripts/test_trophies.mjs` | Tests for the trophies, on small hand-made evenings: each threshold at, just above and just below the line, ties, a missing point count, the answer log switched off, and a past round giving the same answer every time. |
 | `scripts/bump_version.py` | Moves the site version (`?v=`) on everywhere in one go. |
 | `scripts/backup_sheets.py` | Weekly private backup of the scores and the puzzle answers to `~/Bridge-backups` (see Backups). |
 | `scripts/test_puzzle.mjs` | Tests for the problems: the flip chart's own examples plus 20,000 generated problems. Run `node scripts/test_puzzle.mjs` after changing a rule. |
@@ -160,6 +162,52 @@ hand and final standings) and the current `ROUND`. The race page (banner and
 **Honours** list), the dashboard headline, the 50,000 milestone, the
 celebration toasts and the WhatsApp recap all read those, so they can't
 disagree. The browser console on the race page lists every finished round.
+
+### 🏅 Trophies
+
+Eight trophies are awarded for each 50,000-point round. While the round is
+being played the holder is provisional and marked **so far**; when the round is
+won the holders are final. They show in the **Trophies** panel on the Round
+tab, and on the **Honours board** on the Race page, which lists the round in
+play and then every round that has been won. A tie is shared. The recap names
+the Victor Ludorum, and so does the notice when a round is won.
+
+| Trophy | Goes to |
+|--------|---------|
+| **Victor Ludorum** | Whoever holds the most trophies. A shared trophy counts for each holder. Icarus doesn't count. |
+| **The Desert** | The longest unbroken run of hands, in the order played, holding **fewer than 10** HCP. A hand whose HCP that player didn't log ends the run. |
+| **Icarus** (booby prize) | Most hands where the declaring pair held **30 or more** HCP between them, bid a slam (6 or 7) or a doubled or redoubled game, and went down. Both partners are credited. Level on hands: the higher combined HCP. |
+| **Houdini** | Most doubled or redoubled contracts made with the declaring pair holding **fewer than 23** HCP (game or slam) or **fewer than 19** (part-score). Both partners are credited. Level on hands: the lower combined HCP. |
+| **Phoenix** | The round's winner, for the widest gap between their running total and the leader's at the end of any night. Nobody, if the winner was never behind. In a live round it is shown for whoever leads. |
+| **The Geoffrey** | The highest share of a player's round points that came from part-scores their side declared and made. Needs **20** scoring hands (hands on which that player scored) in the round. After Boycott. |
+| **The Alchemist** | The round's efficiency leader, decided on the unrounded figure (round points ÷ round HCP), because the rounded ones often tie. The Efficiency figures themselves are unchanged; the leader gets a small trophy beside theirs. |
+| **Teacher's Pet** | The longest run of days, inside the round's dates, on which a player answered at least one bridge problem and ended the day with no review still due. A day with nothing due and no answers neither adds to a run nor ends it. |
+
+Things worth knowing:
+
+- **Where the numbers live.** Every threshold above is in the `RULES` block at
+  the top of `trophies.js` (`DESERT_BELOW_HCP`, `ICARUS_MIN_HCP`,
+  `ICARUS_SLAM_LEVEL`, `HOUDINI_GAME_BELOW_HCP`, `HOUDINI_PART_BELOW_HCP`,
+  `GEOFFREY_MIN_HANDS`, `LOG_BEGAN`, `NOT_FOR_VICTOR`). Change one there, run
+  `node scripts/test_trophies.mjs` (the tests state the current lines, so they
+  need the same change), and bump the site version.
+- **Icarus and Houdini need both partners' HCP** for the hand, and a hand with
+  all four entries, a contract and a result. A hand missing any of those is
+  left out, never guessed. HCP is the same de-duplicated figure the High card
+  points panel shows.
+- **A round's dates** run from its first night to the night it was won. The
+  round runs to the end of that night, so hands played after the winning hand
+  that night still count towards its trophies.
+- **Teacher's Pet reads the bridge problems' answer log** (see "Spaced
+  repetition"), replayed with `srs.js`, with the same 4am day boundary. The log
+  began on 28 November 2026, so a round that ended before then has no holder.
+  The log is read in the background after the scores: if it is switched off or
+  can't be read, this one trophy says "Not available" and everything else
+  carries on. Answers still waiting on a device to be sent aren't counted until
+  they arrive.
+- **Past rounds** come from the rounds the site has closed by itself (see "Who
+  wins the round" above), so they start from the round named in `config.js`.
+  Rounds before that one aren't on the board.
 
 ### 🏁 Starting a new round
 
@@ -250,8 +298,8 @@ tests run that check on every change.
 
 ### ✅ Automatic tests
 
-`.github/workflows/tests.yml` runs on every push and pull request: the four
-test files in `scripts/` (including the scoreboard smoke test), a syntax check of every script, a check that the data
+`.github/workflows/tests.yml` runs on every push and pull request: the five
+test files in `scripts/` (including the scoreboard smoke test and the trophies), a syntax check of every script, a check that the data
 files are valid, and the site-version check above. A red cross on GitHub means
 something broke; nothing is blocked, it is a warning to look.
 

@@ -4,11 +4,13 @@
 // always match the main dashboard's round-total column exactly.
 // =============================================================================
 
-import { CONFIG } from "./config.js?v=20261129e";
+import { CONFIG } from "./config.js?v=20261205a";
+import { allTrophies } from "./trophies.js?v=20261205a";
+import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261205a";
 import {
   PLAYERS, COLORS, fmtNum, fmtDate, fmtClock, escapeHtml, fetchRows, buildModel, parseUKDate,
   ROUND, ROUND_START, verifyRound,
-} from "./data.js?v=20261129e";
+} from "./data.js?v=20261205a";
 
 // Both the target and the round's name come from CONFIG.ROUND — see config.js.
 const TARGET = CONFIG.ROUND.TARGET;
@@ -21,6 +23,38 @@ let consecutiveErrors = 0;
 let backoffUntil = 0;
 
 const $ = (sel) => document.querySelector(sel);
+
+// ---- The bridge problems' answer log (for the Teacher's Pet trophy) ----
+// undefined = not read yet, null = switched off or unreadable, else its rows.
+// Read in the background and never waited for: the race draws without it.
+let answerLog = isConfigured(CONFIG) ? undefined : null;
+let answerLogAt = 0;
+const ANSWER_LOG_EVERY_MS = 10 * 60 * 1000;
+
+/** Work out the trophies and hang them on the model. A fault here must never
+ *  take the race page down with it: the trophies just go missing. */
+function attachTrophies(m) {
+  try {
+    m.trophies = allTrophies(m, { log: answerLog || null, logPending: answerLog === undefined, now: Date.now() });
+  } catch (err) {
+    m.trophies = null;
+    // eslint-disable-next-line no-console
+    console.warn("[trophies]", err);
+  }
+}
+
+/** Fetch the answer log in the background, then redraw the honours board. */
+function loadAnswerLog() {
+  if (!isConfigured(CONFIG) || Date.now() - answerLogAt < ANSWER_LOG_EVERY_MS) return;
+  answerLogAt = Date.now();
+  readLogRows({ config: CONFIG, fetchFn: (...a) => fetch(...a) })
+    .then((rows) => { answerLog = rows || answerLog || null; }, () => { answerLog = answerLog || null; })
+    .then(() => {
+      if (!lastGoodModel) return;
+      attachTrophies(lastGoodModel);
+      renderHonours(lastGoodModel);
+    });
+}
 
 // =============================================================================
 // Race-specific computation (built on top of the shared model)
@@ -99,7 +133,7 @@ function renderBanner(race) {
   el.hidden = false;
   el.style.setProperty("--pf-color", color);
   el.innerHTML = `
-    <img class="pf-trophy" src="art/trophy-512.webp?v=20261129e" width="512" height="570" alt="Cartoon trophy with an owl applauding on its rim">
+    <img class="pf-trophy" src="art/trophy-512.webp?v=20261205a" width="512" height="570" alt="Cartoon trophy with an owl applauding on its rim">
     <div class="pf-main">🏁 ${names} ${shared ? "share the win" : "is home"}! ${escapeHtml(ROUND.LABEL)} is won.</div>
     <div class="pf-sub">First to ${fmtNum(TARGET)}: hand ${escapeHtml(f.handNo)}, ${escapeHtml(f.sessionLabel)}, on <b>${fmtNum(f.totalsAtLine[race.winner])}</b>.</div>
     <div class="pf-extra">The round runs to the end of this session, so the totals below still count tonight's hands. ${escapeHtml(nextLabel())} starts on its own the next time you play.</div>`;
@@ -111,22 +145,63 @@ function nextLabel() {
   return m ? `${m[1]}${Number(m[2]) + 1}${m[3]}` : "The next round";
 }
 
-/** Past rounds this page has seen finish, newest first. */
+/** Players' names in their colours, joined with "&". */
+const namesHtml = (players) => players
+  .map((p) => `<b style="color:${COLORS[p] || COLORS.Unknown}">${escapeHtml(p)}</b>`).join(" &amp; ");
+
+/** One round's trophies as a compact list: name, then holder. */
+function trophyListHtml(entry) {
+  return `<dl class="honour-trophies">${entry.list.map((t) => {
+    const who = t.holders.length ? namesHtml(t.holders)
+      : `<span class="muted">${t.unavailable ? "not available" : t.pending ? "checking…" : "—"}</span>`;
+    const figure = t.holders.length && t.key !== "victor" ? ` <span class="honour-figure">${escapeHtml(t.value)}</span>` : "";
+    return `<div class="honour-trophy${t.key === "victor" ? " is-victor" : ""}" title="${escapeHtml(`${t.blurb} ${t.detail}`)}">
+      <dt>${escapeHtml(t.name)}</dt><dd>${who}${figure}</dd></div>`;
+  }).join("")}</dl>`;
+}
+
+/**
+ * The honours board: the round being played first, with its trophies as they
+ * stand, then one row per round that has been won (newest first) with its
+ * winner, its Victor Ludorum and each trophy's holder.
+ */
 function renderHonours(m) {
   const panel = $("#honours-panel"), body = $("#honours");
   if (!panel || !body) return;
-  const past = m.pastRounds || [];
-  panel.hidden = past.length === 0;
-  body.innerHTML = [...past].reverse().map((r) => {
+  const t = m.trophies;
+  // Without trophies (a fault working them out) fall back to winners alone.
+  const entries = t
+    ? [...(t.current.round.won ? [] : [t.current]), ...[...t.completed].reverse()]
+    : [...(m.pastRounds || [])].reverse().map((r) => ({ round: r, list: null }));
+  panel.hidden = entries.length === 0;
+  body.innerHTML = entries.map(({ round: r, list }) => {
+    const trophies = list ? trophyListHtml({ list }) : "";
+    if (!r.winners.length) {
+      return `
+      <div class="honour honour-live">
+        <div class="honour-head"><b>${escapeHtml(r.label)}</b> · in play <span class="so-far">so far</span></div>
+        <div class="honour-sub muted">The trophies as they stand. They are settled when the round is won.</div>
+        ${trophies}
+      </div>`;
+    }
     const order = [...PLAYERS].sort((a, b) =>
       (r.winners.includes(b) - r.winners.includes(a)) || r.finalTotals[b] - r.finalTotals[a]);
     return `
       <div class="honour" style="--pc:${COLORS[r.winners[0]]}">
         <div class="honour-head"><b>${escapeHtml(r.label)}</b> · 🏆 ${r.winners.map(escapeHtml).join(" &amp; ")}</div>
-        <div class="honour-sub muted">First to ${fmtNum(r.target)} on hand ${escapeHtml(r.handNo)}, ${escapeHtml(r.sessionLabel)} ·
+        <div class="honour-sub muted">First to ${fmtNum(r.target || TARGET)} on hand ${escapeHtml(r.handNo)}, ${escapeHtml(r.sessionLabel)} ·
           final: ${order.map((p) => `${escapeHtml(p)} ${fmtNum(r.finalTotals[p])}`).join(", ")}</div>
+        ${trophies}
       </div>`;
   }).join("");
+}
+
+/** The small trophy beside the round's efficiency leader (The Alchemist). */
+function alchemistIcon(m, p) {
+  const t = m && m.trophies && m.trophies.current.by.alchemist;
+  if (!t || !t.holders.includes(p)) return "";
+  const what = `The Alchemist: best efficiency in ${ROUND.LABEL}${t.provisional ? " so far" : ""}`;
+  return `<img class="trophy-icon" src="art/trophy-512.webp?v=20261205a" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
 }
 
 /** Faint marks on the track at each 10,000, so progress reads against something. */
@@ -165,7 +240,7 @@ function renderMilestones(m) {
   }).join("");
 }
 
-function renderTrack(race) {
+function renderTrack(race, m) {
   const el = $("#track");
   el.innerHTML = race.ranked.map((p) => {
     const total = race.totals[p];
@@ -177,7 +252,7 @@ function renderTrack(race) {
     return `
       <div class="lane" style="--pc:${COLORS[p]}">
         <div class="lane-head">
-          <span class="lane-name">${(isLeader || isWinner) ? '<span class="trophy">🏆</span>' : ""}${escapeHtml(p)}</span>
+          <span class="lane-name">${(isLeader || isWinner) ? '<span class="trophy">🏆</span>' : ""}${escapeHtml(p)}${alchemistIcon(m, p)}</span>
           <span class="lane-total">${fmtNum(total)} <span class="lane-togo">${toGo > 0 ? `· ${fmtNum(toGo)} to go` : "· HOME"}</span></span>
         </div>
         <div class="lane-bar-wrap">
@@ -239,7 +314,7 @@ function renderAll(m) {
   renderHeader(m);
   renderFooterNote(); // the round can move on between refreshes
   renderBanner(race);
-  renderTrack(race);
+  renderTrack(race, m);
   renderStrip(race);
   renderMilestones(m);
   renderHonours(m);
@@ -288,6 +363,7 @@ async function refresh({ manual = false } = {}) {
 
     if (signature !== lastSignature || manual) {
       const model = buildModel(rows);
+      attachTrophies(model);
       lastSignature = signature;
       lastGoodModel = model;
       const race = renderAll(model);
@@ -308,6 +384,8 @@ async function refresh({ manual = false } = {}) {
   } finally {
     setSpinner(false);
   }
+  // After the scores, and not waited for: the answer log only feeds one trophy.
+  loadAnswerLog();
 }
 
 function startPolling() {

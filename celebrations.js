@@ -7,7 +7,7 @@
 // doesn't replay old news.
 // =============================================================================
 
-import { PLAYERS, ROUND, fmtNum } from "./data.js?v=20261129e";
+import { PLAYERS, ROUND, fmtNum } from "./data.js?v=20261205a";
 
 const SUITS = { clubs: "♣", diamonds: "♦", hearts: "♥", spades: "♠", "no trumps": "NT", notrumps: "NT", nt: "NT" };
 
@@ -37,7 +37,10 @@ export function celebrate(prev, next) {
   // page doesn't.
   if (!newRound && !prev.finish && next.finish) {
     const f = next.finish, names = f.winners.join(" & ");
-    out.push(`🏆 ${names} ${f.winners.length > 1 ? "are" : "is"} home first! ${ROUND.LABEL} is won — ${fmtNum(f.totalsAtLine[f.winners[0]])}.`);
+    // The round's Victor Ludorum (most trophies), if the page worked them out.
+    const vl = next.trophies && next.trophies.current.by.victor;
+    const victor = vl && vl.holders.length ? ` Victor Ludorum: ${vl.holders.join(" & ")}.` : "";
+    out.push(`🏆 ${names} ${f.winners.length > 1 ? "are" : "is"} home first! ${ROUND.LABEL} is won — ${fmtNum(f.totalsAtLine[f.winners[0]])}.${victor}`);
   }
 
   // A slam brought home on the newest hand.

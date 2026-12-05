@@ -5,16 +5,18 @@
 // Fetch/parse/compute logic lives in data.js (shared with race.js).
 // =============================================================================
 
-import { celebrate } from "./celebrations.js?v=20261129e";
-import { buildRecap, nightLines } from "./recap.js?v=20261129e";
-import { initCommentator } from "./commentator.js?v=20261129e";
-import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261129e";
-import { CONFIG } from "./config.js?v=20261129e";
+import { celebrate } from "./celebrations.js?v=20261205a";
+import { buildRecap, nightLines } from "./recap.js?v=20261205a";
+import { initCommentator } from "./commentator.js?v=20261205a";
+import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261205a";
+import { CONFIG } from "./config.js?v=20261205a";
+import { allTrophies } from "./trophies.js?v=20261205a";
+import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261205a";
 import {
   PLAYERS, COLORS, colorHex, COL, fmtNum, fmtDate, fmtClock, escapeHtml,
   fetchRows, buildModel, parseUKDate,
   ROUND, ROUND_START, verifyRound,
-} from "./data.js?v=20261129e";
+} from "./data.js?v=20261205a";
 
 // ---- Polling / backoff state ----
 let pollTimer = null;
@@ -41,6 +43,13 @@ let auditOpen = false;
 
 // How many of a player's latest sessions the form sparkline shows.
 const FORM_SESSIONS = 8;
+
+// ---- The bridge problems' answer log (for the Teacher's Pet trophy) ----
+// undefined = not read yet, null = switched off or unreadable, else its rows.
+// Read in the background and never waited for: the scoreboard draws without it.
+let answerLog = isConfigured(CONFIG) ? undefined : null;
+let answerLogAt = 0;
+const ANSWER_LOG_EVERY_MS = 10 * 60 * 1000;
 
 // ---- Sort state for the standings tables ----
 let sortState = { key: "grand", dir: "desc" };
@@ -484,6 +493,72 @@ function renderTable(m) {
   });
 }
 
+/** Work out the trophies and hang them on the model, so the panel, the recap
+ *  and the toasts all read the same ones. A fault here must never take the
+ *  scoreboard down with it: the trophies just go missing. */
+function attachTrophies(m) {
+  try {
+    m.trophies = allTrophies(m, { log: answerLog || null, logPending: answerLog === undefined, now: Date.now() });
+  } catch (err) {
+    m.trophies = null;
+    // eslint-disable-next-line no-console
+    console.warn("[trophies]", err);
+  }
+}
+
+/** Fetch the answer log in the background, then redraw the trophies. */
+function loadAnswerLog() {
+  if (!isConfigured(CONFIG) || Date.now() - answerLogAt < ANSWER_LOG_EVERY_MS) return;
+  answerLogAt = Date.now();
+  readLogRows({ config: CONFIG, fetchFn: (...a) => fetch(...a) })
+    .then((rows) => { answerLog = rows || answerLog || null; }, () => { answerLog = answerLog || null; })
+    .then(() => {
+      if (!lastGoodModel) return;
+      attachTrophies(lastGoodModel);
+      renderTrophies(lastGoodModel);
+    });
+}
+
+/** The small trophy beside the round's efficiency leader (The Alchemist). */
+function alchemistIcon(m, p) {
+  const t = m.trophies && m.trophies.current.by.alchemist;
+  if (!t || !t.holders.includes(p)) return "";
+  const what = `The Alchemist: best efficiency in ${ROUND.LABEL}${t.provisional ? " so far" : ""}`;
+  return ` <img class="trophy-icon" src="art/trophy-512.webp?v=20261205a" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
+}
+
+/** The Trophies panel on the Round tab: one card per trophy, Victor Ludorum first. */
+function renderTrophies(m) {
+  const el = $("#trophies-grid");
+  if (!el) return;
+  const cur = m.trophies && m.trophies.current;
+  if (!cur) {
+    el.innerHTML = `<p class="muted">The trophies can't be worked out just now.</p>`;
+    $("#trophies-meta").textContent = "";
+    return;
+  }
+  const one = (p) => `<span style="color:${COLORS[p] || COLORS.Unknown};font-weight:600">${escapeHtml(p)}</span>`;
+  el.innerHTML = cur.list.map((t) => {
+    const held = t.holders.length > 0;
+    const who = held ? t.holders.map(one).join(" &amp; ")
+      : `<span class="muted">${t.unavailable ? "Not available" : t.pending ? "Checking…" : t.provisional ? "Not yet earned" : "Not awarded"}</span>`;
+    const art = t.key === "victor"
+      ? `<img class="trophy-art" src="art/trophy-512.webp?v=20261205a" width="512" height="570" alt="">` : "";
+    return `
+      <div class="record trophy-card${t.key === "victor" ? " trophy-victor" : ""}${t.key === "icarus" ? " trophy-booby" : ""}">
+        ${art}
+        <div class="record-label">${escapeHtml(t.name)}${held && t.provisional ? ' <span class="so-far">so far</span>' : ""}</div>
+        <div class="trophy-blurb muted small">${escapeHtml(t.blurb)}</div>
+        <div class="record-big">${held ? escapeHtml(t.value) : "—"}</div>
+        <div class="record-who">${who}</div>
+        <div class="record-detail muted small">${escapeHtml(t.unavailable ? "The answer log is switched off or can't be read" : t.detail)}</div>
+      </div>`;
+  }).join("");
+  $("#trophies-meta").textContent = cur.round.won
+    ? `${ROUND.LABEL} is won: these are final`
+    : `${ROUND.LABEL} so far: settled when the round is won`;
+}
+
 function renderRoundCards(m) {
   const el = $("#player-cards-2026");
   const ranked = [...PLAYERS].sort((a, b) => m.roundTotal[b] - m.roundTotal[a]);
@@ -498,7 +573,7 @@ function renderRoundCards(m) {
         ${isLeader ? `<span class="medal" title="${escapeHtml(ROUND.LABEL)} leader">🏆</span>` : ""}
         <div class="name"><span class="swatch"></span>${escapeHtml(p)}</div>
         <div class="big">${fmtNum(m.roundTotal[p])}</div>
-        <div class="sub"><span>This session: <b>${fmtNum(sess)}</b></span><span>Eff: <b>${m.efficiencyRound[p]}</b></span></div>
+        <div class="sub"><span>This session: <b>${fmtNum(sess)}</b></span><span>Eff: <b>${m.efficiencyRound[p]}</b>${alchemistIcon(m, p)}</span></div>
         ${formHtml(m.sessionsRound, p)}
       </div>`;
   }).join("");
@@ -536,7 +611,7 @@ function renderRoundTable(m) {
       <td class="player-cell"><span class="swatch" style="background:${COLORS[r.player]}"></span>${escapeHtml(r.player)}</td>
       <td class="num">${fmtNum(r.roundTotal)}</td>
       <td class="num">${fmtNum(r.session)}</td>
-      <td class="num">${r.efficiency}</td>
+      <td class="num">${r.efficiency}${alchemistIcon(m, r.player)}</td>
     </tr>`).join("");
 
   // Update header sort indicators.
@@ -1346,6 +1421,7 @@ function renderAll(m) {
   renderAudit(m);
   renderRoundCards(m);
   renderRoundTable(m);
+  renderTrophies(m);
   renderPlayerCards(m);
   renderTable(m);
   renderEfficiencyTable(m);
@@ -1421,6 +1497,7 @@ async function refresh({ manual = false } = {}) {
 
     if (signature !== lastSignature || manual) {
       const model = buildModel(rows);
+      attachTrophies(model);
       lastSignature = signature;
       const before = lastGoodModel;   // null on first load: nothing to celebrate yet
       lastGoodModel = model;
@@ -1452,6 +1529,8 @@ async function refresh({ manual = false } = {}) {
   } finally {
     setSpinner(false);
   }
+  // After the scores, and not waited for: the answer log only feeds one trophy.
+  loadAnswerLog();
 }
 
 function startPolling() {
@@ -1594,4 +1673,4 @@ if (typeof document !== "undefined") {
 
 // Exported for unit testing (no effect in the browser). Re-exported from
 // data.js, which is now the single source of truth for parsing/computing.
-export { buildModel, parseUKDate } from "./data.js?v=20261129e";
+export { buildModel, parseUKDate } from "./data.js?v=20261205a";
