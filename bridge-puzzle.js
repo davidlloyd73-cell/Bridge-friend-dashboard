@@ -5,7 +5,7 @@
 // BIDDING follows Andrew Robson's flip chart (Acol: 12-14 1NT, four-card
 // majors, "Rule of 20" to open, "Rule of 14" to respond at the two level,
 // SQOT for overcalls, "Level of the Fit" over partner's overcall). Card numbers
-// in the explanations refer to that chart. "Tip 2♣", "Tip 3♣"... refer to his
+// in the explanations refer to that chart. "Tip 2♣" to "Tip 9♣" refer to his
 // book "Bridge: A Pack of Do's and Don'ts", one tip per playing card (see
 // ROBSON'S TIPS below).
 //
@@ -271,10 +271,16 @@ export function responseToSuit(h, X) {
   if (h.hcp <= 5) return { answer: "P", why: `${h.hcp} points: with 0–5 you pass.`, card: "Card 4 · Responding without support" };
 
   const levelOf = (s) => (s > X ? 1 : 2);
-  const cands = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 4);
+  // A major at the two level (1♠–2♥) promises five cards (tip 4♣), so four
+  // hearts over 1♠ are not a suit to bid.
+  const cands = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= (X === 3 && s === 2 ? 5 : 4));
   const t = chooseSuit(h, cands, levelOf);
-  if (t === null) return null;
   const card = "Card 4 · Responding without support";
+  if (t === null) {
+    // Only 3-4-3-3 over 1♠ gets here. Weak hands bid the dustbin 1NT.
+    if (h.hcp > 9) return null;
+    return { answer: "1N", why: `${h.hcp} points and no suit you can show: your four hearts can't be bid, because 2♥ over 1♠ promises five. No four-card spade support either, so bid the "dustbin" 1NT (6–9).`, card };
+  }
   if (levelOf(t) === 1) {
     return { answer: bid(1, t), why: `No four-card support, ${h.hcp} points. Respond in your longest suit at the lowest level${cands.length > 1 ? " (cheapest of fours, higher of fives)" : ""}: ${SUIT_NAME[t]} can go at the one level, and a one-over-one has no upper limit.`, card };
   }
@@ -1298,9 +1304,25 @@ function genScoring(rand) {
 // Tip 2♣: see whether your hand is balanced or unbalanced when you can open.
 // Tip 3♣: open the higher ranking of two equal-length suits, except 1♥ with
 //         four-four in hearts and spades.
+// Tip 4♣: as responder, bid a suit wherever you can; no-trumps is the last resort.
+// Tip 5♣: as responder, bid the cheaper of four-card suits (five-card suits
+//         from the top down).
+// Tip 6♣: bid the contract as soon as you know what it is (3NT over 1NT with
+//         game values and a long minor).
+// Tip 7♣: rescue partner's 1NT into your long suit when you are weak. The book
+//         bids the suit naturally; we play transfers, so the rescue is a transfer.
+// Tip 8♣: overcall on a good suit with fewer than opening points (SQOT).
+// Tip 9♣: as declarer in no-trumps, set up your extra tricks before cashing
+//         your top tricks.
 // =============================================================================
 const TIP2C = "Tip 2♣ · Balanced or unbalanced?";
 const TIP3C = "Tip 3♣ · Two suits of equal length";
+const TIP4C = "Tip 4♣ · Responder bids a suit, not no-trumps";
+const TIP5C = "Tip 5♣ · Cheaper of four-card suits";
+const TIP6C = "Tip 6♣ · Bid the contract when you know it";
+const TIP7C = "Tip 7♣ · Rescue 1NT with a long suit";
+const TIP8C = "Tip 8♣ · Overcall on a good suit";
+const TIP9C = "Tip 9♣ · Extra tricks before top tricks";
 const dashed = (h) => h.shape.split("").join("-");
 
 /** Tip 2♣ — is this opening hand balanced? (No void, no singleton, at most one
@@ -1405,6 +1427,144 @@ function genOpenerRebid(rand) {
   return { calls: rand() < 0.5 ? calls : ["P", ...calls], hand: h, ...r, tag: "Opener's rebid" };
 }
 
+/** Tips 4♣ and 5♣ — responding to one of a suit without support. Tip 5♣ when
+ *  the choice is between two suits of equal length; tip 4♣ when a balanced
+ *  hand must still bid its suit, or an unbalanced one must fall back on 1NT. */
+export function responderSuitTip(h, X) {
+  if (h.len[X] >= 4 || h.hcp < 6) return null;
+  const r = responseToSuit(h, X);
+  if (!r || r.answer === "P") return null;
+  const a = parseBid(r.answer);
+  const m = Math.max(...h.len.filter((l, s) => s !== X));
+  const tied = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] === m && !(X === 3 && s === 2 && m === 4));
+  if (a.strain < 4 && a.strain !== X && tied.length >= 2 && tied.includes(a.strain) && m <= 5) {
+    const names = tied.map((s) => SUIT_NAME[s]).join(tied.length > 2 ? ", " : " and ");
+    const up = tied.filter((s) => s !== a.strain).map((s) => bid(s > X ? 1 : 2, s));
+    const why = m === 4
+      ? `Four cards in each of ${names}: bid the cheaper, the one you come to first going up the bidding from 1${SYM[X]}. That is ${bidText(r.answer)} (before ${up.map(bidText).join(" and ")}), not necessarily the lower-ranking suit. It leaves partner room to show a four-card suit in between, so no fit is missed.`
+      : `Five cards in each of ${names}: five-card suits go from the top down, so bid the higher ranking, ${bidText(r.answer)}, planning to show the other next.`;
+    if (a.level === 2 && h.hcp + h.len[a.strain] < 14) return null;
+    return { answer: r.answer, why: a.level === 2 ? `${why} (Rule of 14 for the two level: ${h.hcp} + ${h.len[a.strain]} = ${h.hcp + h.len[a.strain]}.)` : why, card: TIP5C };
+  }
+  if (tied.length >= 2) return null;
+  if (a.strain < 4 && a.strain !== X && h.bal) {
+    const deny = a.level === 1 && a.strain >= 2 ? ` A no-trump bid would deny four ${SUIT_NAME[a.strain]}, and a major fit could be lost.` : "";
+    return { answer: r.answer, why: `Balanced, but as responder you bid a suit wherever you can; no-trumps is the last resort.${deny} ${r.why}`, card: TIP4C };
+  }
+  if (r.answer === "1N" && !h.bal) {
+    return { answer: "1N", why: `${r.why} This 1NT says nothing about liking no-trumps (your shape is ${dashed(h)}): it only shows 6–9 points with no suit you are strong enough to bid.`, card: TIP4C };
+  }
+  return null;
+}
+function genResponderSuitTip(rand) {
+  const h = makeHand(shuffledDeck(rand).slice(0, 13));
+  const X = Math.floor(rand() * 4);
+  const r = responderSuitTip(h, X);
+  if (!r) return null;
+  const calls = rand() < 0.5 ? [bid(1, X), "P"] : ["P", bid(1, X), "P"];
+  return { calls, hand: h, ...r, tag: "Responding to partner" };
+}
+
+/** Tips 6♣ and 7♣ — partner opened 1NT and you have a long suit. Strong with
+ *  a long minor: 3NT at once. Weak with a long suit: get out of 1NT (by a
+ *  transfer, in our system). */
+export function longSuitOver1NT(h) {
+  const r = responseTo1NT(h);
+  if (!r) return null;
+  const minor = [0, 1].find((s) => h.len[s] >= 5);
+  if (r.answer === "3N" && minor !== undefined && h.hcp <= 16 && Math.min(...h.len) >= 2) {
+    return { answer: "3N", why: `${h.hcp} points opposite 12–14 is enough for game, and there is no major fit to look for. Don't dally with 3${SYM[minor]}: nine tricks in no-trumps are far easier than eleven in ${SUIT_NAME[minor]}, and your long ${SUIT_NAME[minor]} (${suitList(h, minor)}) will be a source of tricks there. You know the contract, so bid it: 3NT.`, card: TIP6C };
+  }
+  if (h.hcp > 7) return null;
+  const M = [2, 3].find((s) => h.len[s] >= 5);
+  if (M !== undefined && (r.answer === "2D" || r.answer === "2H")) {
+    return { answer: r.answer, why: `Only ${h.hcp} points, but don't leave partner to suffer in 1NT: your hand is worth tricks only with ${SUIT_NAME[M]} as trumps, and the weaker you are the more that matters. The book bids 2${SYM[M]} naturally; we play transfers, so bid the suit below, ${bidText(r.answer)}. Partner completes with 2${SYM[M]} and you pass.`, card: TIP7C };
+  }
+  if (r.answer === "2S") {
+    return { answer: "2S", why: `Only ${h.hcp} points, but don't leave partner to suffer in 1NT: your hand is worth tricks only with your long minor as trumps. In our system ${r.why.replace(/^Weak \(\d+\) with/, "a weak hand with")}`, card: TIP7C };
+  }
+  return null;
+}
+function genLongSuitOver1NT(rand) {
+  const h = makeHand(shuffledDeck(rand).slice(0, 13));
+  const r = longSuitOver1NT(h);
+  if (!r) return null;
+  const calls = rand() < 0.5 ? ["1N", "P"] : ["P", "1N", "P"];
+  return { calls, hand: h, ...r, tag: "Responding to 1NT" };
+}
+
+/** Tip 8♣ — overcalling with fewer than opening points: the suit decides. */
+export function lightOvercall(h, X) {
+  if (h.hcp < 6 || h.hcp > 11 || !h.len.some((l, s) => s !== X && l >= 5)) return null;
+  const r = overcall(h, X);
+  if (!r || r.answer === "X") return null;
+  const tail = r.answer === "P"
+    ? " An overcall doesn't need opening points, but it does need a good suit."
+    : " You don't need opening points to overcall: a good suit is what counts, and bidding it takes away their room and tells partner what to lead.";
+  return { answer: r.answer, why: r.why + tail, card: TIP8C };
+}
+function genLightOvercall(rand) {
+  const h = makeHand(shuffledDeck(rand).slice(0, 13));
+  const X = Math.floor(rand() * 4);
+  if (h.len[X] > 5) return null;
+  const r = lightOvercall(h, X);
+  if (!r) return null;
+  if (r.answer === "P" && rand() < 0.7) return null;
+  const calls = rand() < 0.5 ? [bid(1, X)] : ["P", bid(1, X)];
+  return { calls, hand: h, ...r, tag: "Overcalling" };
+}
+
+/** Tip 9♣ — declarer in 3NT: which suit after winning the lead? Built, not
+ *  dealt: one suit has K-Q-J-10 missing the ace (three tricks to set up), the
+ *  suit led has A-K, the other two hold top tricks only. */
+const SUIT_OPTION = ["♣ Clubs", "♦ Diamonds", "♥ Hearts", "♠ Spades"];
+function genExtraTricks(rand) {
+  const order = [0, 1, 2, 3];
+  for (let i = 3; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const [E, L, T1, T2] = order;
+  const [ey, ed] = pick(rand, [[4, 3], [3, 4], [4, 4], [4, 2], [2, 4]]);
+  const [ly, ld] = pick(rand, [[3, 2], [2, 3], [3, 3]]);
+  const ry = 13 - ey - ly, rd = 13 - ed - ld;
+  const t1y = 2 + Math.floor(rand() * 4), t1d = 2 + Math.floor(rand() * 4);
+  const t2y = ry - t1y, t2d = rd - t1d;
+  if (t2y < 2 || t2y > 5 || t2d < 2 || t2d > 5) return null;
+  if (Math.max(t1y, t1d) < 3 || Math.max(t2y, t2d) < 3 || t1y + t1d > 7 || t2y + t2d > 7) return null;
+  const tops1 = pick(rand, [2, 3]), tops2 = pick(rand, [1, 2, 3]);
+  const top = 2 + tops1 + tops2;
+  if (top < 6 || top > 8) return null;
+  const you = [], dummy = [];
+  // Give `ny`/`nd` cards of suit s: the honours listed, then spot cards.
+  const fill = (s, ny, nd, hons, spotMax) => {
+    const spots = [];
+    for (let r = 2; r <= spotMax; r++) spots.push(r);
+    for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
+    const ranks = [...hons, ...spots.slice(0, ny + nd - hons.length)];
+    // Deal honours at random between the hands, as far as the lengths allow.
+    let cy = 0, cd = 0;
+    ranks.forEach((r) => {
+      const toYou = cy >= ny ? false : cd >= nd ? true : rand() < ny / (ny + nd);
+      if (toYou) { you.push({ s, r }); cy++; } else { dummy.push({ s, r }); cd++; }
+    });
+    return spots.slice(ny + nd - hons.length);
+  };
+  fill(E, ey, ed, [13, 12, 11, 10], 9);
+  const spare = fill(L, ly, ld, [14, 13], 9).filter((r) => r >= 3 && r <= 7);
+  fill(T1, t1y, t1d, [14, 13, 12].slice(0, tops1), 9);
+  fill(T2, t2y, t2d, [14, 13, 12].slice(0, tops2), 9);
+  if (!spare.length || you.length !== 13 || dummy.length !== 13) return null;
+  const hand = makeHand(you), dummyHand = makeHand(dummy);
+  const lead = spare[0];
+  const count = [[L, 2], [T1, tops1], [T2, tops2]].sort((a, b) => b[0] - a[0])
+    .map(([s, n]) => `${plural(n, "top trick")} in ${SUIT_NAME[s]}`).join(", ");
+  return {
+    kind: "choice", hand, dummyHand, options: [3, 2, 1, 0].map((s) => SUIT_OPTION[s]),
+    answers: [SUIT_OPTION[E]], best: SUIT_OPTION[E],
+    question: `You are declarer in 3NT. West leads the ${cardText(L, lead)} and you win the trick. Which suit do you play next?`,
+    why: `Count your top tricks first: ${count}, ${top} in all, so you need ${9 - top} more. The sure ones are in ${SUIT_NAME[E]}, where K-Q-J-10 will make three tricks once the ace has gone. Play ${SUIT_NAME[E]} now, while you still hold a stopper in every other suit: whatever they return, you win and take your nine. Cash your aces and kings first and you set up the defenders' cards in those suits, so when they take the ace of ${SUIT_NAME[E]} they have winners to cash. Top tricks can wait; play like the tortoise, not the hare.`,
+    card: TIP9C, tag: "Declarer play",
+  };
+}
+
 // =============================================================================
 // Problem factory
 // =============================================================================
@@ -1414,12 +1574,15 @@ export const TYPES = [
   { key: "open2suits", kind: "bid", w: 1.5, make: genTwoSuitOpening },
   { key: "rebid", kind: "bid", w: 2.5, make: genOpenerRebid },
   { key: "respond", kind: "bid", w: 3, make: genRespondSuit },
+  { key: "respsuittip", kind: "bid", w: 1.5, make: genResponderSuitTip },
   { key: "rebid1nt", kind: "bid", w: 2, make: genOpenerAfter1NT },
   { key: "resp1nt", kind: "bid", w: 2, make: genRespond1NT },
+  { key: "long1nt", kind: "bid", w: 1.5, make: genLongSuitOver1NT },
   { key: "resp2nd", kind: "bid", w: 2, make: genResponderSecond },
   { key: "transfer3", kind: "bid", w: 1, make: genOpenerTransferCont },
   { key: "ltc", kind: "bid", w: 2.5, make: genOpenerAfterRaise },
   { key: "overcall", kind: "bid", w: 2.5, make: genOvercall },
+  { key: "lightovc", kind: "bid", w: 1, make: genLightOvercall },
   { key: "respovercall", kind: "bid", w: 1.5, make: genRespondOvercall },
   { key: "resp1ntovercall", kind: "bid", w: 1, make: genRespond1NTOvercall },
   { key: "takeout", kind: "bid", w: 1.5, make: genRespondTakeout },
@@ -1442,6 +1605,7 @@ export const TYPES = [
   { key: "cover", kind: "play", w: 1, make: genCover },
   { key: "fourth", kind: "play", w: 1, make: genFourthHand },
   { key: "suitplay", kind: "play", w: 2, make: genSuitPlay },
+  { key: "extratricks", kind: "play", w: 1, make: genExtraTricks },
   { key: "signal", kind: "play", w: 1.5, make: genSignal },
   { key: "scoring", kind: "play", w: 0.7, make: genScoring },
 ];

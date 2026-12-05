@@ -71,7 +71,7 @@ async function device({ storage = fakeStorage(), search = "", config = null, fet
   globalThis.fetch = fetchFn;
   // A fresh copy of the modules each time, so each device has its own state.
   const tag = `ui${++importCount}`;
-  const cfgMod = await import(`../config.js?v=20261205a`);
+  const cfgMod = await import(`../config.js?v=20261205b`);
   const saved = cfgMod.CONFIG.PUZZLE_LOG, savedSheet = cfgMod.CONFIG.SHEET_ID;
   // Never the real Form: a device is local-only unless the test hands it a
   // pretend log, whatever config.js says.

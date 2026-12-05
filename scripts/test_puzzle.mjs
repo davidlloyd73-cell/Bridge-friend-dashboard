@@ -7,7 +7,7 @@ import {
   openingBidFor, openerAfter1NT, losers, openerAfterRaise, responderSecondBid, openerAfterTransferCont,
   respondTakeout, vs1NT, overOvercall, respond2C, respond2NT, respondPreempt, suitLead,
   weakTwoReply, afterIntervention, signalCard, doubledScore,
-  twoSuitOpening, openerRebid,
+  twoSuitOpening, responderSuitTip, longSuitOver1NT, lightOvercall, openerRebid,
 } from "../bridge-puzzle.js";
 
 let fails = 0, passes = 0;
@@ -226,6 +226,54 @@ eq("15 four clubs four spades → 1S", twoSuitOpening(H("AQ52 K63 K4 QJ52"))?.an
 eq("reverse (1C-1S, four diamonds... five clubs four hearts) rejected", openerRebid(H("K2 AJ43 72 AQ843"), C, "1S"), null);
 eq("four-card support for partner rejected", openerRebid(H("KJ62 A9762 A7 K8"), Hh, "1S"), null);
 eq("balanced 17 rejected", openerRebid(H("A3 A9762 AK4 K108"), Hh, "1S"), null);
+
+// ---- Robson's tips 4♣ to 9♣ ----------------------------------------------------
+// Tip 4♣: responder bids a suit wherever possible (partner opened 1♥).
+eq("4♣ 9732 J73 AQ2 876 over 1H → 1S", responderSuitTip(H("9732 J73 AQ2 876"), Hh)?.answer, "1S");
+eq("4♣ that hand is on tip 4♣", responderSuitTip(H("9732 J73 AQ2 876"), Hh)?.card.slice(0, 6), "Tip 4♣");
+eq("4♣ K82 Q43 AK42 J97 over 1H → 2D, not 3NT", responderSuitTip(H("K82 Q43 AK42 J97"), Hh)?.answer, "2D");
+// The book's 1NT hand (8 74 AJ94 J97532) is left out: with six clubs the Rule
+// of 14 passes or fails depending on length points. A five-card version is clear.
+eq("4♣ 8 74 AJ94 J97532 over 1H: borderline Rule of 14, rejected", responderSuitTip(H("8 74 AJ94 J97532"), Hh), null);
+eq("4♣ 82 74 AJ94 J9753 over 1H → 1NT (too weak for two level)", responderSuitTip(H("82 74 AJ94 J9753"), Hh)?.answer, "1N");
+eq("4♣ 2H over 1S needs five: 3-4-3-3 8 count → 1NT", responseToSuit(H("Q32 KJ42 J32 Q32"), S)?.answer, "1N");
+eq("4♣ 2H over 1S needs five: four hearts four clubs → 2C", responseToSuit(H("32 KJ42 A32 KJ32"), S)?.answer, "2C");
+eq("4♣ five hearts over 1S → 2H", responseToSuit(H("32 KJ942 A32 K32"), S)?.answer, "2H");
+// Tip 5♣: the cheaper of four-card suits; five-card suits from the top.
+eq("5♣ A53 Q7 KJ42 J962 over 1H → 2C", responderSuitTip(H("A53 Q7 KJ42 J962"), Hh)?.answer, "2C");
+eq("5♣ AK42 973 Q972 32 over 1C → 1D", responderSuitTip(H("AK42 973 Q972 32"), C)?.answer, "1D");
+eq("5♣ KQ32 J762 J4 762 over 1C → 1H", responderSuitTip(H("KQ32 J762 J4 762"), C)?.answer, "1H");
+eq("5♣ AJ862 AJ753 42 6 over 1C → 1S", responderSuitTip(H("AJ862 AJ753 42 6"), C)?.answer, "1S");
+eq("5♣ those hands are on tip 5♣", responderSuitTip(H("AK42 973 Q972 32"), C)?.card.slice(0, 6), "Tip 5♣");
+// Tip 6♣: bid the contract (3NT over 1NT with a long minor).
+eq("6♣ Q2 J86 Q2 AKJ432 over 1NT → 3NT", longSuitOver1NT(H("Q2 J86 Q2 AKJ432"))?.answer, "3N");
+eq("6♣ six hearts, game values: left to the transfer problems", longSuitOver1NT(H("3 KJ9742 KJ4 A62")), null);
+// Tip 7♣: rescue 1NT. The book bids naturally; we transfer.
+eq("7♣ K7 987632 J4 952 → transfer 2D", longSuitOver1NT(H("K7 987632 J4 952"))?.answer, "2D");
+eq("7♣ J9742 7 982 K932 → transfer 2H", longSuitOver1NT(H("J9742 7 982 K932"))?.answer, "2H");
+eq("7♣ weak five-card minor: not covered with transfers", longSuitOver1NT(H("982 Q43 97642 32")), null);
+eq("7♣ J8 J4 QJ52 AKJ42 → 3NT", longSuitOver1NT(H("J8 J4 QJ52 AKJ42"))?.answer, "3N");
+// Tip 8♣: light overcalls on a good suit.
+eq("8♣ KQ852 with 7 points over 1C → 1S", lightOvercall(H("KQ852 32 J32 432"), C)?.answer, "1S");
+eq("8♣ Q10975 with 7 points over 1C → 1S", lightOvercall(H("Q10975 K2 J32 432"), C)?.answer, "1S");
+eq("8♣ poor suit 97532 with 9 points → pass", lightOvercall(H("97532 K2 KJ2 Q32"), C)?.answer, "P");
+eq("8♣ opening points are the ordinary overcall problem", lightOvercall(H("KQ852 A2 KJ2 432"), C), null);
+// Tip 9♣: extra tricks before top tricks.
+for (let seed = 1; seed <= 300; seed++) {
+  const p = makeProblem(seed, "extratricks");
+  const e = [3, 2, 1, 0][p.options.indexOf(p.best)];
+  const both = [...p.hand.suits[e], ...p.dummyHand.suits[e]];
+  const cards = [p.hand, p.dummyHand].flatMap((x) => x.suits.flatMap((rs, s) => rs.map((r) => `${s}:${r}`)));
+  const tops = [0, 1, 2, 3].filter((s) => s !== e).reduce((n, s) => {
+    const c = [...p.hand.suits[s], ...p.dummyHand.suits[s]];
+    let k = 0; while (c.includes(14 - k)) k++;
+    return n + k;
+  }, 0);
+  const ok = new Set(cards).size === 26 && !both.includes(14) && [13, 12, 11, 10].every((r) => both.includes(r))
+    && tops >= 6 && tops <= 8 && [0, 1, 2, 3].every((s) => s === e || p.hand.suits[s][0] === 14 || p.dummyHand.suits[s][0] === 14);
+  if (!ok) { fails++; console.log("FAIL 9♣ deal", seed); }
+}
+passes++;
 
 // ---- Part 2: bulk generation ------------------------------------------------
 const N = Number(process.env.N || 20000);
