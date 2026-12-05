@@ -1,29 +1,28 @@
 {
- "name": "Baked feta and dill frittata",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Baked-feta-and-dill-frittata.jpg?v=1715244795&width=1000",
- "category": "Picnic",
+ "name": "Smokey sweetcorn and tofu fritters",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Smokey_sweetcorn_and_tofu_fritters.jpg?v=1716187456&width=1000",
+ "category": "Brunch",
  "ingredients": [
-  "8 large eggs",
-  "fine sea salt and black pepper",
-  "200g feta",
-  "50ml olive oil",
-  "1½ tsp cumin seeds, coarsely ground in a mortar",
-  "1 onion, peeled and finely chopped (180g)",
-  "120g baby spinach",
-  "45g dill, finely chopped",
-  "¼ tsp aleppo chilli",
-  "½ lemon, cut into 4 wedges"
+  "350g silken tofu, broken up into 2cm pieces",
+  "200g frozen sweetcorn, defrosted, or freshly shaved corn from the cob",
+  "½ tsp chipotle chilli flakes",
+  "½ tsp sweet smoked paprika",
+  "¼ tsp ground turmeric",
+  "5 fresh Makrut lime leaves, woody stems discarded and then blitzed in a spice grinder to 1 tsp powder, or else just finely chopped",
+  "1 tsp maple syrup",
+  "4 tbsp rice flour; use a variety like ‘Doves’ rather than the glutinous type you'd use to make dumplings",
+  "10g coriander leaves, roughly chopped",
+  "1 green chilli, de-seeded and finely chopped (15g)",
+  "4 spring onions, finely sliced (30g)",
+  "70g French beans, trimmed and finely sliced into small rounds, about 2mm thick",
+  "60ml sunflower oil",
+  "4 lime wedges, to serve",
+  "salt"
  ],
- "slug": "baked-feta-dill-frittata",
- "url": "https://ottolenghi.co.uk/pages/recipes/baked-feta-dill-frittata",
+ "slug": "smokey-sweetcorn-tofu-fritters",
+ "url": "https://ottolenghi.co.uk/pages/recipes/smokey-sweetcorn-tofu-fritters",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Beat the eggs with salt and pepper. Trim the feta block to about 1.5cm thick and crumble any offcuts into the eggs.",
-  "In a small ovenproof non-stick pan, fry the cumin in oil, soften the onion, then wilt in the spinach and most of the dill.",
-  "Pour in the eggs, stir, and sit the feta block in the middle so it is mostly submerged. Drizzle with oil and cumin.",
-  "Bake at 165°C for 15 minutes, then give it 2 minutes under a hot grill.",
-  "Slide out and finish with dill and Aleppo chilli. Good warm or at room temperature, with lemon."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-04"
+ "date": "2026-12-05"
 }
