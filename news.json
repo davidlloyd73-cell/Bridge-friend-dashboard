@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:34:23+00:00",
+ "updated": "2026-12-06T20:28:28+00:00",
  "windows": {
   "art": [
    {
@@ -8,6 +8,13 @@
     "source": "Artnet News",
     "date": "2026-12-06T20:02:40+00:00",
     "summary": "With his wife, the late Marian Zazeela, he developed the 'Dream House.'\nThe post Composer La Monte Young, Cornerstone of Minimal Music and Immersive Art, Dies at 91 appeared first on Artnet News."
+   },
+   {
+    "title": "La Monte Young, US minimalist composer and conceptual artist, dies aged 91",
+    "url": "https://www.theguardian.com/music/2026/dec/06/la-monte-young-us-minimalist-composer-conceptual-artist-dies",
+    "source": "The Guardian",
+    "date": "2026-12-06T14:46:02+00:00",
+    "summary": "Young was known for longform works such as the ever-evolving The Well-Tuned Piano and his permanent installation Dream HouseLa Monte Young, the composer and conceptual artist who was a founding figure in 20th century…"
    },
    {
     "title": "Is the Left Finally Funny?",
@@ -22,13 +29,6 @@
     "source": "ARTnews",
     "date": "2026-12-05T21:12:57+00:00",
     "summary": "The fair was scheduled for next weekend, December 12–13."
-   },
-   {
-    "title": "Art Basel Miami Beach Protesters Demand End to City’s Investment in Israel",
-    "url": "https://hyperallergic.com/art-basel-miami-beach-protesters-demand-end-to-citys-investment-in-israel/",
-    "source": "Hyperallergic",
-    "date": "2026-12-05T20:48:37+00:00",
-    "summary": "Boycotters say the fair takes up public resources as local infrastructure suffers, while Miami Beach continues to invest heavily in Israeli bonds."
    }
   ],
   "film": [
@@ -100,6 +100,13 @@
     "summary": "The horn player Vasily Tarasov, a soloist with...\nThe post Bolshoi principal horn dies, 76 appeared first on Slippedisc."
    },
    {
+    "title": "La Monte Young, US minimalist composer and conceptual artist, dies aged 91",
+    "url": "https://www.theguardian.com/music/2026/dec/06/la-monte-young-us-minimalist-composer-conceptual-artist-dies",
+    "source": "The Guardian",
+    "date": "2026-12-06T14:46:02+00:00",
+    "summary": "Young was known for longform works such as the ever-evolving The Well-Tuned Piano and his permanent installation Dream HouseLa Monte Young, the composer and conceptual artist who was a founding figure in 20th century…"
+   },
+   {
     "title": "Dame Joan Sutherland: the extraordinary life of Australia’s Grammy-winning opera superstar – in pictures",
     "url": "https://www.theguardian.com/music/gallery/2026/dec/07/dame-joan-sutherland-the-extraordinary-life-of-australias-grammy-winning-opera-superstar-in-pictures",
     "source": "The Guardian",
@@ -112,13 +119,6 @@
     "source": "Slipped Disc",
     "date": "2026-12-06T13:15:32+00:00",
     "summary": "Friends are mourning the passing in New York...\nThe post Master of minimalism dies at 91 appeared first on Slippedisc."
-   },
-   {
-    "title": "Mozart: The Complete Wind Concertos album review – recordings that ooze authenticity and fizz with bonhomie",
-    "url": "https://www.theguardian.com/music/2026/dec/06/mozart-the-complete-wind-concertos-album-review-gli-angeli-geneve-stephan-macleod",
-    "source": "The Guardian",
-    "date": "2026-12-06T08:00:49+00:00",
-    "summary": "Gli Angeli Genève/MacLeod(Aparté)The Swiss ensemble’s historically informed performances are  among the best in a crowded field, with characterful soloists, and the sprightly Gran Partita packs a sonorous punchThis fine…"
    }
   ],
   "food": [
@@ -257,18 +257,18 @@
     "summary": "Contrary to popular opinion, California is not the only US state.TL;DRMassachusetts' Senate passed a provision that would require independent evaluators to test the most capable models for catastrophic risk. However,…"
    },
    {
+    "title": "Congress Roasts Jensen Huang",
+    "url": "https://thezvi.wordpress.com/2026/12/06/congress-roasts-jensen-huang/",
+    "source": "Don't Worry About the Vase",
+    "date": "2026-12-06T16:53:39+00:00",
+    "summary": "Jensen Huang was never going to have a good time testifying before Congress. It was always going to in part be a big tech humiliation ritual, but this was more than that. He played with fire for years. Jensen Huang ……"
+   },
+   {
     "title": "Bedfordshire datacentre plan faces legal challenge over carbon emissions",
     "url": "https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use",
     "source": "The Guardian",
     "date": "2026-12-06T13:00:55+00:00",
     "summary": "Exclusive: Campaigners claim local council erred by failing to carry out environmental impact assessmentPlans for a major datacentre near the M1 in Bedfordshire are facing a legal challenge from campaigners who claim it…"
-   },
-   {
-    "title": "UK business secretary rejects calls for new law to regulate AI",
-    "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-    "source": "The Guardian",
-    "date": "2026-12-06T10:28:41+00:00",
-    "summary": "Jonathan Reynolds says move would put British access to cutting-edge technology being developed abroad at riskThe business secretary has rejected calls for a new law to regulate artificial intelligence after a series of…"
    }
   ]
  },
