@@ -2,7 +2,7 @@
 """Fetch the hub's RSS feeds into news.json. Standard library only.
 
 Run by .github/workflows/news.yml every few hours; safe to run by hand.
-A feed that fails is skipped, and the previous items for its window are kept
+A feed that fails is tried once more, then skipped, and the previous items for its window are kept
 so one bad publisher never empties a panel.
 """
 import gzip, json, re, sys, time, urllib.request, html
@@ -15,6 +15,7 @@ OUT = Path(__file__).resolve().parent.parent / "news.json"
 PER_FEED = 12    # stories read from each feed, before the filters and the choosing
 PER_WINDOW = 4   # headlines shown in each window
 DOOM_SAMPLE = 12 # newest Doom Desk stories the Doom-o-meter reads, shown or not
+RETRY_WAIT = 5   # seconds before the second and last try at a feed that failed
 PER_SOURCE = 2   # at most this many of them from one publisher, when others have stories
 
 # Per-window headline filters: Deadline and Variety mix TV in with the films.
@@ -132,7 +133,12 @@ def fetch(source, url):
         body = r.read()
     if body[:2] == b"\x1f\x8b":  # The Independent gzips its feed whether asked to or not.
         body = gzip.decompress(body)
-    root = ET.fromstring(body)
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError as e:
+        # Say what came back: an error page or a challenge reads very differently from a broken feed.
+        raise ValueError(f"{e}; got {r.status} {r.headers.get('Content-Type')}, {len(body)} bytes starting "
+                         + " ".join(body[:300].decode("utf-8", "replace").split())) from None
     items, sample = [], None
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
@@ -205,7 +211,12 @@ def main():
         items = []
         for source, url in feeds:
             try:
-                got = fetch(source, url)
+                try:
+                    got = fetch(source, url)
+                except Exception as e:  # publishers hiccup: one more go before giving up
+                    print(f"retry {win:8} {source}: {e}", file=sys.stderr)
+                    time.sleep(RETRY_WAIT)
+                    got = fetch(source, url)
                 items += got[:PER_FEED]
                 newest = max((i["date"] or "" for i in got), default="")[:10]
                 print(f"ok   {win:8} {source}: {len(got)} (newest {newest or 'undated'})")
