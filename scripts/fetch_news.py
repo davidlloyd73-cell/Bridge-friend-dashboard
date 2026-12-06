@@ -23,9 +23,11 @@ SKIP = {
         r"\b(pregnan\w*|maternity|midwi\w*|bab(y|ies)|toddlers?|infants?|child(ren)?|kids?|teen\w*|"
         r"school\w*|parent\w*|ivf|fertility|periods?|"
         r"nhs|strikes?|ministers?|streeting|government|labour|tory|tories|mps?|inquiry|scandal|"
-        r"waiting lists?|trusts?|resident doctors?|junior doctors?|funding|"
+        r"waiting lists?|trusts?|resident doctors?|junior doctors?|funding|pharmac\w*|shortages?|"
         r"trials?|regulators?|lawsuit|court|outbreak|ebola|cholera|measles|"
         r"trump|rfk|kennedy|medicaid|fda|cdc)\b", re.I),
+    # The Guardian files letters and obituaries under gardens too.
+    "garden": re.compile(r"\b(letters?|obituar\w*)\b", re.I),
 }
 
 # Staying well again: stories on these subjects go first, and the rest only top
@@ -75,11 +77,9 @@ WINDOWS = {
     "travel": [
         ("The Guardian", "https://www.theguardian.com/travel/uk/rss"),
         ("The Guardian", "https://www.theguardian.com/travel/europe/rss"),
-        ("The Independent", "https://www.independent.co.uk/travel/rss"),
     ],
     "garden": [
         ("The Guardian", "https://www.theguardian.com/lifeandstyle/gardens/rss"),
-        ("Gardens Illustrated", "https://www.gardensillustrated.com/feed"),
         ("The Middle-Sized Garden", "https://www.themiddlesizedgarden.co.uk/feed/"),
     ],
     "doom": [
