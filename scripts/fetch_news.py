@@ -84,6 +84,11 @@ WINDOWS = {
     "garden": [
         ("The Guardian", "https://www.theguardian.com/lifeandstyle/gardens/rss"),
         ("The Middle-Sized Garden", "https://www.themiddlesizedgarden.co.uk/feed/"),
+        ("TRY MSG /feed", "https://www.themiddlesizedgarden.co.uk/feed"),
+        ("TRY MSG atom", "https://www.themiddlesizedgarden.co.uk/feed/atom/"),
+        ("TRY MSG rss2", "https://www.themiddlesizedgarden.co.uk/?feed=rss2"),
+        ("TRY MSG no www", "https://themiddlesizedgarden.co.uk/feed/"),
+        ("TRY MSG again", "https://www.themiddlesizedgarden.co.uk/feed/?x=1"),
         ("The English Garden", "https://www.theenglishgarden.co.uk/feed/"),
     ],
     "doom": [
@@ -132,7 +137,12 @@ def fetch(source, url):
         body = r.read()
     if body[:2] == b"\x1f\x8b":  # The Independent gzips its feed whether asked to or not.
         body = gzip.decompress(body)
-    root = ET.fromstring(body)
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError as e:
+        # Say what came back: an error page or a challenge reads very differently from a broken feed.
+        raise ValueError(f"{e}; got {r.status} {r.headers.get('Content-Type')}, {len(body)} bytes starting "
+                         + " ".join(body[:300].decode("utf-8", "replace").split())) from None
     items, sample = [], None
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
