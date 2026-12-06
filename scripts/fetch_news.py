@@ -14,6 +14,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "news.json"
 PER_FEED = 12    # stories read from each feed, before the filters and the choosing
 PER_WINDOW = 4   # headlines shown in each window
+DOOM_SAMPLE = 12 # newest Doom Desk stories the Doom-o-meter reads, shown or not
 PER_SOURCE = 2   # at most this many of them from one publisher, when others have stories
 
 # Per-window headline filters: Deadline and Variety mix TV in with the films.
@@ -192,10 +193,11 @@ def choose(win, items):
 
 
 def main():
-    old = {}
+    old, sample = {}, []
     if OUT.exists():
         try:
-            old = json.loads(OUT.read_text()).get("windows", {})
+            was = json.loads(OUT.read_text())
+            old, sample = was.get("windows", {}), was.get("doom_sample", [])
         except ValueError:
             pass
     result, failures = {}, 0
@@ -216,7 +218,13 @@ def main():
                 seen.add(it["url"])
                 unique.append(it)
         result[win] = choose(win, unique) or old.get(win, [])
-    out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "windows": result}
+        if win == "doom" and unique:
+            # Four headlines are too few to take a temperature from, so the
+            # meter gets the text of the newest dozen.
+            top = sorted(unique, key=lambda i: i["date"] or "", reverse=True)[:DOOM_SAMPLE]
+            sample = [(i["title"] + " " + i["summary"]).strip() for i in top]
+    out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "windows": result, "doom_sample": sample}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT.name}; {failures} feed failure(s)")
 

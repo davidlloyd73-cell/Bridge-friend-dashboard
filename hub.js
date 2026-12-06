@@ -47,10 +47,13 @@
     });
   }
 
-  function doom(items) {
-    var text = (items || []).map(function (i) { return i.title + " " + i.summary; }).join(" ");
-    var hits = (text.match(DOOM_WORDS) || []).length;
-    var score = Math.min(1, hits / Math.max(1, (items || []).length * 2.5));
+  // The meter reads the newest dozen Doom Desk stories (news.json's doom_sample),
+  // not just the few shown; the shown ones stand in if the sample is missing.
+  function doom(items, sample) {
+    var texts = sample && sample.length ? sample
+      : (items || []).map(function (i) { return i.title + " " + i.summary; });
+    var hits = (texts.join(" ").match(DOOM_WORDS) || []).length;
+    var score = Math.min(1, hits / Math.max(1, texts.length * 2.5));
     document.getElementById("doom-fill").style.width = Math.round(score * 100) + "%";
     var verdict = VERDICTS.filter(function (v) { return score < v[0]; })[0][1];
     document.getElementById("doom-read").textContent =
@@ -62,7 +65,7 @@
     .then(function (d) {
       var w = d.windows || {};
       WINDOWS.forEach(function (k) { render("news-" + k, w[k], k !== "doom"); });
-      doom(w.doom);
+      doom(w.doom, d.doom_sample);
       document.getElementById("hub-updated").textContent = "News updated " + ago(d.updated);
     })
     .catch(function () {

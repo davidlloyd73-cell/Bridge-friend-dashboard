@@ -5,18 +5,18 @@
 // Fetch/parse/compute logic lives in data.js (shared with race.js).
 // =============================================================================
 
-import { celebrate } from "./celebrations.js?v=20261206a";
-import { buildRecap, nightLines } from "./recap.js?v=20261206a";
-import { initCommentator } from "./commentator.js?v=20261206a";
-import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261206a";
-import { CONFIG } from "./config.js?v=20261206a";
-import { allTrophies } from "./trophies.js?v=20261206a";
-import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261206a";
+import { celebrate } from "./celebrations.js?v=20261206b";
+import { buildRecap, nightLines } from "./recap.js?v=20261206b";
+import { initCommentator } from "./commentator.js?v=20261206b";
+import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261206b";
+import { CONFIG } from "./config.js?v=20261206b";
+import { allTrophies } from "./trophies.js?v=20261206b";
+import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261206b";
 import {
   PLAYERS, COLORS, colorHex, COL, fmtNum, fmtDate, fmtClock, escapeHtml,
   fetchRows, buildModel, parseUKDate,
   ROUND, ROUND_START, verifyRound,
-} from "./data.js?v=20261206a";
+} from "./data.js?v=20261206b";
 
 // ---- Polling / backoff state ----
 let pollTimer = null;
@@ -524,7 +524,7 @@ function alchemistIcon(m, p) {
   const t = m.trophies && m.trophies.current.by.alchemist;
   if (!t || !t.holders.includes(p)) return "";
   const what = `The Alchemist: best efficiency in ${ROUND.LABEL}${t.provisional ? " so far" : ""}`;
-  return ` <img class="trophy-icon" src="art/trophy-512.webp?v=20261206a" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
+  return ` <img class="trophy-icon" src="art/trophy-512.webp?v=20261206b" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
 }
 
 /** The Trophies panel on the Round tab: one card per trophy, Victor Ludorum first. */
@@ -543,7 +543,7 @@ function renderTrophies(m) {
     const who = held ? t.holders.map(one).join(" &amp; ")
       : `<span class="muted">${t.unavailable ? "Not available" : t.pending ? "Checking…" : t.provisional ? "Not yet earned" : "Not awarded"}</span>`;
     const art = t.key === "victor"
-      ? `<img class="trophy-art" src="art/trophy-512.webp?v=20261206a" width="512" height="570" alt="">` : "";
+      ? `<img class="trophy-art" src="art/trophy-512.webp?v=20261206b" width="512" height="570" alt="">` : "";
     return `
       <div class="record trophy-card${t.key === "victor" ? " trophy-victor" : ""}${t.key === "icarus" ? " trophy-booby" : ""}">
         ${art}
@@ -1673,4 +1673,4 @@ if (typeof document !== "undefined") {
 
 // Exported for unit testing (no effect in the browser). Re-exported from
 // data.js, which is now the single source of truth for parsing/computing.
-export { buildModel, parseUKDate } from "./data.js?v=20261206a";
+export { buildModel, parseUKDate } from "./data.js?v=20261206b";
