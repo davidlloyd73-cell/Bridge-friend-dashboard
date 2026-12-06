@@ -5,7 +5,7 @@ Run by .github/workflows/news.yml every few hours; safe to run by hand.
 A feed that fails is skipped, and the previous items for its window are kept
 so one bad publisher never empties a panel.
 """
-import json, re, sys, time, urllib.request, html
+import gzip, json, re, sys, time, urllib.request, html
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
@@ -77,10 +77,12 @@ WINDOWS = {
     "travel": [
         ("The Guardian", "https://www.theguardian.com/travel/uk/rss"),
         ("The Guardian", "https://www.theguardian.com/travel/europe/rss"),
+        ("The Independent", "https://www.independent.co.uk/travel/rss"),
     ],
     "garden": [
         ("The Guardian", "https://www.theguardian.com/lifeandstyle/gardens/rss"),
         ("The Middle-Sized Garden", "https://www.themiddlesizedgarden.co.uk/feed/"),
+        ("The English Garden", "https://www.theenglishgarden.co.uk/feed/"),
     ],
     "doom": [
         ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
@@ -125,7 +127,10 @@ def parse_date(s):
 def fetch(source, url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as r:
-        root = ET.fromstring(r.read())
+        body = r.read()
+    if body[:2] == b"\x1f\x8b":  # The Independent gzips its feed whether asked to or not.
+        body = gzip.decompress(body)
+    root = ET.fromstring(body)
     items, sample = [], None
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
