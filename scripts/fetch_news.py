@@ -12,7 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "news.json"
-PER_WINDOW = 12
+PER_FEED = 12    # stories read from each feed, before the filters and the choosing
+PER_WINDOW = 4   # headlines shown in each window
+PER_SOURCE = 2   # at most this many of them from one publisher, when others have stories
 
 # Per-window headline filters: Deadline and Variety mix TV in with the films.
 SKIP = {
@@ -41,7 +43,6 @@ PREFER = {
         r"hips?|backs?|arthritis|osteoporosis|hearing|eyes?|eyesight|vision|teeth|"
         r"age?ing|older|longevity|retire\w*|lonel\w*|friend\w*|mood|stress|happ\w*|habits?)\b", re.I),
 }
-PREFER_MIN = 6
 
 WINDOWS = {
     "art": [
@@ -164,18 +165,30 @@ def fetch(source, url):
     return items
 
 
+def pick(items, room=PER_WINDOW):
+    """The newest `room` stories, no publisher taking more than PER_SOURCE
+    unless the others can't fill the space."""
+    items = sorted(items, key=lambda i: i["date"] or "", reverse=True)
+    count, chosen = {}, []
+    for it in items:
+        if count.get(it["source"], 0) < PER_SOURCE:
+            count[it["source"]] = count.get(it["source"], 0) + 1
+            chosen.append(it)
+    chosen = chosen[:room]
+    chosen += [i for i in items if i not in chosen][:room - len(chosen)]
+    return sorted(chosen, key=lambda i: i["date"] or "", reverse=True)
+
+
 def choose(win, items):
-    """One window's stories, newest first, after its SKIP and PREFER filters."""
+    """One window's stories after its SKIP and PREFER filters: preferred
+    subjects first, the rest only topping the window up."""
     if win in SKIP:
         items = [i for i in items if not SKIP[win].search(i["title"])]
-    items = sorted(items, key=lambda i: i["date"] or "", reverse=True)
-    if win in PREFER:
-        wanted = [i for i in items if PREFER[win].search(i["title"] + " " + i["summary"])]
-        if len(wanted) >= PREFER_MIN:
-            items = wanted
-        else:
-            items = wanted + [i for i in items if i not in wanted]
-    return items[:PER_WINDOW]
+    if win not in PREFER:
+        return pick(items)
+    wanted = [i for i in items if PREFER[win].search(i["title"] + " " + i["summary"])]
+    first = pick(wanted)
+    return first + pick([i for i in items if i not in wanted], PER_WINDOW - len(first))
 
 
 def main():
@@ -191,7 +204,7 @@ def main():
         for source, url in feeds:
             try:
                 got = fetch(source, url)
-                items += got[:PER_WINDOW]
+                items += got[:PER_FEED]
                 newest = max((i["date"] or "" for i in got), default="")[:10]
                 print(f"ok   {win:8} {source}: {len(got)} (newest {newest or 'undated'})")
             except Exception as e:  # one bad feed must not sink the run
