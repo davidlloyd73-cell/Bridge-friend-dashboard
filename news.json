@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-06T02:19:20+00:00",
+ "updated": "2026-12-06T11:50:06+00:00",
  "windows": {
   "art": [
+   {
+    "title": "Is the Left Finally Funny?",
+    "url": "https://www.artnews.com/art-in-america/features/trump-epstien-secret-handshake-guerilla-gold-statues-1234809202/",
+    "source": "ARTnews",
+    "date": "2026-12-06T10:00:00+00:00",
+    "summary": "Guerilla gold statues are the Left's new aesthetic."
+   },
    {
     "title": "Pioneer Works Cancels Annual Book Fair Press Play As Palantir Fallout Mounts",
     "url": "https://www.artnews.com/art-news/news/pioneer-works-cancels-annual-book-fair-press-play-palantir-1234809433/",
@@ -78,18 +85,53 @@
     "source": "Artnet News",
     "date": "2026-12-04T20:58:02+00:00",
     "summary": "Plus, Zona Maco and Art Genève exhibitors announced, Strauss & Co announces a new international auction model, and more industry intel.\nThe post MCA Chicago Taps MoMA Veteran Sarah Suzuki as Director appeared first on…"
-   },
-   {
-    "title": "Refik Anadol Reimagines Monet’s Water Lilies With A.I.",
-    "url": "https://news.artnet.com/art-world/refik-anadol-monet-water-lilies-2845420",
-    "source": "Artnet News",
-    "date": "2026-12-04T20:57:00+00:00",
-    "summary": "Anadol's A.I. Water Lilies will illuminate London's Piccadilly Circus on the centenary of the artist's death.\nThe post Refik Anadol Reimagines Monet’s Water Lilies With A.I. appeared first on Artnet News."
    }
   ],
   "film": [
    {
-    "title": "Kate Hudson Teases ‘How to Lose a Guy in 10 Days’ Sequel Is “Cooking”",
+    "title": "‘A Girl Unknown’ Wins Golden Hanoman at Jogja-Netpac Asian Film Festival, ‘Jani Be Good’ Takes Indonesian Screen Awards Best Film",
+    "url": "https://variety.com/2026/film/festivals/girl-unknown-top-prize-jogja-netpac-asian-film-festival-1236967012/",
+    "source": "Variety",
+    "date": "2026-12-06T08:24:02+00:00",
+    "summary": "Zou Jing’s “A Girl Unknown” has won the Golden Hanoman, the top award at the 21st Jogja-Netpac Asian Film Festival (JAFF), at the closing ceremony at Empire XXI in Yogyakarta, Indonesia. Zou’s first feature is set in…"
+   },
+   {
+    "title": "‘Heated Rivalry’ Author Reveals Seasons 2 & 3 Have “Finished Filming”",
+    "url": "https://deadline.com/2026/12/heated-rivalry-author-reveals-seasons-2-3-finished-filming-1237241807/",
+    "source": "Deadline",
+    "date": "2026-12-06T05:25:16+00:00",
+    "summary": "It’s officially preseason mode for Heated Rivalry fans as the Crave show gets an exciting update ahead of Season 2. During a Q&A at a recent romance book festival, author Rachel Reid noted that they’ve “finished…"
+   },
+   {
+    "title": "Amanda Seyfried Kicks Off ‘SNL’ Debut With “Mamma Mia” Performance, Pitches Third Movie & Does Elizabeth Holmes’ ‘Mean Girls’ Audition",
+    "url": "https://deadline.com/2026/12/amanda-seyfried-snl-debut-mamma-mia-3-pitch-1237241809/",
+    "source": "Deadline",
+    "date": "2026-12-06T04:58:07+00:00",
+    "summary": "More than 20 years after making her onscreen debut in the Lorne Michaels-produced Mean Girls, Amanda Seyfried has brought her comedic genius to Saturday Night Live. With her SNL hosting debut this weekend, the two-Oscar…"
+   },
+   {
+    "title": "‘Saturday Night Live’ Skewers Jensen Huang’s Ripe-For-Satire Senate Hearing; Kate McKinnon And Bowen Yang Return For Cold Open",
+    "url": "https://deadline.com/2026/12/saturday-night-live-open-jensen-huang-senate-hearing-1237241804/",
+    "source": "Deadline",
+    "date": "2026-12-06T04:56:36+00:00",
+    "summary": "It was a pretty safe bet that Saturday Night Live would open with a satire on this week’s Senate hearing with Nvidia CEO Jensen Huang, a three-hour event that was plenty entertaining in real life. In tonight’s cold…"
+   },
+   {
+    "title": "Suge Knight Thinks ‘Tupac Tapes’ Interview Would Have Made Hip-Hop “Way Better Today” If Released In 1996",
+    "url": "https://deadline.com/2026/12/suge-knight-tupac-tapes-interview-would-made-hip-hop-way-better-1237241792/",
+    "source": "Deadline",
+    "date": "2026-12-06T03:19:17+00:00",
+    "summary": "As a never-released Tupac Shakur interview gets the Netflix treatment, Suge Knight feels it’s long overdue. The Death Row Records co-founder, who was with Shakur the night he was shot to death in 1996, thinks the…"
+   },
+   {
+    "title": "Meghan McCain Apologizes For Comments About Savannah Guthrie’s Thanksgiving Parade Coverage, Promises To “Do Better”",
+    "url": "https://deadline.com/2026/12/meghan-mccain-apologizes-savannah-guthrie-thanksgiving-parade-1237241788/",
+    "source": "Deadline",
+    "date": "2026-12-06T02:44:47+00:00",
+    "summary": "After drawing backlash over her comments about Savannah Guthrie’s Macy’s Thanksgiving Day Parade coverage, Meghan McCain has issued an apology. On Saturday, The View alum apologized for being “too casual and more cruel”…"
+   },
+   {
+    "title": "Kate Hudson Teases ‘How To Lose A Guy In 10 Days’ Sequel Is “Cooking”",
     "url": "https://deadline.com/2026/12/kate-hudson-how-to-lose-a-guy-in-10-days-sequel-cooking-1237241763/",
     "source": "Deadline",
     "date": "2026-12-06T00:56:09+00:00",
@@ -110,7 +152,7 @@
     "summary": "“Concrete Land,” “Fruits of Despair” and directors Mehrdad Oskouei and Soraya Akhlaghi were among the winners of the International Documentary Association’s 42nd Annual IDA Documentary Awards held Friday. Asmahan…"
    },
    {
-    "title": "Laurence Rosenthal Dies: Oscar-Nominated Composer Of ‘Clash of the Titans’ & ‘Man of La Mancha’ Was 100",
+    "title": "Laurence Rosenthal Dies: Oscar-Nominated Composer Of ‘Clash Of The Titans’ & ‘Man Of La Mancha’ Was 100",
     "url": "https://deadline.com/2026/12/laurence-rosenthal-dies-oscar-nominated-composer-1237241736/",
     "source": "Deadline",
     "date": "2026-12-05T23:14:16+00:00",
@@ -129,51 +171,16 @@
     "source": "Variety",
     "date": "2026-12-05T22:35:03+00:00",
     "summary": "Jesse Eisenberg is getting candid about working with hotshot Hollywood actors, revealing that he once did a movie with a star he deemed a “complete and utter blowhard” whom the public adores. The “A Real Pain” director…"
-   },
-   {
-    "title": "‘Road House 2’ Reveals Release Date",
-    "url": "https://variety.com/2026/film/news/road-house-2-release-date-jake-gyllenhaal-1236966411/",
-    "source": "Variety",
-    "date": "2026-12-05T22:05:00+00:00",
-    "summary": "Dalton will return next spring: “Road House 2” is set to launch worldwide on March 31, 2027, Amazon MGM announced Saturday. Jake Gyllenhaal returns as the ex-UFC fighter-turned-bouncer Dalton in what the studio calls a…"
-   },
-   {
-    "title": "Sebastian Stan Calls ‘Batman 2’ the ‘Hardest Job’ of His Career: It’s Something ‘I’ve Never Done Before’",
-    "url": "https://variety.com/2026/film/news/sebastian-stan-batman-2-the-hardest-job-1236966713/",
-    "source": "Variety",
-    "date": "2026-12-05T21:46:29+00:00",
-    "summary": "Sebastian Stan, whose character’s identity in “Batman Part II” remains a mystery, has called his role in the Warner Bros. film the “hardest job” of his entire career. Stan recently sat down with Entertainment Weekly to…"
-   },
-   {
-    "title": "Ventana Sur Takeaways From Netflix Hits to Buzz Titles and Threat of Sales Sector Shakeout",
-    "url": "https://variety.com/2026/film/global/ventana-sur-2026-takeaways-highlights-1236966703/",
-    "source": "Variety",
-    "date": "2026-12-05T21:38:50+00:00",
-    "summary": "They came, they saw, and they thought they might roll the dice on one or two new pickups. Over Nov.30-Dec. 4, a cohort of sales agents descended on Montevideo’s Ventana Sur, Latin America’s foremost film mart-meet,…"
-   },
-   {
-    "title": "How Kosovo’s ‘Shame And Money’ Uses The Dinner Table To Depict A Family Shaken By The Cost-Of-Living Crisis — Contenders International",
-    "url": "https://deadline.com/2026/12/shame-and-money-director-interview-1237233198/",
-    "source": "Deadline",
-    "date": "2026-12-05T21:28:00+00:00",
-    "summary": "Shame and Money may grapple with big questions about the global cost-of-living crisis, but it is the film’s almost suffocating intimacy that lingers in the mind. This never is more true than during critical scenes that…"
-   },
-   {
-    "title": "‘The Spiral’s Paolo Strippoli Talks “Writing Out Of Fear” & Weighs In On U.S. Remake Of His Italian Horror Hit – Contenders International",
-    "url": "https://deadline.com/2026/12/the-spiral-paolo-strippoli-interview-oscars-1237241050/",
-    "source": "Deadline",
-    "date": "2026-12-05T21:15:00+00:00",
-    "summary": "When Paolo Strippoli first came up with the concept for Italian box office hit The Spiral, he envisaged it as anything but a movie. “I was trying to avoid making this movie at all costs because first I wanted to make a…"
-   },
-   {
-    "title": "Marlyne Barrett Remembered: One Chicago Castmates Holly Robinson Peete, Steven Weber, Sophia Ali, Others Pay Tribute",
-    "url": "https://deadline.com/2026/12/marlyne-barrett-tributes-reactions-1237241607/",
-    "source": "Deadline",
-    "date": "2026-12-05T21:06:14+00:00",
-    "summary": "Friends, castmates and colleagues of Chicago Med star Marlyne Barrett reacted swiftly and emotionally to her passing today at the age of 48. The actress, who played no-nonsense charge nurse Maggie Lockwood on Chicago…"
    }
   ],
   "theatre": [
+   {
+    "title": "Political thriller Global Majority is wild, weird and leaves you well and truly foxed",
+    "url": "https://www.theguardian.com/stage/2026/dec/06/global-majority-bush-theatre-london",
+    "source": "The Guardian",
+    "date": "2026-12-06T10:00:53+00:00",
+    "summary": "Bush theatre, LondonAn interrogation delivers some sparky dialogue and intriguing debate along with Tarantinoesque gore. But where’s the bigger picture?Watching Chris Fung’s wild and ambitious play is like grappling…"
+   },
    {
     "title": "Ebenezer roams Edinburgh in a chilly Christmas Carol that bursts into spirited song",
     "url": "https://www.theguardian.com/stage/2026/dec/04/a-christmas-carol-royal-lyceum-edinburgh",
@@ -201,13 +208,6 @@
     "source": "The Guardian",
     "date": "2026-12-03T13:17:59+00:00",
     "summary": "Curve theatre, LeicesterRoald Dahl’s book becomes a world of pure imagination, with a dazzling set, incredible vocals and off-the-scale costume designLet’s begin with the Oompa Loompas. This musical, based on the 1971…"
-   },
-   {
-    "title": "‘Have you ever been inside a cow before?’: my crash course in becoming a pantomime animal",
-    "url": "https://www.theguardian.com/stage/2026/dec/03/pantomime-cows-jack-beanstalk-hackney-empire-mercury-theatre-colchester",
-    "source": "The Guardian",
-    "date": "2026-12-03T08:00:45+00:00",
-    "summary": "The panto horse or cow is a theatrical tradition that dates back to the 19th century. Oh yes it is! Performers, directors and craftspeople from two of this year’s festive productions show our writer how to act with…"
    },
    {
     "title": "Adrienne Kennedy, influential US playwright, dies aged 95",
@@ -261,11 +261,46 @@
   ],
   "music": [
    {
-    "title": "Alastair Macaulay:  From A Masked Ball to Antarctica",
+    "title": "He could have been a NY Philharmonic star",
+    "url": "https://slippedisc.com/2026/12/he-could-have-been-a-ny-philharmonic-star/?utm_source=rss&utm_medium=rss&utm_campaign=he-could-have-been-a-ny-philharmonic-star",
+    "source": "Slipped Disc",
+    "date": "2026-12-06T10:54:54+00:00",
+    "summary": "In 1971, aged 24, the oboist Paul McCandless...\nThe post He could have been a NY Philharmonic star appeared first on Slippedisc."
+   },
+   {
+    "title": "Salzburg gets flak for casting a Putin lackey",
+    "url": "https://slippedisc.com/2026/12/salzburg-gets-flak-for-casting-a-putin-lackey/?utm_source=rss&utm_medium=rss&utm_campaign=salzburg-gets-flak-for-casting-a-putin-lackey",
+    "source": "Slipped Disc",
+    "date": "2026-12-06T10:23:26+00:00",
+    "summary": "Next summer’s festival will feature a revival of...\nThe post Salzburg gets flak for casting a Putin lackey appeared first on Slippedisc."
+   },
+   {
+    "title": "Oh carol, which am I to choose…",
+    "url": "https://slippedisc.com/2026/12/oh-carol-which-am-i-to-choose/?utm_source=rss&utm_medium=rss&utm_campaign=oh-carol-which-am-i-to-choose",
+    "source": "Slipped Disc",
+    "date": "2026-12-06T10:07:44+00:00",
+    "summary": "The Lebrecht Album of the Week finds gold...\nThe post Oh carol, which am I to choose… appeared first on Slippedisc."
+   },
+   {
+    "title": "Mozart: The Complete Wind Concertos album review – recordings that ooze authenticity and fizz with bonhomie",
+    "url": "https://www.theguardian.com/music/2026/dec/06/mozart-the-complete-wind-concertos-album-review-gli-angeli-geneve-stephan-macleod",
+    "source": "The Guardian",
+    "date": "2026-12-06T08:00:49+00:00",
+    "summary": "Gli Angeli Genève/MacLeod(Aparté)The Swiss ensemble’s historically informed performances are  among the best in a crowded field, with characterful soloists, and the sprightly Gran Partita packs a sonorous punchThis fine…"
+   },
+   {
+    "title": "Ruth Leon recommends…  The Unicorn Tapestries – in Focus",
+    "url": "https://slippedisc.com/2026/12/ruth-leon-recommends-326/?utm_source=rss&utm_medium=rss&utm_campaign=ruth-leon-recommends-326",
+    "source": "Slipped Disc",
+    "date": "2026-12-06T07:34:02+00:00",
+    "summary": "Another art story, this one quite different. C....\nThe post Ruth Leon recommends…  The Unicorn Tapestries – in Focus appeared first on Slippedisc."
+   },
+   {
+    "title": "Alastair Macaulay’s week:  From a frisky Masked Ball to static Antarctica",
     "url": "https://slippedisc.com/2026/12/alastair-macaulay-19/?utm_source=rss&utm_medium=rss&utm_campaign=alastair-macaulay-19",
     "source": "Slipped Disc",
     "date": "2026-12-05T23:02:16+00:00",
-    "summary": "I:    Monday 30th November 2026, Royal Opera,...\nThe post Alastair Macaulay:  From A Masked Ball to Antarctica appeared first on Slippedisc."
+    "summary": "I:    Monday 30th November 2026, Royal Opera,...\nThe post Alastair Macaulay’s week:  From a frisky Masked Ball to static Antarctica appeared first on Slippedisc."
    },
    {
     "title": "Our new cello professor is 20-something",
@@ -303,46 +338,11 @@
     "summary": "Message received: Nurit Tilles, a pianist deeply involved...\nThe post Niche American pianist, 74 appeared first on Slippedisc."
    },
    {
-    "title": "A violinist plays in the world’s largest sea cave",
-    "url": "https://slippedisc.com/2026/12/a-violinist-plays-in-the-worlds-largest-sea-cave/?utm_source=rss&utm_medium=rss&utm_campaign=a-violinist-plays-in-the-worlds-largest-sea-cave",
-    "source": "Slipped Disc",
-    "date": "2026-12-05T06:13:35+00:00",
-    "summary": "Warning: Once played, you won’t be able to...\nThe post A violinist plays in the world’s largest sea cave appeared first on Slippedisc."
-   },
-   {
-    "title": "Great Britten? He wrote this as a kid of 16",
-    "url": "https://slippedisc.com/2026/12/great-britten-he-wrote-this-as-a-kid-of-16/?utm_source=rss&utm_medium=rss&utm_campaign=great-britten-he-wrote-this-as-a-kid-of-16",
-    "source": "Slipped Disc",
-    "date": "2026-12-05T06:09:16+00:00",
-    "summary": "… for solo viola, in response to isolation...\nThe post Great Britten? He wrote this as a kid of 16 appeared first on Slippedisc."
-   },
-   {
-    "title": "EMI’s backlister, RIP",
-    "url": "https://slippedisc.com/2026/12/emis-backlister-rip/?utm_source=rss&utm_medium=rss&utm_campaign=emis-backlister-rip",
-    "source": "Slipped Disc",
-    "date": "2026-12-05T05:07:58+00:00",
-    "summary": "We have just learned of the death in...\nThe post EMI’s backlister, RIP appeared first on Slippedisc."
-   },
-   {
-    "title": "The Met’s next Traviata is cooking at Aix",
-    "url": "https://slippedisc.com/2026/12/the-mets-next-traviata-is-cooking-at-aix/?utm_source=rss&utm_medium=rss&utm_campaign=the-mets-next-traviata-is-cooking-at-aix",
-    "source": "Slipped Disc",
-    "date": "2026-12-04T23:53:51+00:00",
-    "summary": "The Aix-en-Provence festivl issued its summer plans today,...\nThe post The Met’s next Traviata is cooking at Aix appeared first on Slippedisc."
-   },
-   {
     "title": "Tippett on Britten: ‘he was the most absolutely gifted man of music I have ever known’ – archive, 1976",
     "url": "https://www.theguardian.com/music/2026/dec/04/benjamin-britten-tribute-michael-tippett-1976",
     "source": "The Guardian",
     "date": "2026-12-04T06:00:37+00:00",
     "summary": "Michael Tippett wrote a tribute to Benjamin Britten – ‘dear, dear Ben’ - for the Guardian, published on 6 December 1976. We reprint it hereThe English composer and conductor, Benjamin Britten, died at his home in…"
-   },
-   {
-    "title": "‘You’re only allowed to play sacred music’: minimalism makes a maximal home in the Pantheon",
-    "url": "https://www.theguardian.com/music/2026/dec/03/youre-only-allowed-to-play-sacred-music-minimalism-makes-a-maximal-home-in-the-pantheon",
-    "source": "The Guardian",
-    "date": "2026-12-03T14:40:10+00:00",
-    "summary": "The Vatican might have needed some persuading but Steve Reich’s Phase Patterns concluded the Organum Multiplum festival in these august surrounds – and made a perfect fitAt 1,900 years and counting, the Pantheon temple…"
    }
   ],
   "food": [
@@ -433,11 +433,74 @@
   ],
   "doom": [
    {
-    "title": "Social Security Between Humanity and Misaligned ASI can (Kinda) Work",
-    "url": "https://www.lesswrong.com/posts/mPFHKz3QB9DFK2qWv/social-security-between-humanity-and-misaligned-asi-can",
+    "title": "UK business secretary rejects calls for new law to regulate AI",
+    "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+    "source": "The Guardian",
+    "date": "2026-12-06T10:28:41+00:00",
+    "summary": "Jonathan Reynolds says move would put British access to cutting edge technology being developed abroad at riskThe business secretary has rejected calls for a new law to regulate artificial intelligence after a series of…"
+   },
+   {
+    "title": "The Ashes of Tokyo",
+    "url": "https://www.lesswrong.com/posts/4oZFvzAM29e5uHNgi/the-ashes-of-tokyo",
     "source": "LessWrong",
-    "date": "2026-12-05T23:26:23+00:00",
-    "summary": "With social security, economists have argued[1] that it can be rational for young people to give away money to retired people even though the retirees provide nothing in return. This sounds a lot like the AI…"
+    "date": "2026-12-06T10:08:56+00:00",
+    "summary": "My wife and I are taking our honeymoon to Japan in a couple weeks, and we think it's going to make us feel like the USA is a barbarous nation.Consider our passenger trains. Amtrak travels around 60mph and is slower than…"
+   },
+   {
+    "title": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy",
+    "url": "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy",
+    "source": "The Guardian",
+    "date": "2026-12-06T08:00:50+00:00",
+    "summary": "Move just before Christmas means losing festive sales but small businesses are angry their content could be used to train AI modelsArtists and makers are closing their shops on Etsy even though it means missing out on…"
+   },
+   {
+    "title": "In search of bright lines for RSI",
+    "url": "https://www.lesswrong.com/posts/XJxdieZ6p7AefXKpi/in-search-of-bright-lines-for-rsi",
+    "source": "LessWrong",
+    "date": "2026-12-06T07:55:06+00:00",
+    "summary": "Earlier today, an AI policy person posed me the following challenge: how would we ban recursive self-improvement?It would certainly suffice to institute a full-blown pause on training. Putting aside questions of…"
+   },
+   {
+    "title": "If you're an accelerationist, you must take AI risk seriously!",
+    "url": "https://www.lesswrong.com/posts/Dit947S8Nd8C53jbm/if-you-re-an-accelerationist-you-must-take-ai-risk-seriously",
+    "source": "LessWrong",
+    "date": "2026-12-06T07:53:18+00:00",
+    "summary": "\"AI is moving too fast\" is a luxury belief for the 100 million humans who will die this year of age-related diseases and other causes and for the billion humans who are still in…"
+   },
+   {
+    "title": "Incompleteness is beyond the logic of provability",
+    "url": "https://www.lesswrong.com/posts/Adjj59LveecqAt4sb/incompleteness-is-beyond-the-logic-of-provability",
+    "source": "LessWrong",
+    "date": "2026-12-06T07:49:09+00:00",
+    "summary": "We want a sentence that is neither provable nor refutable in Peano arithmetic (\n\n\n\n\n\n\nmjx-container[jax=\"CHTML\"] {\n  line-height: 0;\n}\n\nmjx-container [space=\"1\"] {\n  margin-left: .111em;\n}\n\nmjx-container [space=\"2\"] {\n …"
+   },
+   {
+    "title": "As datacentres multiply, so does the people’s anger. The rebellion I witnessed is just the start | John Harris",
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/06/datacentres-rebellion-fife-scotland-slough-artificial-intelligence",
+    "source": "The Guardian",
+    "date": "2026-12-06T06:00:48+00:00",
+    "summary": "In a tiny village in Fife, the prospect of these electricity-sucking leviathans has prompted palpable fear – but also a defiance that will be replicated elsewhereAuchtertool is a tiny village in Fife, about four miles…"
+   },
+   {
+    "title": "I am a passenger",
+    "url": "https://www.lesswrong.com/posts/9kdGAAmhLWiwNrRRk/i-am-a-passenger",
+    "source": "LessWrong",
+    "date": "2026-12-06T05:34:16+00:00",
+    "summary": "Cross-posted from Oblomovka.I lived in a bumbling, anxiety-fueled dream world for most of my twenties, surrounded by people much more talented and self-confident than me. One of them was the series director of “Doors to…"
+   },
+   {
+    "title": "Having a Blog is like having a GitHub but for think-y jobs",
+    "url": "https://www.lesswrong.com/posts/Z9CB8Hd3fHYFfKqyQ/having-a-blog-is-like-having-a-github-but-for-think-y-jobs",
+    "source": "LessWrong",
+    "date": "2026-12-06T05:00:20+00:00",
+    "summary": "I'd like to make an analogy. \"Having a blog\" is to \"becoming an employed writer/thinker\" as \"having a GitHub\" is to \"becoming an employed programmer\". I have now made the analogy. Most books should be blog posts, and…"
+   },
+   {
+    "title": "Frontier models fold proteins with recall, not reasoning",
+    "url": "https://www.lesswrong.com/posts/u28kGyDTnA8kGvpjW/frontier-models-fold-proteins-with-recall-not-reasoning",
+    "source": "LessWrong",
+    "date": "2026-12-06T03:04:33+00:00",
+    "summary": "Recently, many people on twitter have been talking about generalized models – i.e., our favorite frontier reasoning models – overtaking specialized models like AlphaFold.[1] This, to my knowledge, started with Rowan’s…"
    },
    {
     "title": "Why I'm Scared About AI",
@@ -452,69 +515,6 @@
     "source": "LessWrong",
     "date": "2026-12-05T20:54:32+00:00",
     "summary": "In May 2024, I went to a shrimp welfare protest in London. It took place outside a supermarket owned by Tesco, the British grocery giant.The protest actually led to a change! Growing up in Russia hadn’t prepared me for…"
-   },
-   {
-    "title": "LLM novelty vs the credulity of kids",
-    "url": "https://www.lesswrong.com/posts/f9Fj2goSWPzmCedCr/llm-novelty-vs-the-credulity-of-kids",
-    "source": "LessWrong",
-    "date": "2026-12-05T19:31:04+00:00",
-    "summary": "It was 2021. An adorable sheepadoodle by the name of Bunny took the whole world by storm when she dazzled humans with her purported ability to understand English.Though I shouldn’t say the “whole” world: It’s 2026 now…"
-   },
-   {
-    "title": "Ban RSI Rally at the California State Capitol",
-    "url": "https://www.lesswrong.com/events/MArDZBgLF5LWAqkP8/ban-rsi-rally-at-the-california-state-capitol-1",
-    "source": "LessWrong",
-    "date": "2026-12-05T19:27:14+00:00",
-    "summary": "When: Monday, Dec 7, 11am to 1pmWhere: Capitol Park, on the east side of the Capitol in Sacramento (between 12th and 13th St, south half)RSVP: bit.ly/ban-rsi-sacramentoBuses: from Berkeley and from Stanford (sign up at…"
-   },
-   {
-    "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
-    "url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
-    "source": "The Guardian",
-    "date": "2026-12-05T19:15:21+00:00",
-    "summary": "The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secureAnthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and…"
-   },
-   {
-    "title": "‘Unified across the political spectrum’: protesters march in London to demand AI regulation",
-    "url": "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation",
-    "source": "The Guardian",
-    "date": "2026-12-05T15:20:27+00:00",
-    "summary": "Campaign group Pull the Plug calls for ‘people-led’ legislation as others seek moratorium on new datacentresA rave in London or a packed-out working men’s club in Manchester may seem like an unusual setting to…"
-   },
-   {
-    "title": "MI6 chief warns of ‘catastrophic risks’ of AI and Russian use of cognitive warfare",
-    "url": "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
-    "source": "The Guardian",
-    "date": "2026-12-05T13:49:14+00:00",
-    "summary": "Blaise Metreweli says use of artificial intelligence is bringing frontline ‘ever closer to home’ and calls for humans to retain agencyWhy has MI6 chief issued warnings about Russian AI cyber-attacks?The head of…"
-   },
-   {
-    "title": "How a ‘completely fake’ phone call is linked to MI6 chief’s warning about Russian cyber-attacks",
-    "url": "https://www.theguardian.com/technology/2026/dec/05/why-mi6-chief-issued-warnings-russian-ai-cyber-attacks",
-    "source": "The Guardian",
-    "date": "2026-12-05T13:31:47+00:00",
-    "summary": "AI is being used to drive mistrust and escalate conflict between UK, France and Russia amid war in Ukraine, says Blaise MetreweliMI6 chief warns of ‘catastrophic risks’ of AI and Russian use of cognitive warfareThe head…"
-   },
-   {
-    "title": "AI Makes Breakthroughs in Cryptography",
-    "url": "https://www.lesswrong.com/posts/E8xAPWLcsemKeenMm/ai-makes-breakthroughs-in-cryptography",
-    "source": "LessWrong",
-    "date": "2026-12-05T13:10:52+00:00",
-    "summary": "For a while there were rumors that AI companies are sitting on discoveries that could compromise encryption in various ways.\nThen it turned out these were more than rumors. Our systems are less secure than we expected,…"
-   },
-   {
-    "title": "Hillclimbing perplexity is bad for chain-of-thought monitorability",
-    "url": "https://www.lesswrong.com/posts/ejgo6gdbGiZoyjqQZ/hillclimbing-perplexity-is-bad-for-chain-of-thought",
-    "source": "LessWrong",
-    "date": "2026-12-05T12:55:18+00:00",
-    "summary": "TL;DR: This post collects evidence to show that base-model perplexities are strongly correlated with the subsequent finetuned models' no-chain-of-thought capabilities. All frontier labs should publish the relationship…"
-   },
-   {
-    "title": "How arbitrary are clusters of political thought?",
-    "url": "https://www.lesswrong.com/posts/eFmp2xoPRywuwxLMz/how-arbitrary-are-clusters-of-political-thought",
-    "source": "LessWrong",
-    "date": "2026-12-05T12:15:30+00:00",
-    "summary": "In the countries which I would consider myself ~roughly knowledgable of the politics of, you can basically break politics down into a linear left/right spectrum. Here in Australia: The greens are almost uniformally more…"
    }
   ]
  }
