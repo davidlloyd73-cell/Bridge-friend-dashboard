@@ -39,8 +39,8 @@ WINDOWS = {
     ],
     "food": [
         ("The Guardian", "https://www.theguardian.com/food/restaurants/rss"),
-        ("Jay Rayner", "https://www.theguardian.com/profile/jayrayner/rss"),
-        ("Eater London", "https://london.eater.com/rss/index.xml"),
+        ("Jay Rayner", "https://www.ft.com/jay-rayner?format=rss"),
+        ("Hot Dinners", "https://www.hot-dinners.com/Gastroblog/Latest-news/feed/rss"),
     ],
     "doom": [
         ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
