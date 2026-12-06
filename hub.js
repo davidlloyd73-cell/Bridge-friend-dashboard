@@ -12,6 +12,10 @@
     [1.01, "Severe. The paperclips are on order."]
   ];
 
+  // The news windows: each is a key in news.json and a <ul id="news-KEY"> in
+  // hub.html. The Doom Desk shows headlines only; the rest add a line of summary.
+  var WINDOWS = ["art", "music", "film", "theatre", "food", "well", "travel", "garden", "doom"];
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -57,18 +61,13 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       var w = d.windows || {};
-      render("news-art", w.art, true);
-      render("news-film", w.film, true);
-      render("news-theatre", w.theatre, true);
-      render("news-music", w.music, true);
-      render("news-food", w.food, true);
-      render("news-doom", w.doom, false);
+      WINDOWS.forEach(function (k) { render("news-" + k, w[k], k !== "doom"); });
       doom(w.doom);
       document.getElementById("hub-updated").textContent = "News updated " + ago(d.updated);
     })
     .catch(function () {
       document.getElementById("hub-updated").textContent = "Couldn't load the news just now.";
-      ["art", "film", "theatre", "music", "food", "doom"].forEach(function (k) { render("news-" + k, [], false); });
+      WINDOWS.forEach(function (k) { render("news-" + k, [], false); });
     });
 
   // ---- London now: weather (Open-Meteo) and Tube status (TfL), both keyless --

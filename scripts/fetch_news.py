@@ -5,7 +5,7 @@ Run by .github/workflows/news.yml every few hours; safe to run by hand.
 A feed that fails is skipped, and the previous items for its window are kept
 so one bad publisher never empties a panel.
 """
-import json, re, sys, time, urllib.request, html
+import gzip, json, re, sys, time, urllib.request, html
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
@@ -17,7 +17,32 @@ PER_WINDOW = 4   # headlines shown in each window
 PER_SOURCE = 2   # at most this many of them from one publisher, when others have stories
 
 # Per-window headline filters: Deadline and Variety mix TV in with the films.
-SKIP = {"film": re.compile(r"\b(season \d+|series|sitcom|showrunner|renewed|streamer)\b", re.I)}
+SKIP = {
+    "film": re.compile(r"\b(season \d+|series|sitcom|showrunner|renewed|streamer)\b", re.I),
+    # Staying well is for four fit seventy-year-olds: no maternity or children's
+    # health, no NHS politics, no drug-trial or outbreak news.
+    "well": re.compile(
+        r"\b(pregnan\w*|maternity|midwi\w*|bab(y|ies)|toddlers?|infants?|child(ren)?|kids?|teen\w*|"
+        r"school\w*|parent\w*|ivf|fertility|periods?|"
+        r"nhs|strikes?|ministers?|streeting|government|labour|tory|tories|mps?|inquiry|scandal|"
+        r"waiting lists?|trusts?|resident doctors?|junior doctors?|funding|pharmac\w*|shortages?|"
+        r"trials?|regulators?|lawsuit|court|outbreak|ebola|cholera|measles|"
+        r"trump|rfk|kennedy|medicaid|fda|cdc)\b", re.I),
+    # The Guardian files letters and obituaries under gardens too.
+    "garden": re.compile(r"\b(letters?|obituar\w*)\b", re.I),
+}
+
+# Staying well again: stories on these subjects go first, and the rest only top
+# the window up when there are too few of them.
+PREFER = {
+    "well": re.compile(
+        r"\b(exercis\w*|walk\w*|steps|fitness|strength\w*|muscles?|balance|falls?|yoga|pilates|"
+        r"swim\w*|cycl\w*|stretch\w*|sleep\w*|insomnia|naps?|diet\w*|eat\w*|foods?|protein|fibre|"
+        r"vitamins?|supplements?|alcohol|drink\w*|coffee|tea|weight|memory|brain|dementia|"
+        r"alzheimer\w*|cognit\w*|heart|blood pressure|cholesterol|stroke|bones?|joints?|knees?|"
+        r"hips?|backs?|arthritis|osteoporosis|hearing|eyes?|eyesight|vision|teeth|"
+        r"age?ing|older|longevity|retire\w*|lonel\w*|friend\w*|mood|stress|happ\w*|habits?)\b", re.I),
+}
 
 WINDOWS = {
     "art": [
@@ -43,6 +68,22 @@ WINDOWS = {
         ("The Guardian", "https://www.theguardian.com/food/restaurants/rss"),
         ("Jay Rayner", "https://www.ft.com/jay-rayner?format=rss"),
         ("Hot Dinners", "https://www.hot-dinners.com/Gastroblog/Latest-news/feed/rss"),
+    ],
+    "well": [
+        ("The Guardian", "https://www.theguardian.com/lifeandstyle/health-and-wellbeing/rss"),
+        ("The Guardian", "https://www.theguardian.com/lifeandstyle/fitness/rss"),
+        ("BBC News", "https://feeds.bbci.co.uk/news/health/rss.xml"),
+        ("The Conversation", "https://theconversation.com/uk/health/articles.atom"),
+    ],
+    "travel": [
+        ("The Guardian", "https://www.theguardian.com/travel/uk/rss"),
+        ("The Guardian", "https://www.theguardian.com/travel/europe/rss"),
+        ("The Independent", "https://www.independent.co.uk/travel/rss"),
+    ],
+    "garden": [
+        ("The Guardian", "https://www.theguardian.com/lifeandstyle/gardens/rss"),
+        ("The Middle-Sized Garden", "https://www.themiddlesizedgarden.co.uk/feed/"),
+        ("The English Garden", "https://www.theenglishgarden.co.uk/feed/"),
     ],
     "doom": [
         ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
@@ -87,7 +128,10 @@ def parse_date(s):
 def fetch(source, url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as r:
-        root = ET.fromstring(r.read())
+        body = r.read()
+    if body[:2] == b"\x1f\x8b":  # The Independent gzips its feed whether asked to or not.
+        body = gzip.decompress(body)
+    root = ET.fromstring(body)
     items, sample = [], None
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
@@ -121,18 +165,30 @@ def fetch(source, url):
     return items
 
 
-def pick(items):
-    """The newest PER_WINDOW stories, no publisher taking more than PER_SOURCE
-    unless the others can't fill the window."""
+def pick(items, room=PER_WINDOW):
+    """The newest `room` stories, no publisher taking more than PER_SOURCE
+    unless the others can't fill the space."""
     items = sorted(items, key=lambda i: i["date"] or "", reverse=True)
     count, chosen = {}, []
     for it in items:
         if count.get(it["source"], 0) < PER_SOURCE:
             count[it["source"]] = count.get(it["source"], 0) + 1
             chosen.append(it)
-    chosen = chosen[:PER_WINDOW]
-    chosen += [i for i in items if i not in chosen][:PER_WINDOW - len(chosen)]
+    chosen = chosen[:room]
+    chosen += [i for i in items if i not in chosen][:room - len(chosen)]
     return sorted(chosen, key=lambda i: i["date"] or "", reverse=True)
+
+
+def choose(win, items):
+    """One window's stories after its SKIP and PREFER filters: preferred
+    subjects first, the rest only topping the window up."""
+    if win in SKIP:
+        items = [i for i in items if not SKIP[win].search(i["title"])]
+    if win not in PREFER:
+        return pick(items)
+    wanted = [i for i in items if PREFER[win].search(i["title"] + " " + i["summary"])]
+    first = pick(wanted)
+    return first + pick([i for i in items if i not in wanted], PER_WINDOW - len(first))
 
 
 def main():
@@ -159,9 +215,7 @@ def main():
             if it["url"] not in seen:
                 seen.add(it["url"])
                 unique.append(it)
-        if win in SKIP:
-            unique = [i for i in unique if not SKIP[win].search(i["title"])]
-        result[win] = pick(unique) or old.get(win, [])
+        result[win] = choose(win, unique) or old.get(win, [])
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "windows": result}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT.name}; {failures} feed failure(s)")
