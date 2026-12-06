@@ -10,10 +10,10 @@
 import {
   makeProblem, legalBids, bidText, parseCard, cardId, rankStr, SYM, SEAT_NAME,
   TYPES,
-} from "./bridge-puzzle.js?v=20261206d";
-import { CONFIG } from "./config.js?v=20261206d";
-import * as srs from "./srs.js?v=20261206d";
-import { createLog } from "./puzzle-log.js?v=20261206d";
+} from "./bridge-puzzle.js?v=20261206f";
+import { CONFIG } from "./config.js?v=20261206f";
+import * as srs from "./srs.js?v=20261206f";
+import { createLog } from "./puzzle-log.js?v=20261206f";
 
 const STORE = "bridgePuzzleStreak";
 const K_PLAYER = "bridgePuzzlePlayer";
@@ -29,6 +29,16 @@ function h(tag, cls, text) {
   return n;
 }
 
+/** Like h(), but hearts and diamonds in the text (the symbol and any rank or
+ *  word that follows directly) come out red, as on the cards. */
+function rich(tag, cls, text) {
+  const n = h(tag, cls);
+  String(text).split(/([♥♦](?:10|[AKQJ2-9])?)/).forEach((part, i) => {
+    if (part) n.appendChild(i % 2 ? h("span", "pz-red", part) : document.createTextNode(part));
+  });
+  return n;
+}
+
 /** A call or card label with a red suit symbol where needed. */
 function label(text, strain) {
   const span = h("span", RED.has(strain) ? "pz-red" : null, text);
@@ -39,6 +49,26 @@ function callNode(call) {
   if (call === "X") return h("span", "pz-dbl", "Dbl");
   const strain = "CDHSN".indexOf(call[1]);
   return label(bidText(call), strain);
+}
+
+/** The first trick laid out as at the table: North at the top, you (South)
+ *  at the bottom, the winning card ringed. For declarer problems that say
+ *  which cards were played (p.played). */
+function trickTable(pl) {
+  const box = h("div", "pz-table");
+  box.setAttribute("role", "img");
+  const win = pl.you > pl.dummy ? "S" : "N";
+  const seats = [["N", "North · dummy", pl.dummy], ["W", "West · led", pl.lead], ["E", "East", pl.east], ["S", "South · you", pl.you]];
+  box.setAttribute("aria-label", "The first trick: " + seats.map(([, name, r]) => `${name} ${SYM[pl.suit]}${rankStr(r)}`).join(", "));
+  seats.forEach(([k, name, r]) => {
+    const cell = h("div", `pz-seatcell pz-at-${k}${k === win ? " pz-won" : ""}`);
+    cell.appendChild(h("span", "pz-seatname", name));
+    cell.appendChild(h("span", "pz-played" + (RED.has(pl.suit) ? " pz-red" : ""), `${SYM[pl.suit]}${rankStr(r)}`));
+    if (k === win) cell.appendChild(h("span", "pz-wontag", "wins"));
+    box.appendChild(cell);
+  });
+  box.appendChild(h("div", "pz-felt", "Trick 1"));
+  return box;
 }
 
 // ---- Streak (this device only; storage can be unavailable) ----------------
@@ -355,7 +385,7 @@ export function initPuzzle(host, meta) {
     const shownAt = Date.now();
     if (REASON[reason]) host.appendChild(h("p", "pz-reason", REASON[reason]));
 
-    const q = h("p", "pz-question", p.kind === "bid" ? "What do you bid?" : p.question);
+    const q = rich("p", "pz-question", p.kind === "bid" ? "What do you bid?" : p.question);
     host.appendChild(q);
 
     if (p.contract) host.appendChild(h("p", "pz-contract", `Contract: ${p.contract}. You are ${p.kind === "suit" ? "declarer" : SEAT_NAME[p.you]}.`));
@@ -366,17 +396,19 @@ export function initPuzzle(host, meta) {
     if (p.kind === "choice") {
       const opts = h("div", "pz-options");
       p.options.forEach((o) => {
-        const b = h("button", "pz-opt", `${o}${p.unit || ""}`);
+        const b = rich("button", "pz-opt", `${o}${p.unit || ""}`);
         b.type = "button";
         b.dataset.opt = o;
         b.addEventListener("click", () => answer(o));
         opts.appendChild(b);
       });
+      if (p.played) host.appendChild(trickTable(p.played));
       if (p.hand) {
         const hands = h("div", "pz-hands");
         if (p.dummyHand) hands.appendChild(handBlock("Dummy (North)", p.dummyHand));
         hands.appendChild(handBlock(p.dummyHand ? "Your hand (South)" : "Your hand", p.hand));
         host.appendChild(hands);
+        if (p.note) host.appendChild(h("p", "pz-hint muted", p.note));
       }
       host.appendChild(opts);
     } else if (p.kind === "suit") {
@@ -443,8 +475,8 @@ export function initPuzzle(host, meta) {
       const verdict = right
         ? (p.answers.length > 1 && choice !== p.best ? `✓ Right (${answerText(p, p.best)} is the usual card).` : "✓ Right.")
         : `✗ Not this time: the answer is ${answerText(p, p.best)}.`;
-      fb.appendChild(h("p", "pz-verdict", verdict));
-      fb.appendChild(h("p", "pz-why", p.why));
+      fb.appendChild(rich("p", "pz-verdict", verdict));
+      fb.appendChild(rich("p", "pz-why", p.why));
       fb.appendChild(h("p", "pz-source", p.card + (/^(Card \d|Conventions)/.test(p.card) ? " (Andrew Robson flip chart)" : /^Tip /.test(p.card) ? " (Andrew Robson, Bridge: A Pack of Do's and Don'ts)" : "")));
       if (after) fb.appendChild(h("p", "pz-back", srs.comeBackText(before, after, right, day)));
       const row = h("div", "pz-next-row");

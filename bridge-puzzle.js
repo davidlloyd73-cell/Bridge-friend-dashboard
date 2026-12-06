@@ -1552,15 +1552,29 @@ function genExtraTricks(rand) {
   fill(T1, t1y, t1d, [14, 13, 12].slice(0, tops1), 9);
   fill(T2, t2y, t2d, [14, 13, 12].slice(0, tops2), 9);
   if (!spare.length || you.length !== 13 || dummy.length !== 13) return null;
-  const hand = makeHand(you), dummyHand = makeHand(dummy);
-  const lead = spare[0];
-  const count = [[L, 2], [T1, tops1], [T2, tops2]].sort((a, b) => b[0] - a[0])
-    .map(([s, n]) => `${plural(n, "top trick")} in ${SUIT_NAME[s]}`).join(", ");
+  // The first trick, spelt out card by card, then taken out of the hands shown.
+  const lead = spare[0], ct = (r) => cardText(L, r);
+  const inL = (cards) => cards.filter((c) => c.s === L).map((c) => c.r).sort((x, y) => x - y);
+  const yL = inL(you), dL = inL(dummy);
+  let dPlay, ePlay, yPlay, trickText;
+  if (yL.some((r) => r >= 13)) {
+    dPlay = dL[0]; ePlay = pick(rand, [12, 11, 10]); yPlay = yL.find((r) => r >= 13);
+    trickText = `West leads the ${ct(lead)}. Dummy plays the ${ct(dPlay)}, East the ${ct(ePlay)}, and you win with your ${ct(yPlay)}.`;
+  } else {
+    dPlay = 13; ePlay = spare.length > 1 ? spare[1] : 10; yPlay = yL[0];
+    trickText = `West leads the ${ct(lead)}. You play dummy's ${ct(dPlay)}, East follows with the ${ct(ePlay)}, you play the ${ct(yPlay)}, and dummy's king wins.`;
+  }
+  const without = (cards, r) => cards.filter((c) => !(c.s === L && c.r === r));
+  const hand = makeHand(without(you, yPlay)), dummyHand = makeHand(without(dummy, dPlay));
+  const count = [[L, 1], [T1, tops1], [T2, tops2]].sort((x, y) => y[0] - x[0])
+    .map(([s, n]) => `${n} in ${SUIT_NAME[s]}`).join(", ");
   return {
     kind: "choice", hand, dummyHand, options: [3, 2, 1, 0].map((s) => SUIT_OPTION[s]),
     answers: [SUIT_OPTION[E]], best: SUIT_OPTION[E],
-    question: `You are declarer in 3NT. West leads the ${cardText(L, lead)} and you win the trick. Which suit do you play next?`,
-    why: `Count your top tricks first: ${count}, ${top} in all, so you need ${9 - top} more. The sure ones are in ${SUIT_NAME[E]}, where K-Q-J-10 will make three tricks once the ace has gone. Play ${SUIT_NAME[E]} now, while you still hold a stopper in every other suit: whatever they return, you win and take your nine. Cash your aces and kings first and you set up the defenders' cards in those suits, so when they take the ace of ${SUIT_NAME[E]} they have winners to cash. Top tricks can wait; play like the tortoise, not the hare.`,
+    played: { suit: L, lead, dummy: dPlay, east: ePlay, you: yPlay },
+    question: `You are declarer in 3NT, so you need nine tricks. ${trickText} That is one trick won; the cards below are what is left. Which suit do you play next?`,
+    note: "You are South. Dummy (North) is your partner's hand, laid face up on the table: you choose the cards from both. East and West are the opponents, and their cards are hidden.",
+    why: `Count your tricks first. One is already won, and there are top tricks (aces and kings you can take at once) still to come: ${count}. That makes ${top} in all, so you need ${9 - top} more. The sure ones are in ${SUIT_NAME[E]}, where K-Q-J-10 will make three tricks once the opponents' ace has gone. Play ${SUIT_NAME[E]} now, while you still hold a top card in every other suit: whatever they play back, you can win it and take your nine. Cash your aces and kings first and you set up the defenders' cards in those suits, so when they take the ace of ${SUIT_NAME[E]} they have winners to cash. Top tricks can wait; play like the tortoise, not the hare.`,
     card: TIP9C, tag: "Declarer play",
   };
 }

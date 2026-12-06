@@ -7,6 +7,7 @@
 @media (min-width: 760px) { .win-puzzle { grid-column: span 2; } }
 
 .pz-red { color: var(--bad); }
+.pz-opt .pz-red { font-weight: 700; }
 .pz-question { margin: 0 0 6px; font: 600 1.05rem var(--font-display); color: var(--ink); }
 .pz-contract { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); }
 
@@ -36,6 +37,7 @@
 .pz-card { font: 600 1rem var(--font-mono); min-width: 34px; min-height: 34px; padding: 2px 6px; border-radius: 6px;
   border: 1px solid var(--line); background: var(--navy-800); color: var(--ink); cursor: pointer; }
 .pz-card.pz-red { color: var(--bad); }
+.pz-opt .pz-red { font-weight: 700; }
 .pz-card:hover:not(:disabled) { border-color: var(--teal); }
 .pz-card:disabled { opacity: .45; cursor: default; }
 
@@ -165,3 +167,13 @@ html.pz-noscroll { overflow: hidden; }
 @media (min-width: 760px) {
   .win-puzzle.is-popped .pz-bar, .win-puzzle.is-popped .pz-panels { zoom: 1.3; }
 }
+
+/* The first trick as a little table: North top, West left, East right, South bottom. */
+.pz-table { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: ". n ." "w felt e" ". s ."; gap: 6px; max-width: 340px; margin: 8px auto 12px; align-items: center; }
+.pz-seatcell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, transparent); text-align: center; }
+.pz-at-N { grid-area: n; } .pz-at-W { grid-area: w; } .pz-at-E { grid-area: e; } .pz-at-S { grid-area: s; }
+.pz-seatname { font-size: .72rem; color: var(--ink-soft); line-height: 1.2; }
+.pz-played { font: 700 1.25rem var(--font-mono); }
+.pz-won { border: 2px solid var(--good); }
+.pz-wontag { font-size: .7rem; font-weight: 700; color: var(--good); }
+.pz-felt { grid-area: felt; text-align: center; font-size: .72rem; color: var(--ink-soft); padding: 10px 0; border-radius: 10px; background: color-mix(in srgb, var(--good) 12%, transparent); }
