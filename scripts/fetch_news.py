@@ -15,7 +15,33 @@ OUT = Path(__file__).resolve().parent.parent / "news.json"
 PER_WINDOW = 12
 
 # Per-window headline filters: Deadline and Variety mix TV in with the films.
-SKIP = {"film": re.compile(r"\b(season \d+|series|sitcom|showrunner|renewed|streamer)\b", re.I)}
+SKIP = {
+    "film": re.compile(r"\b(season \d+|series|sitcom|showrunner|renewed|streamer)\b", re.I),
+    # Staying well is for four fit seventy-year-olds: no maternity or children's
+    # health, no NHS politics, no drug-trial or outbreak news.
+    "well": re.compile(
+        r"\b(pregnan\w*|maternity|midwi\w*|bab(y|ies)|toddlers?|infants?|child(ren)?|kids?|teen\w*|"
+        r"school\w*|parent\w*|ivf|fertility|periods?|"
+        r"nhs|strikes?|ministers?|streeting|government|labour|tory|tories|mps?|inquiry|scandal|"
+        r"waiting lists?|trusts?|resident doctors?|junior doctors?|funding|pharmac\w*|shortages?|"
+        r"trials?|regulators?|lawsuit|court|outbreak|ebola|cholera|measles|"
+        r"trump|rfk|kennedy|medicaid|fda|cdc)\b", re.I),
+    # The Guardian files letters and obituaries under gardens too.
+    "garden": re.compile(r"\b(letters?|obituar\w*)\b", re.I),
+}
+
+# Staying well again: stories on these subjects go first, and the rest only top
+# the window up when there are too few of them.
+PREFER = {
+    "well": re.compile(
+        r"\b(exercis\w*|walk\w*|steps|fitness|strength\w*|muscles?|balance|falls?|yoga|pilates|"
+        r"swim\w*|cycl\w*|stretch\w*|sleep\w*|insomnia|naps?|diet\w*|eat\w*|foods?|protein|fibre|"
+        r"vitamins?|supplements?|alcohol|drink\w*|coffee|tea|weight|memory|brain|dementia|"
+        r"alzheimer\w*|cognit\w*|heart|blood pressure|cholesterol|stroke|bones?|joints?|knees?|"
+        r"hips?|backs?|arthritis|osteoporosis|hearing|eyes?|eyesight|vision|teeth|"
+        r"age?ing|older|longevity|retire\w*|lonel\w*|friend\w*|mood|stress|happ\w*|habits?)\b", re.I),
+}
+PREFER_MIN = 6
 
 WINDOWS = {
     "art": [
@@ -41,6 +67,20 @@ WINDOWS = {
         ("The Guardian", "https://www.theguardian.com/food/restaurants/rss"),
         ("Jay Rayner", "https://www.theguardian.com/profile/jayrayner/rss"),
         ("Eater London", "https://london.eater.com/rss/index.xml"),
+    ],
+    "well": [
+        ("The Guardian", "https://www.theguardian.com/lifeandstyle/health-and-wellbeing/rss"),
+        ("The Guardian", "https://www.theguardian.com/lifeandstyle/fitness/rss"),
+        ("BBC News", "https://feeds.bbci.co.uk/news/health/rss.xml"),
+        ("The Conversation", "https://theconversation.com/uk/health/articles.atom"),
+    ],
+    "travel": [
+        ("The Guardian", "https://www.theguardian.com/travel/uk/rss"),
+        ("The Guardian", "https://www.theguardian.com/travel/europe/rss"),
+    ],
+    "garden": [
+        ("The Guardian", "https://www.theguardian.com/lifeandstyle/gardens/rss"),
+        ("The Middle-Sized Garden", "https://www.themiddlesizedgarden.co.uk/feed/"),
     ],
     "doom": [
         ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
@@ -110,6 +150,20 @@ def fetch(source, url):
     return items
 
 
+def choose(win, items):
+    """One window's stories, newest first, after its SKIP and PREFER filters."""
+    if win in SKIP:
+        items = [i for i in items if not SKIP[win].search(i["title"])]
+    items = sorted(items, key=lambda i: i["date"] or "", reverse=True)
+    if win in PREFER:
+        wanted = [i for i in items if PREFER[win].search(i["title"] + " " + i["summary"])]
+        if len(wanted) >= PREFER_MIN:
+            items = wanted
+        else:
+            items = wanted + [i for i in items if i not in wanted]
+    return items[:PER_WINDOW]
+
+
 def main():
     old = {}
     if OUT.exists():
@@ -133,10 +187,7 @@ def main():
             if it["url"] not in seen:
                 seen.add(it["url"])
                 unique.append(it)
-        if win in SKIP:
-            unique = [i for i in unique if not SKIP[win].search(i["title"])]
-        unique.sort(key=lambda i: i["date"] or "", reverse=True)
-        result[win] = unique[:PER_WINDOW] or old.get(win, [])
+        result[win] = choose(win, unique) or old.get(win, [])
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "windows": result}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT.name}; {failures} feed failure(s)")
