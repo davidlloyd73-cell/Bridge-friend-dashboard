@@ -10,10 +10,10 @@
 import {
   makeProblem, legalBids, bidText, parseCard, cardId, rankStr, SYM, SEAT_NAME,
   TYPES,
-} from "./bridge-puzzle.js?v=20261206e";
-import { CONFIG } from "./config.js?v=20261206e";
-import * as srs from "./srs.js?v=20261206e";
-import { createLog } from "./puzzle-log.js?v=20261206e";
+} from "./bridge-puzzle.js?v=20261206f";
+import { CONFIG } from "./config.js?v=20261206f";
+import * as srs from "./srs.js?v=20261206f";
+import { createLog } from "./puzzle-log.js?v=20261206f";
 
 const STORE = "bridgePuzzleStreak";
 const K_PLAYER = "bridgePuzzlePlayer";
@@ -49,6 +49,26 @@ function callNode(call) {
   if (call === "X") return h("span", "pz-dbl", "Dbl");
   const strain = "CDHSN".indexOf(call[1]);
   return label(bidText(call), strain);
+}
+
+/** The first trick laid out as at the table: North at the top, you (South)
+ *  at the bottom, the winning card ringed. For declarer problems that say
+ *  which cards were played (p.played). */
+function trickTable(pl) {
+  const box = h("div", "pz-table");
+  box.setAttribute("role", "img");
+  const win = pl.you > pl.dummy ? "S" : "N";
+  const seats = [["N", "North · dummy", pl.dummy], ["W", "West · led", pl.lead], ["E", "East", pl.east], ["S", "South · you", pl.you]];
+  box.setAttribute("aria-label", "The first trick: " + seats.map(([, name, r]) => `${name} ${SYM[pl.suit]}${rankStr(r)}`).join(", "));
+  seats.forEach(([k, name, r]) => {
+    const cell = h("div", `pz-seatcell pz-at-${k}${k === win ? " pz-won" : ""}`);
+    cell.appendChild(h("span", "pz-seatname", name));
+    cell.appendChild(h("span", "pz-played" + (RED.has(pl.suit) ? " pz-red" : ""), `${SYM[pl.suit]}${rankStr(r)}`));
+    if (k === win) cell.appendChild(h("span", "pz-wontag", "wins"));
+    box.appendChild(cell);
+  });
+  box.appendChild(h("div", "pz-felt", "Trick 1"));
+  return box;
 }
 
 // ---- Streak (this device only; storage can be unavailable) ----------------
@@ -382,6 +402,7 @@ export function initPuzzle(host, meta) {
         b.addEventListener("click", () => answer(o));
         opts.appendChild(b);
       });
+      if (p.played) host.appendChild(trickTable(p.played));
       if (p.hand) {
         const hands = h("div", "pz-hands");
         if (p.dummyHand) hands.appendChild(handBlock("Dummy (North)", p.dummyHand));
