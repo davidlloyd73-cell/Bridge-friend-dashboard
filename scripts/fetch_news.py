@@ -20,11 +20,7 @@ SKIP = {"film": re.compile(r"\b(season \d+|series|sitcom|showrunner|renewed|stre
 WINDOWS = {
     "art": [
         ("The Guardian", "https://www.theguardian.com/artanddesign/art/rss"),
-        ("Hyperallergic", "https://hyperallergic.com/feed/"),
-        ("TRY Hyperallergic /rss/", "https://hyperallergic.com/rss/"),
-        ("TRY Hyperallergic /feed", "https://hyperallergic.com/feed"),
-        ("TRY Hyperallergic /latest/rss/", "https://hyperallergic.com/latest/rss/"),
-        ("TRY Hyperallergic www /feed/", "https://www.hyperallergic.com/feed/"),
+        ("Hyperallergic", "https://hyperallergic.com/rss/"),
         ("ARTnews", "https://www.artnews.com/feed/"),
         ("Artnet News", "https://news.artnet.com/feed"),
     ],
@@ -35,14 +31,20 @@ WINDOWS = {
     ],
     "theatre": [
         ("The Guardian", "https://www.theguardian.com/stage/rss"),
-        ("Evening Standard", "https://www.standard.co.uk/culture/theatre/rss"),
-        ("TRY Standard /culture/rss", "https://www.standard.co.uk/culture/rss"),
-        ("TRY Standard /rss", "https://www.standard.co.uk/rss"),
-        ("TRY Standard /topic/theatre/rss", "https://www.standard.co.uk/topic/theatre/rss"),
-        ("TRY WhatsOnStage", "https://www.whatsonstage.com/feed/"),
-        ("TRY The Stage", "https://www.thestage.co.uk/feed"),
-        ("TRY London Theatre", "https://www.londontheatre.co.uk/rss.xml"),
-        ("TRY Time Out theatre", "https://www.timeout.com/london/theatre/rss"),
+        ("TRY Telegraph", "https://www.telegraph.co.uk/theatre/rss.xml"),
+        ("TRY Independent", "https://www.independent.co.uk/arts-entertainment/theatre-dance/rss"),
+        ("TRY The Stage rss", "https://www.thestage.co.uk/rss"),
+        ("TRY The Stage news", "https://www.thestage.co.uk/news/rss"),
+        ("TRY WhatsOnStage news", "https://www.whatsonstage.com/news/feed/"),
+        ("TRY London Theatre 1", "https://www.londontheatre1.com/feed/"),
+        ("TRY Theatre Weekly", "https://theatreweekly.com/feed/"),
+        ("TRY West End Theatre", "https://www.westendtheatre.com/feed/"),
+        ("TRY Arts Desk theatre", "https://theartsdesk.com/theatre/rss.xml"),
+        ("TRY Arts Desk all", "https://theartsdesk.com/rss.xml"),
+        ("TRY Reviews Hub", "https://www.thereviewshub.com/feed/"),
+        ("TRY Exeunt", "https://exeuntmagazine.com/feed/"),
+        ("TRY BroadwayWorld UK", "https://www.broadwayworld.com/uk-regional/rss.cfm"),
+        ("TRY British Theatre Guide", "https://www.britishtheatreguide.info/rss/news.xml"),
     ],
     "music": [
         ("The Guardian", "https://www.theguardian.com/music/classicalmusicandopera/rss"),
@@ -57,10 +59,7 @@ WINDOWS = {
         ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
         ("LessWrong", "https://www.lesswrong.com/feed.xml"),
         ("Alignment Forum", "https://www.alignmentforum.org/feed.xml"),
-        ("Don't Worry About the Vase", "https://thezvi.substack.com/feed"),
-        ("TRY Zvi wordpress", "https://thezvi.wordpress.com/feed/"),
-        ("TRY Zvi wordpress atom", "https://thezvi.wordpress.com/feed/atom/"),
-        ("TRY Zvi substack www", "https://www.thezvi.substack.com/feed"),
+        ("Don't Worry About the Vase", "https://thezvi.wordpress.com/feed/"),
     ],
 }
 
@@ -147,7 +146,8 @@ def main():
             try:
                 got = fetch(source, url)
                 items += got[:PER_WINDOW]
-                print(f"ok   {win:8} {source}: {len(got)}")
+                newest = max((i["date"] or "" for i in got), default="")[:10]
+                print(f"ok   {win:8} {source}: {len(got)} (newest {newest or 'undated'})")
             except Exception as e:  # one bad feed must not sink the run
                 failures += 1
                 print(f"FAIL {win:8} {source}: {e}", file=sys.stderr)
