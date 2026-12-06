@@ -7,6 +7,7 @@
 @media (min-width: 760px) { .win-puzzle { grid-column: span 2; } }
 
 .pz-red { color: var(--bad); }
+.pz-opt .pz-red { font-weight: 700; }
 .pz-question { margin: 0 0 6px; font: 600 1.05rem var(--font-display); color: var(--ink); }
 .pz-contract { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); }
 
@@ -36,6 +37,7 @@
 .pz-card { font: 600 1rem var(--font-mono); min-width: 34px; min-height: 34px; padding: 2px 6px; border-radius: 6px;
   border: 1px solid var(--line); background: var(--navy-800); color: var(--ink); cursor: pointer; }
 .pz-card.pz-red { color: var(--bad); }
+.pz-opt .pz-red { font-weight: 700; }
 .pz-card:hover:not(:disabled) { border-color: var(--teal); }
 .pz-card:disabled { opacity: .45; cursor: default; }
 

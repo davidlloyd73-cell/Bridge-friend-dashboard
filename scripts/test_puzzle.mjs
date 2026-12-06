@@ -262,6 +262,13 @@ eq("8♣ opening points are the ordinary overcall problem", lightOvercall(H("KQ8
 for (let seed = 1; seed <= 300; seed++) {
   const p = makeProblem(seed, "extratricks");
   const e = [3, 2, 1, 0][p.options.indexOf(p.best)];
+  // Put the first trick's two cards back to check the deal as it was made.
+  p.hand.suits[p.played.suit].push(p.played.you); p.dummyHand.suits[p.played.suit].push(p.played.dummy);
+  [p.hand, p.dummyHand].forEach((x) => x.suits[p.played.suit].sort((a, b) => b - a));
+  const ours = [...p.hand.suits[p.played.suit], ...p.dummyHand.suits[p.played.suit]];
+  const trickOk = ![p.played.lead, p.played.east].some((r) => ours.includes(r)) && p.played.lead !== p.played.east
+    && Math.max(p.played.you, p.played.dummy) > Math.max(p.played.lead, p.played.east) && p.question.includes("West leads");
+  if (!trickOk) { fails++; console.log("FAIL 9♣ first trick", seed); }
   const both = [...p.hand.suits[e], ...p.dummyHand.suits[e]];
   const cards = [p.hand, p.dummyHand].flatMap((x) => x.suits.flatMap((rs, s) => rs.map((r) => `${s}:${r}`)));
   const tops = [0, 1, 2, 3].filter((s) => s !== e).reduce((n, s) => {
@@ -284,7 +291,7 @@ for (let seed = 1; seed <= N; seed++) {
   if (!p) { fails++; console.log("FAIL no problem for seed", seed); continue; }
   byType[p.type] = (byType[p.type] || 0) + 1;
   const all = p.hand ? p.hand.suits.flatMap((rs, s) => rs.map((r) => `${s}:${r}`)) : null;
-  if (all && (all.length !== 13 || new Set(all).size !== 13)) { fails++; console.log("FAIL bad hand", seed); }
+  if (all && (all.length !== (p.played ? 12 : 13) || new Set(all).size !== all.length)) { fails++; console.log("FAIL bad hand", seed); }
   if (p.kind === "bid") {
     const legal = legalBids(p.calls);
     if (!p.answers.every((a) => legal.includes(a))) { fails++; console.log("FAIL illegal answer", seed, p.calls, p.answers); }
