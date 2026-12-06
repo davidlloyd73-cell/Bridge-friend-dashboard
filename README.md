@@ -235,8 +235,8 @@ afterwards: a **"round scoping verification"** group prints each player's round
 total next to the raw column-L sum, plus the list of sessions in the round, so
 you can confirm the new start date took effect.
 
-(The `<h1>` and `<title>` on `race.html` still say "Race to 50,000" — if you ever
-change `TARGET`, edit those two lines by hand.)
+(The Race page's title and heading follow `TARGET` too: `race.js` sets them when
+the page loads.)
 
 ### 🌙 Sessions that run past midnight
 
