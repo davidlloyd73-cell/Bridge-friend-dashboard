@@ -172,6 +172,39 @@ def fetch(source, url):
     return items
 
 
+# Words too common to say two headlines are about the same thing.
+COMMON = set("""about after again amid been being first from have here into just last more most over says
+    than that their there these they this what when where which while will with would your year years
+    review london best news""".split())
+
+
+def key_words(title):
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) > 3 and w not in COMMON}
+
+
+def same_story(a, b):
+    """Two publishers on one event: the same link, or headlines sharing at
+    least three telling words that make up half of the shorter one."""
+    if a["url"] == b["url"]:
+        return True
+    wa, wb = key_words(a["title"]), key_words(b["title"])
+    shared = wa & wb
+    return len(shared) >= 3 and 2 * len(shared) >= min(len(wa), len(wb))
+
+
+def one_each(win, items, shown):
+    """Drop stories an earlier window already shows, and all but the newest
+    telling of a story within this one."""
+    kept = []
+    for it in sorted(items, key=lambda i: i["date"] or "", reverse=True):
+        twin = next((o for o in shown + kept if same_story(it, o)), None)
+        if twin is None:
+            kept.append(it)
+        else:
+            print(f"dup  {win:8} {it['source']}: {it['title'][:60]!r} = {twin['source']}: {twin['title'][:60]!r}")
+    return kept
+
+
 def pick(items, room=PER_WINDOW):
     """The newest `room` stories, no publisher taking more than PER_SOURCE
     unless the others can't fill the space."""
@@ -206,7 +239,7 @@ def main():
             old, sample = was.get("windows", {}), was.get("doom_sample", [])
         except ValueError:
             pass
-    result, failures = {}, 0
+    result, failures, shown = {}, 0, []
     for win, feeds in WINDOWS.items():
         items = []
         for source, url in feeds:
@@ -228,7 +261,9 @@ def main():
             if it["url"] not in seen:
                 seen.add(it["url"])
                 unique.append(it)
-        result[win] = choose(win, unique) or old.get(win, [])
+        chosen = choose(win, one_each(win, unique, shown))
+        shown += chosen
+        result[win] = chosen or old.get(win, [])
         if win == "doom" and unique:
             # Four headlines are too few to take a temperature from, so the
             # meter gets the text of the newest dozen.
