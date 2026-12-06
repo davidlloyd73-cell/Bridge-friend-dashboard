@@ -21,6 +21,10 @@ WINDOWS = {
     "art": [
         ("The Guardian", "https://www.theguardian.com/artanddesign/art/rss"),
         ("Hyperallergic", "https://hyperallergic.com/feed/"),
+        ("TRY Hyperallergic /rss/", "https://hyperallergic.com/rss/"),
+        ("TRY Hyperallergic /feed", "https://hyperallergic.com/feed"),
+        ("TRY Hyperallergic /latest/rss/", "https://hyperallergic.com/latest/rss/"),
+        ("TRY Hyperallergic www /feed/", "https://www.hyperallergic.com/feed/"),
         ("ARTnews", "https://www.artnews.com/feed/"),
         ("Artnet News", "https://news.artnet.com/feed"),
     ],
@@ -32,6 +36,13 @@ WINDOWS = {
     "theatre": [
         ("The Guardian", "https://www.theguardian.com/stage/rss"),
         ("Evening Standard", "https://www.standard.co.uk/culture/theatre/rss"),
+        ("TRY Standard /culture/rss", "https://www.standard.co.uk/culture/rss"),
+        ("TRY Standard /rss", "https://www.standard.co.uk/rss"),
+        ("TRY Standard /topic/theatre/rss", "https://www.standard.co.uk/topic/theatre/rss"),
+        ("TRY WhatsOnStage", "https://www.whatsonstage.com/feed/"),
+        ("TRY The Stage", "https://www.thestage.co.uk/feed"),
+        ("TRY London Theatre", "https://www.londontheatre.co.uk/rss.xml"),
+        ("TRY Time Out theatre", "https://www.timeout.com/london/theatre/rss"),
     ],
     "music": [
         ("The Guardian", "https://www.theguardian.com/music/classicalmusicandopera/rss"),
@@ -47,6 +58,9 @@ WINDOWS = {
         ("LessWrong", "https://www.lesswrong.com/feed.xml"),
         ("Alignment Forum", "https://www.alignmentforum.org/feed.xml"),
         ("Don't Worry About the Vase", "https://thezvi.substack.com/feed"),
+        ("TRY Zvi wordpress", "https://thezvi.wordpress.com/feed/"),
+        ("TRY Zvi wordpress atom", "https://thezvi.wordpress.com/feed/atom/"),
+        ("TRY Zvi substack www", "https://www.thezvi.substack.com/feed"),
     ],
 }
 
@@ -86,7 +100,7 @@ def fetch(source, url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as r:
         root = ET.fromstring(r.read())
-    items = []
+    items, sample = [], None
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
             continue
@@ -99,6 +113,7 @@ def fetch(source, url):
         when = parse_date(text_of(first(f, "pubDate", "published", "updated", "date")))
         summary = text_of(first(f, "description", "summary"))
         if not (title and href.startswith("http")):
+            sample = sample or node
             continue
         items.append({
             "title": title,
@@ -107,6 +122,14 @@ def fetch(source, url):
             "date": when.isoformat() if when else None,
             "summary": summary[:220].rsplit(" ", 1)[0] + "…" if len(summary) > 220 else summary,
         })
+    if not items:
+        # Say what came back, so an empty feed shows up in the log as a failure
+        # with enough detail to see why nothing was usable.
+        if sample is None:
+            kids = sorted({local(c.tag) for c in root.iter()})[:15]
+            raise ValueError(f"no items: root <{local(root.tag)}> holds {kids}")
+        raise ValueError("no usable items; first is "
+                         + " ".join(ET.tostring(sample, encoding="unicode")[:600].split()))
     return items
 
 
