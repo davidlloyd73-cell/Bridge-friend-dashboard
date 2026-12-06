@@ -26,7 +26,7 @@ SKIP = {
         r"school\w*|parent\w*|ivf|fertility|periods?|"
         r"nhs|strikes?|ministers?|streeting|government|labour|tory|tories|mps?|inquiry|scandal|"
         r"waiting lists?|trusts?|resident doctors?|junior doctors?|funding|pharmac\w*|shortages?|"
-        r"trials?|regulators?|lawsuit|court|outbreak|ebola|cholera|measles|"
+        r"trial\w*|regulators?|lawsuit|court|outbreak|ebola|cholera|measles|"
         r"trump|rfk|kennedy|medicaid|fda|cdc)\b", re.I),
     # The Guardian files letters and obituaries under gardens too.
     "garden": re.compile(r"\b(letters?|obituar\w*)\b", re.I),
