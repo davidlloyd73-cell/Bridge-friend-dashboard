@@ -12,7 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "news.json"
-PER_WINDOW = 12
+PER_FEED = 12    # stories read from each feed, before the filters and the choosing
+PER_WINDOW = 4   # headlines shown in each window
+PER_SOURCE = 2   # at most this many of them from one publisher, when others have stories
 
 # Per-window headline filters: Deadline and Variety mix TV in with the films.
 SKIP = {"film": re.compile(r"\b(season \d+|series|sitcom|showrunner|renewed|streamer)\b", re.I)}
@@ -119,6 +121,20 @@ def fetch(source, url):
     return items
 
 
+def pick(items):
+    """The newest PER_WINDOW stories, no publisher taking more than PER_SOURCE
+    unless the others can't fill the window."""
+    items = sorted(items, key=lambda i: i["date"] or "", reverse=True)
+    count, chosen = {}, []
+    for it in items:
+        if count.get(it["source"], 0) < PER_SOURCE:
+            count[it["source"]] = count.get(it["source"], 0) + 1
+            chosen.append(it)
+    chosen = chosen[:PER_WINDOW]
+    chosen += [i for i in items if i not in chosen][:PER_WINDOW - len(chosen)]
+    return sorted(chosen, key=lambda i: i["date"] or "", reverse=True)
+
+
 def main():
     old = {}
     if OUT.exists():
@@ -132,7 +148,7 @@ def main():
         for source, url in feeds:
             try:
                 got = fetch(source, url)
-                items += got[:PER_WINDOW]
+                items += got[:PER_FEED]
                 newest = max((i["date"] or "" for i in got), default="")[:10]
                 print(f"ok   {win:8} {source}: {len(got)} (newest {newest or 'undated'})")
             except Exception as e:  # one bad feed must not sink the run
@@ -145,8 +161,7 @@ def main():
                 unique.append(it)
         if win in SKIP:
             unique = [i for i in unique if not SKIP[win].search(i["title"])]
-        unique.sort(key=lambda i: i["date"] or "", reverse=True)
-        result[win] = unique[:PER_WINDOW] or old.get(win, [])
+        result[win] = pick(unique) or old.get(win, [])
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "windows": result}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT.name}; {failures} feed failure(s)")
