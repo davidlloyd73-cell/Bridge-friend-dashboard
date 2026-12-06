@@ -46,7 +46,7 @@ PREFER_MIN = 6
 WINDOWS = {
     "art": [
         ("The Guardian", "https://www.theguardian.com/artanddesign/art/rss"),
-        ("Hyperallergic", "https://hyperallergic.com/feed/"),
+        ("Hyperallergic", "https://hyperallergic.com/rss/"),
         ("ARTnews", "https://www.artnews.com/feed/"),
         ("Artnet News", "https://news.artnet.com/feed"),
     ],
@@ -57,7 +57,7 @@ WINDOWS = {
     ],
     "theatre": [
         ("The Guardian", "https://www.theguardian.com/stage/rss"),
-        ("Evening Standard", "https://www.standard.co.uk/culture/theatre/rss"),
+        ("WhatsOnStage", "https://www.whatsonstage.com/news/feed/"),
     ],
     "music": [
         ("The Guardian", "https://www.theguardian.com/music/classicalmusicandopera/rss"),
@@ -65,8 +65,8 @@ WINDOWS = {
     ],
     "food": [
         ("The Guardian", "https://www.theguardian.com/food/restaurants/rss"),
-        ("Jay Rayner", "https://www.theguardian.com/profile/jayrayner/rss"),
-        ("Eater London", "https://london.eater.com/rss/index.xml"),
+        ("Jay Rayner", "https://www.ft.com/jay-rayner?format=rss"),
+        ("Hot Dinners", "https://www.hot-dinners.com/Gastroblog/Latest-news/feed/rss"),
     ],
     "well": [
         ("The Guardian", "https://www.theguardian.com/lifeandstyle/health-and-wellbeing/rss"),
@@ -86,7 +86,7 @@ WINDOWS = {
         ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
         ("LessWrong", "https://www.lesswrong.com/feed.xml"),
         ("Alignment Forum", "https://www.alignmentforum.org/feed.xml"),
-        ("Don't Worry About the Vase", "https://thezvi.substack.com/feed"),
+        ("Don't Worry About the Vase", "https://thezvi.wordpress.com/feed/"),
     ],
 }
 
@@ -126,7 +126,7 @@ def fetch(source, url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as r:
         root = ET.fromstring(r.read())
-    items = []
+    items, sample = [], None
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
             continue
@@ -139,6 +139,7 @@ def fetch(source, url):
         when = parse_date(text_of(first(f, "pubDate", "published", "updated", "date")))
         summary = text_of(first(f, "description", "summary"))
         if not (title and href.startswith("http")):
+            sample = sample or node
             continue
         items.append({
             "title": title,
@@ -147,6 +148,14 @@ def fetch(source, url):
             "date": when.isoformat() if when else None,
             "summary": summary[:220].rsplit(" ", 1)[0] + "…" if len(summary) > 220 else summary,
         })
+    if not items:
+        # Say what came back, so an empty feed shows up in the log as a failure
+        # with enough detail to see why nothing was usable.
+        if sample is None:
+            kids = sorted({local(c.tag) for c in root.iter()})[:15]
+            raise ValueError(f"no items: root <{local(root.tag)}> holds {kids}")
+        raise ValueError("no usable items; first is "
+                         + " ".join(ET.tostring(sample, encoding="unicode")[:600].split()))
     return items
 
 
@@ -178,7 +187,8 @@ def main():
             try:
                 got = fetch(source, url)
                 items += got[:PER_WINDOW]
-                print(f"ok   {win:8} {source}: {len(got)}")
+                newest = max((i["date"] or "" for i in got), default="")[:10]
+                print(f"ok   {win:8} {source}: {len(got)} (newest {newest or 'undated'})")
             except Exception as e:  # one bad feed must not sink the run
                 failures += 1
                 print(f"FAIL {win:8} {source}: {e}", file=sys.stderr)
