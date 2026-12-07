@@ -22,6 +22,16 @@
 - Static-only Workers/Pages sites cannot use runtime secrets. Don't suggest them.
 - Before bulk-deleting sites, cross-check repo links and portfolio links, list the candidates, and ask for confirmation.
 
+## Safety
+
+### Bulk changes
+For any bulk delete or dedup:
+- List what will be removed and what depends on each item.
+- Back up the relevant config first.
+- Test on one item, confirm the rest still works, then stop for a go-ahead.
+- If that test fails or removes something meant to stay, revert and stop.
+- Never change behaviour or cost settings as part of a tidy-up without asking.
+
 ## Tools & Connectors
 
 ### MCP connectors
