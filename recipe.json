@@ -1,28 +1,31 @@
 {
- "name": "Smokey sweetcorn and tofu fritters",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Smokey_sweetcorn_and_tofu_fritters.jpg?v=1716187456&width=1000",
- "category": "Brunch",
+ "name": "Chicken musakhan",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Chicken_musakhan.jpg?v=1716838494&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "350g silken tofu, broken up into 2cm pieces",
-  "200g frozen sweetcorn, defrosted, or freshly shaved corn from the cob",
-  "½ tsp chipotle chilli flakes",
-  "½ tsp sweet smoked paprika",
-  "¼ tsp ground turmeric",
-  "5 fresh Makrut lime leaves, woody stems discarded and then blitzed in a spice grinder to 1 tsp powder, or else just finely chopped",
-  "1 tsp maple syrup",
-  "4 tbsp rice flour; use a variety like ‘Doves’ rather than the glutinous type you'd use to make dumplings",
-  "10g coriander leaves, roughly chopped",
-  "1 green chilli, de-seeded and finely chopped (15g)",
-  "4 spring onions, finely sliced (30g)",
-  "70g French beans, trimmed and finely sliced into small rounds, about 2mm thick",
-  "60ml sunflower oil",
-  "4 lime wedges, to serve",
-  "salt"
+  "1 chicken (about 1.7kg), divided into 4 pieces (1.4kg) or 1kg chicken supremes (between 4 and 6, depending on size), skin on, if you prefer",
+  "120ml olive oil, plus 2–3 tbsp extra, to finish",
+  "1 tbsp ground cumin",
+  "3 tbsp sumac",
+  "½ tsp ground cinnamon",
+  "½ tsp ground allspice",
+  "30g pine nuts",
+  "3 large red onions, thinly sliced 2–3mm thick (500g)",
+  "4 taboon breads, or any flatbread (such as Arabic flatbread or naan bread) (330g)",
+  "5g parsley leaves, roughly chopped",
+  "salt and black pepper",
+  "300g greek-style yoghurt",
+  "1 lemon, quartered"
  ],
- "slug": "smokey-sweetcorn-tofu-fritters",
- "url": "https://ottolenghi.co.uk/pages/recipes/smokey-sweetcorn-tofu-fritters",
+ "slug": "chicken-musakhan",
+ "url": "https://ottolenghi.co.uk/pages/recipes/chicken-musakhan",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Rub the chicken with oil, cumin, sumac, cinnamon, allspice, salt and pepper and roast at 200°C fan until cooked (30 to 45 minutes depending on the cut). Keep the juices.",
+  "Fry the pine nuts in oil until golden and lift them out. In the same pan soften the onions slowly for about 15 minutes without browning, then stir in sumac and cumin.",
+  "Crisp the torn bread under the grill and lay it on a platter.",
+  "Layer on half the onions, the chicken and its juices, then the rest of the onions. Finish with pine nuts, parsley, sumac and oil, with yoghurt and lemon on the side."
+ ],
  "note": "",
- "date": "2026-12-07"
+ "date": "2026-12-08"
 }
