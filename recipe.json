@@ -1,17 +1,28 @@
 {
- "name": "Spiced olive pasta",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/w.png?v=1793702235&width=1000",
- "category": "Mains",
+ "name": "Asparagus with labneh, brown butter and burnt lemon",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Asparagus-with-labneh-brown-butter-and-burnt-lemon.jpg?v=1716187634&width=1000",
+ "category": "Sides",
  "ingredients": [
-  "200g pasta",
-  "4 tbsp Ottolenghi Pomegrante Harissa Olives tapenade",
-  "50g unsalted butter",
-  "75g feta cheese"
+  "900g thick-stemmed asparagus (2–3 bunches), woody ends trimmed (450g)",
+  "3 tbsp olive oil",
+  "70g unsalted butter",
+  "2 sprigs of thyme, plus 1 tsp picked leaves",
+  "1 tsp light soft brown sugar",
+  "salt and black pepper",
+  "650g Greek-style yoghurt",
+  "1 garlic clove, peeled and crushed",
+  "2 unwaxed lemons"
  ],
- "slug": "spiced-olive-pasta",
- "url": "https://ottolenghi.co.uk/pages/recipes/spiced-olive-pasta",
+ "slug": "asparagus-labneh-brown-butter-burnt-lemon",
+ "url": "https://ottolenghi.co.uk/pages/recipes/asparagus-labneh-brown-butter-burnt-lemon",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "The day before, salt the yoghurt and strain it overnight in a cloth under a weight to make labneh. Stir in the garlic.",
+  "Peel the lemons in strips. Bake most of the peel in a very hot oven until dry and blackened, then grind and sieve it to a powder. Shred the reserved strips finely.",
+  "Grill the oiled, seasoned asparagus in one layer on the top shelf for 8 to 10 minutes.",
+  "Brown the butter until nutty, add the thyme, sugar and a little of the lemon powder, then the chopped lemon segments and juice.",
+  "Spread the labneh, lay the asparagus on it, pour the butter over and finish with thyme, lemon powder and the peel."
+ ],
  "note": "",
- "date": "2026-12-09"
+ "date": "2026-12-10"
 }
