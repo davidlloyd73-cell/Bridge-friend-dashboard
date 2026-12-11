@@ -1,28 +1,30 @@
 {
- "name": "Asparagus with labneh, brown butter and burnt lemon",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Asparagus-with-labneh-brown-butter-and-burnt-lemon.jpg?v=1716187634&width=1000",
- "category": "Sides",
+ "name": "Red rice with mushrooms and cavolo nero",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Red_rice_with_mushrooms_and_cavolo_nero.jpg?v=1716187999&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "900g thick-stemmed asparagus (2–3 bunches), woody ends trimmed (450g)",
-  "3 tbsp olive oil",
-  "70g unsalted butter",
-  "2 sprigs of thyme, plus 1 tsp picked leaves",
-  "1 tsp light soft brown sugar",
-  "salt and black pepper",
-  "650g Greek-style yoghurt",
-  "1 garlic clove, peeled and crushed",
-  "2 unwaxed lemons"
+  "220g red rice (Camargue rice)",
+  "2 cinnamon sticks",
+  "4 cardamom pods,bashed in a pestle and mortar",
+  "30g parsley leaves, roughly chopped",
+  "20g dill, picked and roughly chopped",
+  "100g crisp shallots (store-bought or homemade)",
+  "30ml olive oil",
+  "300g portobello mushrooms, cut into 5mm-thick slices",
+  "300g oyster mushrooms, roughly torn into large pieces",
+  "½ tsp chilli flakes",
+  "30ml olive oil",
+  "5 garlic cloves, peeled and crushed",
+  "200g cavolo nero, stems discarded, leaves roughly shredded (130g)",
+  "30ml olive oil",
+  "2 preserved lemons (60g), skin and flesh finely chopped ( hard pith and seeds discarded)",
+  "1 lemon, zest finely grated, to get 1 tsp, and juiced, to get 1½ tbsp",
+  "fine sea salt and black pepper"
  ],
- "slug": "asparagus-labneh-brown-butter-burnt-lemon",
- "url": "https://ottolenghi.co.uk/pages/recipes/asparagus-labneh-brown-butter-burnt-lemon",
+ "slug": "red-rice-mushrooms-cavolo-nero",
+ "url": "https://ottolenghi.co.uk/pages/recipes/red-rice-mushrooms-cavolo-nero",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "The day before, salt the yoghurt and strain it overnight in a cloth under a weight to make labneh. Stir in the garlic.",
-  "Peel the lemons in strips. Bake most of the peel in a very hot oven until dry and blackened, then grind and sieve it to a powder. Shred the reserved strips finely.",
-  "Grill the oiled, seasoned asparagus in one layer on the top shelf for 8 to 10 minutes.",
-  "Brown the butter until nutty, add the thyme, sugar and a little of the lemon powder, then the chopped lemon segments and juice.",
-  "Spread the labneh, lay the asparagus on it, pour the butter over and finish with thyme, lemon powder and the peel."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-10"
+ "date": "2026-12-11"
 }
