@@ -219,4 +219,158 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(recipe)
     .catch(function () { recipe(null); });
+
+  // ---- Shares to think about (share.json, from scripts/fetch_shares.py) -----
+  // London prices arrive in pence; show pounds, which is how people think.
+  function money(v, cur) {
+    if (v == null) return "";
+    var pence = cur === "GBp" || cur === "GBX";
+    var n = pence ? v / 100 : v;
+    var sym = pence || cur === "GBP" ? "£" : cur === "USD" ? "$" : cur === "EUR" ? "€" : "";
+    return sym + n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (sym ? "" : " " + cur);
+  }
+
+  // "▲ 12.3% in a year": the arrow and the word carry the direction, not colour alone.
+  function change(pct, label) {
+    var s = el("span", "share-chg");
+    var up = pct >= 0;
+    s.appendChild(el("span", up ? "up" : "down", up ? "▲" : "▼"));
+    s.appendChild(document.createTextNode(" " + (up ? "up " : "down ") + Math.abs(pct).toFixed(1) + "% " + label));
+    return s;
+  }
+
+  function monthYear(iso) {
+    return new Date(iso + "T12:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  }
+  function dayMonth(iso) {
+    return new Date(iso + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+
+  // The five-year line. Move a finger or the mouse along it to read any month.
+  function spark(points, cur) {
+    var SVG = "http://www.w3.org/2000/svg", W = 300, H = 64, PAD = 5;
+    var vals = points.map(function (p) { return p[1]; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), span = hi - lo || 1;
+    var x = function (i) { return (i / (points.length - 1)) * W; };
+    var y = function (v) { return PAD + (1 - (v - lo) / span) * (H - 2 * PAD); };
+    var first = points[0], last = points[points.length - 1];
+    var resting = monthYear(first[0]) + " " + money(first[1], cur) + " → now " + money(last[1], cur);
+
+    var wrap = el("div", "share-spark");
+    var svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Share price over five years: " + resting);
+    var line = document.createElementNS(SVG, "polyline");
+    line.setAttribute("points", points.map(function (p, i) { return x(i).toFixed(1) + "," + y(p[1]).toFixed(1); }).join(" "));
+    svg.appendChild(line);
+    wrap.appendChild(svg);
+    var rule = el("span", "share-rule"), dot = el("span", "share-dot");
+    wrap.appendChild(rule); wrap.appendChild(dot);
+
+    var read = el("p", "share-read", resting);
+    var show = function (i) {
+      var left = (x(i) / W * 100) + "%";
+      rule.style.left = left; dot.style.left = left;
+      dot.style.top = (y(points[i][1]) / H * 100) + "%";
+      wrap.classList.add("on");
+      read.textContent = monthYear(points[i][0]) + ": " + money(points[i][1], cur);
+    };
+    wrap.addEventListener("pointermove", function (e) {
+      var box = wrap.getBoundingClientRect();
+      var f = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+      show(Math.round(f * (points.length - 1)));
+    });
+    var rest = function () { wrap.classList.remove("on"); read.textContent = resting; };
+    wrap.addEventListener("pointerleave", rest);
+    wrap.addEventListener("pointercancel", rest);
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(wrap); frag.appendChild(read);
+    return frag;
+  }
+
+  function reasons(title, cls, items) {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(el("h4", "sub", title));
+    var ul = el("ul", "share-why " + cls);
+    (items || []).forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    frag.appendChild(ul);
+    return frag;
+  }
+
+  function shareCard(p) {
+    var card = el("article", "share");
+    var head = el("h3", "share-name");
+    head.appendChild(el("span", "share-mkt", p.market));
+    var a = el("a", null, p.name);
+    a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+    head.appendChild(a);
+    card.appendChild(head);
+    card.appendChild(el("p", "share-what", p.what));
+
+    if (p.price != null) {
+      var line = el("p", "share-price");
+      line.appendChild(el("strong", null, money(p.price, p.currency)));
+      if (p.change_1y != null) line.appendChild(change(p.change_1y, "in a year"));
+      if (p.change_5y != null) line.appendChild(change(p.change_5y, "in five years"));
+      card.appendChild(line);
+      if (p.spark && p.spark.length > 2) card.appendChild(spark(p.spark, p.currency));
+      if (p.low_52w != null && p.high_52w != null) {
+        card.appendChild(el("p", "share-range", "This year's range: " + money(p.low_52w, p.currency) + " to " + money(p.high_52w, p.currency)));
+      }
+    } else {
+      card.appendChild(el("p", "muted", "Price unavailable just now."));
+    }
+
+    card.appendChild(el("h4", "sub", "History"));
+    card.appendChild(el("p", "share-story", p.story));
+    card.appendChild(reasons("Why you might buy", "for", p.buy));
+    card.appendChild(reasons("Why you might not", "against", p.dont));
+    return card;
+  }
+
+  function shares(d) {
+    var box = document.getElementById("shares");
+    if (!box) return;
+    box.textContent = "";
+    if (!d || !d.picks || !d.picks.length) {
+      box.appendChild(el("p", "muted", "No shares to show just now."));
+      return;
+    }
+    var meta = document.getElementById("shares-meta");
+    if (meta && d.week) meta.textContent = "Week of " + dayMonth(d.week);
+
+    var pair = el("div", "share-pair");
+    d.picks.forEach(function (p) { pair.appendChild(shareCard(p)); });
+    box.appendChild(pair);
+
+    var past = (d.past || []).filter(function (q) { return q.change != null; });
+    if (past.length) {
+      box.appendChild(el("h4", "sub", "Earlier pairs, and how they have done since"));
+      var ul = el("ul", "share-past");
+      past.forEach(function (q) {
+        var li = el("li");
+        li.appendChild(el("span", "share-mkt", q.market));
+        li.appendChild(document.createTextNode(q.name + ", " + dayMonth(q.week) + ": " +
+          money(q.picked_price, q.currency) + " then, " + money(q.price, q.currency) + " now"));
+        li.appendChild(change(q.change, ""));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+
+    var asOf = d.picks.map(function (p) { return p.as_of; }).filter(Boolean).sort().pop();
+    box.appendChild(el("p", "share-note",
+      "Something to think about, not advice: do your own research, and shares can fall as well as rise. " +
+      "A new pair each Monday. Share prices only, before dividends" +
+      (asOf ? ", as of " + dayMonth(asOf) : "") + ", from Yahoo Finance." +
+      (d.written ? " The cases for and against were written in " + d.written + "." : "")));
+  }
+
+  fetch("share.json?t=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(shares)
+    .catch(function () { shares(null); });
 })();

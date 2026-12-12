@@ -1,0 +1,127 @@
+{
+ "written": "December 2026",
+ "uk": [
+  {
+   "symbol": "ULVR.L", "name": "Unilever", "what": "Household brands: Dove, Hellmann's, Persil, Marmite.",
+   "story": "Formed in 1929 when Lever Brothers of Port Sunlight joined the Dutch Margarine Unie. It ran as a twin British and Dutch company until 2020, when it settled on a single London base. The ice cream business (Magnum, Ben & Jerry's) was split off in 2025.",
+   "buy": ["People keep buying soap, washing powder and mayonnaise in good years and bad.", "A large share of sales comes from India and other growing economies.", "It has paid a dividend through every downturn for decades."],
+   "dont": ["Sales growth has been slow for years, with repeated reorganisations and changes of chief executive.", "When it puts prices up, shoppers switch to supermarket own brands.", "Earnings from emerging markets swing with their currencies."]
+  },
+  {
+   "symbol": "SHEL.L", "name": "Shell", "what": "Oil and gas producer, and the world's largest trader of liquefied natural gas.",
+   "story": "Royal Dutch Petroleum and the British Shell Transport and Trading joined forces in 1907 and became one company in 2005. In 2022 it moved its headquarters from The Hague to London and dropped 'Royal Dutch' from the name.",
+   "buy": ["It produces a great deal of cash and hands much of it back through dividends and share buybacks.", "Its gas business should stay in demand longer than oil as countries move off coal.", "It has tended to be valued more cheaply than its American rivals."],
+   "dont": ["Profits rise and fall with oil and gas prices, which nobody forecasts well.", "It cut the dividend by two thirds in 2020, the first cut since the Second World War.", "Long-term demand for its main products is uncertain as the world electrifies, and it faces climate lawsuits."]
+  },
+  {
+   "symbol": "AZN.L", "name": "AstraZeneca", "what": "Medicines, above all for cancer, heart and lung disease.",
+   "story": "Created in 1999 when Sweden's Astra merged with Zeneca, the drugs arm that had been split out of ICI. It fought off a takeover bid from Pfizer in 2014 and has since rebuilt itself around cancer medicines to become one of Britain's most valuable companies.",
+   "buy": ["A broad set of cancer medicines, with many more in late-stage trials.", "Sales have grown strongly for a decade, and no single drug dominates.", "Ageing populations mean more demand for what it makes."],
+   "dont": ["Every drug loses its patent eventually, so it must keep finding replacements.", "Governments, the American one above all, are pressing drug prices down.", "The share price already assumes a lot of success, and the dividend yield is modest."]
+  },
+  {
+   "symbol": "DGE.L", "name": "Diageo", "what": "Drinks: Johnnie Walker, Guinness, Smirnoff, Tanqueray.",
+   "story": "Formed in 1997 by the merger of Guinness and Grand Metropolitan. It became the world's largest spirits maker and a stock market favourite, but the shares have fallen a long way since their 2021 peak after a run of profit warnings.",
+   "buy": ["It owns some of the best known drinks brands in the world, and Guinness is having a moment.", "After a long fall, expectations are low.", "Good whisky takes years to make, which keeps newcomers out."],
+   "dont": ["People, the young especially, are drinking less.", "It carries a lot of debt, and American tariffs hit its Scotch, tequila and Canadian whisky.", "The recovery plan has yet to prove itself."]
+  },
+  {
+   "symbol": "REL.L", "name": "RELX", "what": "Professional information: LexisNexis for lawyers, Elsevier journals for scientists, risk data for insurers and banks.",
+   "story": "Reed Elsevier was formed in 1993 from Britain's Reed International and the Dutch publisher Elsevier, and renamed RELX in 2015. Over twenty years it turned itself from a print publisher into a seller of online data and analysis.",
+   "buy": ["Most of its income is subscriptions that customers renew year after year.", "Steady growth and high profit margins over a long period.", "It owns data that is hard for anyone else to assemble."],
+   "dont": ["Artificial intelligence may let customers do for themselves some of what RELX sells, a fear that has already hit the shares.", "Universities resent the cost of journals and are pushing for free access.", "It has usually been an expensive share."]
+  },
+  {
+   "symbol": "TSCO.L", "name": "Tesco", "what": "Britain's biggest supermarket chain.",
+   "story": "Started in 1919 when Jack Cohen sold surplus groceries from a stall in the East End. It grew into a global retailer, was shaken by an accounting scandal in 2014, and has since sold most of its overseas arms to concentrate on Britain and Ireland.",
+   "buy": ["It takes more than a quarter of everything Britain spends on groceries.", "Clubcard tells it more about its shoppers than any rival knows.", "It turns out steady cash, returned through dividends and buybacks."],
+   "dont": ["Supermarkets keep only a few pence of profit in each pound of sales.", "Aldi and Lidl keep growing, and price wars break out regularly.", "Wage and tax rises fall heavily on a business with so many staff, and there is little growth to be had outside Britain."]
+  },
+  {
+   "symbol": "NG.L", "name": "National Grid", "what": "Owns the high-voltage electricity network of England and Wales, plus power and gas networks in the north-eastern United States.",
+   "story": "Created in 1990 when the electricity industry was privatised. In 2024 it surprised shareholders by asking them for about £7 billion of new money to pay for a very large programme of new power lines.",
+   "buy": ["It is a monopoly whose allowed profits are set by the regulator.", "Connecting wind farms and electric cars needs a far bigger grid, and it earns a return on what it builds.", "It aims to raise the dividend in line with inflation."],
+   "dont": ["It carries heavy debt, so higher interest rates hurt.", "The 2024 fundraising diluted existing shareholders and reset the dividend per share lower.", "Regulators and politicians can change the rules, and bill payers have votes."]
+  },
+  {
+   "symbol": "RR.L", "name": "Rolls-Royce", "what": "Engines for long-haul airliners, warships and submarines, and power systems. (The cars belong to BMW.)",
+   "story": "Founded in 1906 by Charles Rolls and Henry Royce. It went bust in 1971 over the cost of a new engine and was nationalised, returned to the stock market in 1987, and came close to running out of cash when flying stopped in 2020. Since 2023 it has staged one of the sharpest recoveries in the market.",
+   "buy": ["Airlines pay it for every hour its engines fly, for decades after the sale.", "Defence spending is rising, and it powers the Royal Navy's nuclear submarines.", "It is developing small nuclear reactors, which could become a new business."],
+   "dont": ["The shares have multiplied many times since 2022, so a lot of good news is already in the price.", "Its history is one of repeated crises.", "Anything that stops people flying, as the pandemic did, hits it hard."]
+  },
+  {
+   "symbol": "LGEN.L", "name": "Legal & General", "what": "Pensions, life insurance and investment management.",
+   "story": "Founded in 1836 by six lawyers in Chancery Lane to insure the lives of their fellow lawyers. It is now one of Britain's largest managers of pension money and a leader in taking over company pension schemes.",
+   "buy": ["One of the highest dividend yields among large British companies.", "Companies are queueing to hand over their pension schemes to insurers, and it is a leader in that market.", "Its index funds are a low-cost business with enormous scale."],
+   "dont": ["The share price has gone roughly nowhere for ten years: the dividend has been the whole return.", "An insurer's balance sheet is very hard for an outsider to judge.", "A credit crunch or a property slump would hurt the investments that back its pensions."]
+  },
+  {
+   "symbol": "GRG.L", "name": "Greggs", "what": "Bakery chain: sausage rolls, sandwiches and coffee from more than 2,500 shops.",
+   "story": "John Gregg began delivering eggs and yeast by bicycle on Tyneside in 1939 and opened his first shop in 1951. The vegan sausage roll of 2019 made it a national talking point, and it has pushed into stations, retail parks and evening trading.",
+   "buy": ["It is cheap, well liked and has a loyal following.", "It makes much of what it sells in its own bakeries, which helps keep prices low.", "It is still opening shops, and is busy at more times of day than it used to be."],
+   "dont": ["Growth has slowed and the shares have fallen sharply from their peak.", "It depends entirely on Britain, and on people being out and about.", "Rising wages matter a great deal to a business with so many shop staff, and there is a limit to how many Greggs the country needs."]
+  }
+ ],
+ "us": [
+  {
+   "symbol": "AAPL", "name": "Apple", "what": "iPhone, Mac, iPad and Watch, and the services sold through them.",
+   "story": "Founded in 1976 by Steve Jobs and Steve Wozniak. It was weeks from bankruptcy in 1997 when Jobs returned; the iPod, then the iPhone in 2007, made it for a time the most valuable company in the world.",
+   "buy": ["Well over a billion people use its devices and seldom leave for a rival.", "Services such as the App Store, iCloud and Apple Pay bring in more each year, at high margins.", "It buys back enormous amounts of its own shares."],
+   "dont": ["About half its sales come from the iPhone, a market that is no longer growing much.", "It depends heavily on China, both to make its products and to buy them.", "Regulators on both sides of the Atlantic are attacking App Store fees, and it has been slow on artificial intelligence."]
+  },
+  {
+   "symbol": "MSFT", "name": "Microsoft", "what": "Windows, Office, the Azure cloud, LinkedIn and Xbox.",
+   "story": "Founded in 1975 by Bill Gates and Paul Allen. It dominated the personal computer, missed the smartphone, and was remade from 2014 under Satya Nadella around cloud computing. It was the early backer of OpenAI.",
+   "buy": ["Office and Windows are built into how most organisations work.", "Azure is the second largest cloud business in the world.", "Most of its income now recurs by subscription."],
+   "dont": ["It is spending vast sums on data centres for artificial intelligence, and the payoff is not yet certain.", "The shares are usually priced for continued fast growth.", "Its size keeps competition regulators interested."]
+  },
+  {
+   "symbol": "BRK-B", "name": "Berkshire Hathaway", "what": "Warren Buffett's holding company: insurance, a railway, energy, dozens of other businesses and large stakes in other companies.",
+   "story": "A struggling New England textile mill that Warren Buffett took control of in 1965 and used as the vehicle for sixty years of investing. Buffett handed the chief executive's job to Greg Abel at the end of 2025.",
+   "buy": ["One share gives you a spread of solid American businesses.", "It holds a very large cash reserve and has tended to hold up well when markets fall.", "It is run for the long term, with little debt."],
+   "dont": ["It has never paid a regular dividend.", "It is now so large that it is hard for it to grow much faster than the market.", "Nobody knows how well it will do without Buffett making the decisions."]
+  },
+  {
+   "symbol": "JNJ", "name": "Johnson & Johnson", "what": "Prescription medicines and medical devices.",
+   "story": "Founded in 1886 by three brothers to make sterile surgical dressings. For a century it was known for baby powder and plasters, but it spun those consumer brands off as Kenvue in 2023 to concentrate on medicines and surgical technology.",
+   "buy": ["It has raised its dividend every year for more than sixty years.", "It is one of only two American companies with the top AAA credit rating.", "Its income is spread across many medicines and devices."],
+   "dont": ["It still faces many thousands of lawsuits over talc.", "Big-selling medicines lose their patents and must be replaced.", "American politicians of both parties want lower drug prices."]
+  },
+  {
+   "symbol": "KO", "name": "Coca-Cola", "what": "Soft drinks: Coca-Cola, Sprite, Fanta, Costa Coffee and many more.",
+   "story": "Invented in 1886 by John Pemberton, an Atlanta pharmacist, and sold at first as a tonic. The company mostly sells concentrate and the brand, leaving independent bottlers to do the heavy work. Warren Buffett has held it since 1988.",
+   "buy": ["One of the best known brands on earth, sold in almost every country.", "Selling concentrate to bottlers needs little capital and earns high margins.", "It has raised its dividend every year for more than sixty years."],
+   "dont": ["It grows slowly.", "Sugar taxes, health worries and weight-loss drugs all work against fizzy drinks.", "Most sales are outside America, so a strong dollar cuts its profits, and the shares are rarely cheap."]
+  },
+  {
+   "symbol": "V", "name": "Visa", "what": "The network that card payments travel over.",
+   "story": "Began in 1958 as BankAmericard, Bank of America's credit card, and became Visa in 1976. It was owned by its member banks until it floated in 2008 in what was then America's largest share offering.",
+   "buy": ["It takes a small fee on a huge share of the world's card spending.", "It lends nothing itself, so bad debts are the banks' problem.", "Payments keep moving from cash to cards and phones, and its margins are among the highest of any large company."],
+   "dont": ["Shops and regulators have fought its fees for years, and the US government has sued it for monopolising debit cards.", "Newer ways to pay, direct from bank accounts, could go round it.", "The shares are usually expensive and the dividend is small."]
+  },
+  {
+   "symbol": "GOOGL", "name": "Alphabet", "what": "Google search, YouTube, Android, Google Cloud and the Waymo driverless cars.",
+   "story": "Google was started in 1998 by Larry Page and Sergey Brin, two Stanford students, and floated in 2004. It reorganised under the name Alphabet in 2015.",
+   "buy": ["Search and YouTube are two of the largest advertising businesses in the world.", "It builds its own artificial intelligence models and the chips to run them.", "The cloud business is growing fast, and Waymo is ahead in driverless taxis."],
+   "dont": ["If people ask a chatbot instead of searching, its main source of profit is at risk.", "American courts have ruled that it holds illegal monopolies in search and in advertising technology.", "It is spending very heavily on data centres."]
+  },
+  {
+   "symbol": "COST", "name": "Costco", "what": "Members-only warehouse shops selling a limited range in bulk at low prices.",
+   "story": "Opened its first warehouse in Seattle in 1983 and merged with Price Club, the inventor of the format, in 1993. It is known for paying staff well and for never raising the price of its hot dog.",
+   "buy": ["Much of its profit comes from membership fees, and about nine in ten members renew.", "Customers trust it to be cheap, which keeps them coming back.", "It opens new warehouses steadily, in America and abroad."],
+   "dont": ["It is valued far more highly than most retailers, which leaves little room for disappointment.", "It makes very little on what it sells.", "The regular dividend is small."]
+  },
+  {
+   "symbol": "NVDA", "name": "Nvidia", "what": "Designs the chips that most artificial intelligence runs on.",
+   "story": "Founded in 1993 by Jensen Huang and two colleagues to make graphics chips for video games. Those chips turned out to be ideal for artificial intelligence, and from 2023 demand made it one of the most valuable companies in the world.",
+   "buy": ["It is the dominant supplier of chips for artificial intelligence.", "Programmers have built on its software for years, which makes it hard to switch away.", "Its profit margins are exceptional."],
+   "dont": ["A handful of very large customers account for much of its sales, and they could slow their spending.", "Those same customers are designing chips of their own.", "Chip making has always been boom and bust, sales to China are restricted, and the share price swings widely with the mood about artificial intelligence."]
+  },
+  {
+   "symbol": "JPM", "name": "JPMorgan Chase", "what": "America's largest bank: high street banking, credit cards, investment banking and asset management.",
+   "story": "Its roots go back to 1799. The modern bank was formed in 2000 when J.P. Morgan merged with Chase Manhattan. Under Jamie Dimon it came through the 2008 crisis stronger than its rivals, buying up failing banks then and again in 2023.",
+   "buy": ["It is the largest and among the most profitable of the big banks.", "It earns from many different lines, so a bad year in one is often covered by another.", "In past crises it has been the one doing the rescuing."],
+   "dont": ["Bank profits follow the economy and interest rates, and fall hard in a recession.", "Jamie Dimon has run it since 2006, and his eventual departure is a real question.", "It is valued more highly than other banks."]
+  }
+ ]
+}
