@@ -30,6 +30,8 @@ jobs:
         run: node scripts/test_scoreboard.mjs
       - name: Round trophies
         run: node scripts/test_trophies.mjs
+      - name: Shares window (when the pair moves on)
+        run: node scripts/test_shares.mjs
       - name: Every script parses
         run: for f in *.js; do node --check "$f" || exit 1; done
       - name: Data files are valid

@@ -233,6 +233,7 @@
   // "▲ 12.3% in a year": the arrow and the word carry the direction, not colour alone.
   function change(pct, label) {
     var s = el("span", "share-chg");
+    if (Math.abs(pct) < 0.05) { s.textContent = "no change " + label; return s; }
     var up = pct >= 0;
     s.appendChild(el("span", up ? "up" : "down", up ? "▲" : "▼"));
     s.appendChild(document.createTextNode(" " + (up ? "up " : "down ") + Math.abs(pct).toFixed(1) + "% " + label));
@@ -340,7 +341,8 @@
       return;
     }
     var meta = document.getElementById("shares-meta");
-    if (meta && d.week) meta.textContent = "Week of " + dayMonth(d.week);
+    var since = d.picks[0].shown || d.week;
+    if (meta && since) meta.textContent = "Since " + dayMonth(since);
 
     var pair = el("div", "share-pair");
     d.picks.forEach(function (p) { pair.appendChild(shareCard(p)); });
@@ -353,7 +355,7 @@
       past.forEach(function (q) {
         var li = el("li");
         li.appendChild(el("span", "share-mkt", q.market));
-        li.appendChild(document.createTextNode(q.name + ", " + dayMonth(q.week) + ": " +
+        li.appendChild(document.createTextNode(q.name + ", " + dayMonth(q.shown || q.week) + ": " +
           money(q.picked_price, q.currency) + " then, " + money(q.price, q.currency) + " now"));
         li.appendChild(change(q.change, ""));
         ul.appendChild(li);
@@ -364,13 +366,36 @@
     var asOf = d.picks.map(function (p) { return p.as_of; }).filter(Boolean).sort().pop();
     box.appendChild(el("p", "share-note",
       "Something to think about, not advice: do your own research, and shares can fall as well as rise. " +
-      "A new pair each Monday. Share prices only, before dividends" +
+      "A new pair every Monday, and whenever we sit down to a new session of bridge. Share prices only, before dividends" +
       (asOf ? ", as of " + dayMonth(asOf) : "") + ", from Yahoo Finance." +
       (d.written ? " The cases for and against were written in " + d.written + "." : "")));
   }
 
-  fetch("share.json?t=" + Date.now())
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(shares)
-    .catch(function () { shares(null); });
+  // The pair moves on every Monday, and when a new night of bridge starts. The
+  // robot that writes share.json runs only every three hours, so the page looks
+  // at the scores sheet itself (shares-turn.js) and brings on the next pair at
+  // once. If the sheet can't be read, share.json is shown as it is.
+  var sharesShown = "";
+  function loadShares() {
+    var file = fetch("share.json?t=" + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    var turn = Promise.all([import("./shares-turn.js?v=20261212b"), import("./config.js?v=20261212b")])
+      .then(function (m) {
+        return m[0].fetchLatestSession(m[1].CONFIG).then(function (latest) {
+          return function (d) { return m[0].onShow(d, latest); };
+        });
+      })
+      .catch(function () { return function (d) { return d; }; });
+    Promise.all([file, turn])
+      .then(function (got) {
+        var d = got[1](got[0]);
+        var sig = JSON.stringify(d);
+        if (sig === sharesShown) return;   // nothing new: leave the window alone
+        sharesShown = sig;
+        shares(d);
+      })
+      .catch(function () { if (!sharesShown) shares(null); });
+  }
+  loadShares();
+  setInterval(loadShares, 5 * 60 * 1000);
 })();
