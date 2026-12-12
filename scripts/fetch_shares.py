@@ -6,18 +6,25 @@
     python3 scripts/fetch_shares.py --check      check shares.json, fetch nothing
 
 Run by .github/workflows/news.yml; safe to run by hand. One UK and one US share
-a week, changing on Monday (the pick depends only on the date). The words (what
-the company does, its story, the case for and against) are ours, in shares.json.
+at a time. A new pair comes up every Monday, and again whenever a new session of
+bridge starts (the first hand logged on a new night, read from the scores sheet).
+The words (what the company does, its story, the case for and against) are ours,
+in shares.json.
 This script adds the numbers: the price, the change over one and five years, the
 year's high and low, and five years of weekly prices for the little chart. Prices
 are refreshed once a day, from Yahoo Finance's public chart feed.
+
+share.json also carries the pair that comes next, already priced, and the last
+bridge night this script knew about. The page reads the sheet itself: if a newer
+night has started it shows the next pair at once, without waiting up to three
+hours for this script's next run to catch up.
 
 Earlier pairs are kept in share.json's "past" with the price on the day each was
 first shown, so the window can say how they have done since.
 
 If prices can't be fetched, the words still go out and the next run tries again.
 """
-import json, sys, time, urllib.parse, urllib.request
+import json, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -26,6 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "shares.json"
 OUT = ROOT / "share.json"
 UA = "Mozilla/5.0 (compatible; hub-shares-to-think-about; a few requests a day)"
+SITE = "https://davidlloyd73-cell.github.io/Bridge-friend-dashboard/"
+FIRST_TURN = 8      # where the list was when turns began: Legal & General and Nvidia
 HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
 MARKETS = (("uk", "UK"), ("us", "US"))
 WORDS = ("symbol", "name", "what", "story", "buy", "dont")
@@ -93,9 +102,43 @@ def monday(day):
     return day - timedelta(days=day.weekday())
 
 
-def pick(entries, week):
-    """This week's entry: the list is walked in order, one a week."""
-    return entries[(week.toordinal() // 7) % len(entries)]
+def pair(shares, turn):
+    """The pair for a turn. The UK list is walked in order; the US list slips one
+    place each time round, so the same two don't always come up together."""
+    uk, us = shares["uk"], shares["us"]
+    return [dict({f: uk[turn % len(uk)][f] for f in WORDS}, market="UK"),
+            dict({f: us[(turn + turn // len(uk)) % len(us)][f] for f in WORDS}, market="US")]
+
+
+def session_day(stamp, night_ends):
+    """A form timestamp ("05/12/2026 23:16:06") → the bridge night it belongs to,
+    as "2026-12-05". Play after midnight still counts as the night before."""
+    try:
+        when = datetime.strptime(str(stamp).strip(), "%d/%m/%Y %H:%M:%S")
+    except ValueError:
+        return None
+    return (when - timedelta(hours=night_ends)).date().isoformat()
+
+
+def latest_session():
+    """The most recent bridge night in the scores sheet, or None if it can't be
+    read. Sheet, key and tab come from config.js, as they do for the site; the
+    key only answers requests that name the site, so this one does."""
+    try:
+        text = (ROOT / "config.js").read_text(encoding="utf-8")
+        one = lambda pat: re.search(pat, text, re.M).group(1)
+        tab = one(r'^\s*RANGE:\s*"([^"!]+)!').strip("'")
+        hour = re.search(r"NIGHT_ENDS_AT_HOUR:\s*(\d+)", text)
+        url = "https://sheets.googleapis.com/v4/spreadsheets/%s/values/%s?key=%s&majorDimension=COLUMNS" % (
+            one(r'SHEET_ID:\s*"([^"]+)"'), urllib.parse.quote("'%s'!A:A" % tab, safe=""), one(r'API_KEY:\s*"([^"]+)"'))
+        req = urllib.request.Request(url, headers={"Referer": SITE, "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            stamps = json.load(r)["values"][0]
+        days = [d for d in (session_day(s, int(hour.group(1)) if hour else 0) for s in stamps) if d]
+        return max(days) if days else None
+    except Exception as err:
+        print("Scores sheet not read:", err, file=sys.stderr)
+        return None
 
 
 def check(shares):
@@ -119,6 +162,19 @@ def check(shares):
     return bad
 
 
+def priced(words, old, now):
+    """A share's words plus today's numbers → (entry, whether the prices came)."""
+    p = dict(words, url="https://finance.yahoo.com/quote/" + urllib.parse.quote(words["symbol"]))
+    try:
+        p.update(numbers(chart(words["symbol"], "5y", "1wk"), now))
+        return p, True
+    except Exception as err:
+        print("Prices not fetched:", err, file=sys.stderr)
+        for k, v in (old or {}).items():  # yesterday's figures beat none
+            p.setdefault(k, v)
+        return p, False
+
+
 def main():
     shares = json.loads(LIST.read_text())
     problems = check(shares)
@@ -137,43 +193,49 @@ def main():
         old = json.loads(OUT.read_text())
     except (OSError, ValueError):
         old = {}
-    old_picks = {p["symbol"]: p for p in old.get("picks", [])}
-    same_week = old.get("week") == week
+    known = {p["symbol"]: p for p in old.get("picks", []) + old.get("next", [])}
 
-    words = [dict({f: pick(shares[key], monday(today))[f] for f in WORDS}, market=label)
-             for key, label in MARKETS]
-    # Priced today already, and the words haven't been edited since: nothing to do.
-    if same_week and old.get("date") == today.isoformat() and all(
-            {f: old_picks.get(w["symbol"], {}).get(f) for f in WORDS} == {f: w[f] for f in WORDS}
-            for w in words):
+    # Whose turn is it? One step on for a new week, or for a new night of bridge.
+    turn = old.get("turn", FIRST_TURN)
+    session = latest_session() or old.get("session", "")
+    new_week = bool(old.get("week")) and old["week"] != week
+    new_night = bool(old.get("session")) and session > old["session"]
+    moved_on = bool(old.get("picks")) and (new_week or new_night)
+    if moved_on:
+        turn += 1
+    words, words_next = pair(shares, turn), pair(shares, turn + 1)
+
+    # Priced today already, nothing has moved on, and the words haven't been edited.
+    same = lambda ws, ps: [{f: p.get(f) for f in WORDS} for p in ps] == [{f: w[f] for f in WORDS} for w in ws]
+    if (not moved_on and old.get("date") == today.isoformat() and old.get("session", "") == session
+            and same(words, old.get("picks", [])) and same(words_next, old.get("next", []))):
         print("share.json already up to date:", ", ".join(w["name"] for w in words))
         return 0
 
-    # A new week: last week's pair joins the earlier ones, at the price first shown.
+    # Moving on: the outgoing pair joins the earlier ones, at the price first shown.
     past = list(old.get("past", []))
-    if old.get("picks") and not same_week:
-        moved = [{"market": p["market"], "symbol": p["symbol"], "name": p["name"],
-                  "week": old["week"], "currency": p.get("currency", ""),
-                  "picked_price": p["picked_price"], "price": p.get("price"),
-                  "change": None}
-                 for p in old["picks"] if p.get("picked_price")]
-        past = (moved + past)[:KEEP_PAST]
+    if moved_on:
+        gone = [{"market": p["market"], "symbol": p["symbol"], "name": p["name"],
+                 "shown": p.get("shown") or old.get("week", ""), "currency": p.get("currency", ""),
+                 "picked_price": p["picked_price"], "price": p.get("price"), "change": None}
+                for p in old["picks"] if p.get("picked_price")]
+        past = (gone + past)[:KEEP_PAST]
+    # The day this pair came up: the bridge night that brought it, else the Monday.
+    shown = (session if new_night else week) if moved_on else None
 
     complete = True
-    picks = []
-    for w in words:
-        p = dict(w, url="https://finance.yahoo.com/quote/" + urllib.parse.quote(w["symbol"]))
-        try:
-            p.update(numbers(chart(w["symbol"], "5y", "1wk"), now))
-        except Exception as err:
-            print("Prices not fetched:", err, file=sys.stderr)
-            complete = False
-            if same_week and w["symbol"] in old_picks:  # yesterday's figures beat none
-                for k, v in old_picks[w["symbol"]].items():
-                    p.setdefault(k, v)
-        kept = old_picks.get(w["symbol"], {}).get("picked_price") if same_week else None
-        p["picked_price"] = kept or p.get("price")
-        picks.append(p)
+    picks, coming = [], []
+    for ws, out in ((words, picks), (words_next, coming)):
+        for w in ws:
+            p, ok = priced(w, known.get(w["symbol"]), now)
+            complete = complete and ok
+            for k in ("picked_price", "shown"):
+                p.pop(k, None)
+            out.append(p)
+    for p in picks:
+        before = known.get(p["symbol"], {}) if not moved_on else {}
+        p["picked_price"] = before.get("picked_price") or p.get("price")
+        p["shown"] = before.get("shown") or shown or old.get("week") or week
 
     for q in past:
         try:
@@ -184,16 +246,23 @@ def main():
             q["change"] = round((q["price"] / q["picked_price"] - 1) * 100, 1)
 
     out = {
+        "turn": turn,
         "week": week,
+        # The newest bridge night this file knows about. A newer one in the sheet
+        # tells the page to show "next" straight away.
+        "session": session,
         # Left empty when a price is missing, so the next run tries again.
         "date": today.isoformat() if complete else "",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "written": shares.get("written", ""),
         "picks": picks,
+        "next": coming,
         "past": past,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print("Shares to think about:", ", ".join(p["name"] for p in picks),
+          "| next:", ", ".join(p["name"] for p in coming),
+          "| last bridge night:", session or "unknown",
           "" if complete else "(some prices missing)")
     return 0
 
