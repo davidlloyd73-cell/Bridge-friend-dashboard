@@ -379,7 +379,7 @@
   function loadShares() {
     var file = fetch("share.json?t=" + Date.now())
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-    var turn = Promise.all([import("./shares-turn.js?v=20261212c"), import("./config.js?v=20261212c")])
+    var turn = Promise.all([import("./shares-turn.js?v=20261212d"), import("./config.js?v=20261212d")])
       .then(function (m) {
         return m[0].fetchLatestSession(m[1].CONFIG).then(function (latest) {
           return function (d) { return m[0].onShow(d, latest); };
@@ -398,4 +398,109 @@
   }
   loadShares();
   setInterval(loadShares, 5 * 60 * 1000);
+
+  // ---- How this site has grown (growth.json, from scripts/site_growth.py) ---
+  // Lines of code against the calendar. The line is stepped, because the site
+  // only grows on the days somebody changes it, and it starts from nought.
+  function growthChart(points, today) {
+    var SVG = "http://www.w3.org/2000/svg", W = 300, H = 110, PAD = 4;
+    var ms = function (iso) { return new Date(iso + "T12:00").getTime(); };
+    var t0 = ms(points[0][0]), t1 = Math.max(ms(today), ms(points[points.length - 1][0]));
+    var top = Math.max.apply(null, points.map(function (p) { return p[1]; })) || 1;
+    var x = function (t) { return ((t - t0) / (t1 - t0 || 1)) * W; };
+    var y = function (v) { return PAD + (1 - v / top) * (H - 2 * PAD); };
+    var last = points[points.length - 1];
+    var resting = "Run a finger along the line to read any day.";
+
+    var path = [];
+    points.forEach(function (p, i) {
+      var px = x(ms(p[0])).toFixed(1);
+      if (i) path.push(px + "," + y(points[i - 1][1]).toFixed(1));   // along, then up
+      path.push(px + "," + y(p[1]).toFixed(1));
+    });
+    path.push(W + "," + y(last[1]).toFixed(1));
+
+    var wrap = el("div", "share-spark growth-chart");
+    var svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Lines of code over time: " + points[0][1].toLocaleString("en-GB") + " on " +
+      dayMonth(points[0][0]) + ", " + last[1].toLocaleString("en-GB") + " now");
+    var base = document.createElementNS(SVG, "line");
+    base.setAttribute("class", "growth-base");
+    base.setAttribute("x1", 0); base.setAttribute("x2", W);
+    base.setAttribute("y1", y(0)); base.setAttribute("y2", y(0));
+    svg.appendChild(base);
+    var line = document.createElementNS(SVG, "polyline");
+    line.setAttribute("points", path.join(" "));
+    svg.appendChild(line);
+    wrap.appendChild(svg);
+    var rule = el("span", "share-rule"), dot = el("span", "share-dot");
+    wrap.appendChild(rule); wrap.appendChild(dot);
+
+    var read = el("p", "share-read", resting);
+    wrap.addEventListener("pointermove", function (e) {
+      var box = wrap.getBoundingClientRect();
+      var f = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+      var t = t0 + f * (t1 - t0), at = points[0];
+      points.forEach(function (p) { if (ms(p[0]) <= t) at = p; });   // the count as it stood that day
+      var left = (f * 100) + "%";
+      rule.style.left = left; dot.style.left = left;
+      dot.style.top = (y(at[1]) / H * 100) + "%";
+      wrap.classList.add("on");
+      var d = new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      read.textContent = d + ": " + at[1].toLocaleString("en-GB") + " lines";
+    });
+    var rest = function () { wrap.classList.remove("on"); read.textContent = resting; };
+    wrap.addEventListener("pointerleave", rest);
+    wrap.addEventListener("pointercancel", rest);
+
+    var ends = el("p", "growth-ends");
+    ends.appendChild(el("span", null, monthYear(points[0][0])));
+    ends.appendChild(el("span", null, "today"));
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(wrap); frag.appendChild(ends); frag.appendChild(read);
+    return frag;
+  }
+
+  function growth(d) {
+    var box = document.getElementById("growth");
+    if (!box) return;
+    box.textContent = "";
+    if (!d || !d.points || d.points.length < 2) {
+      box.appendChild(el("p", "muted", "Nothing to show just now."));
+      return;
+    }
+    var now = new Date();
+    var today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    var days = Math.max(1, Math.round((new Date(today + "T12:00") - new Date(d.started + "T12:00")) / 86400000));
+    var meta = document.getElementById("growth-meta");
+    if (meta) meta.textContent = "Since " + dayMonth(d.started);
+
+    var hero = el("p", "growth-hero");
+    hero.appendChild(el("strong", null, d.lines.toLocaleString("en-GB")));
+    hero.appendChild(document.createTextNode(" lines of code"));
+    box.appendChild(hero);
+    box.appendChild(el("p", "growth-from", "Up from " + d.points[0][1].toLocaleString("en-GB") + " on day one."));
+    box.appendChild(growthChart(d.points, today));
+
+    var stats = el("dl", "growth-stats");
+    [[d.pull_requests, "pull requests"], [d.changes, "changes"], [days, "days"]].forEach(function (s) {
+      var cell = el("div");
+      cell.appendChild(el("dt", null, s[1]));
+      cell.appendChild(el("dd", null, Number(s[0]).toLocaleString("en-GB")));
+      stats.appendChild(cell);
+    });
+    box.appendChild(stats);
+    box.appendChild(el("p", "share-note",
+      "Pages, styles, scripts and their tests. The data, the pictures and the news robot's refreshes are not counted. " +
+      "A pull request is one finished piece of work; a change is one saved step."));
+  }
+
+  fetch("growth.json?t=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(growth)
+    .catch(function () { growth(null); });
 })();

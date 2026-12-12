@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     # The news robot commits these every few hours; no code changes with them.
-    paths-ignore: ["news.json", "recipe.json", "share.json"]
+    paths-ignore: ["news.json", "recipe.json", "share.json", "growth.json"]
   pull_request:
   workflow_dispatch:
 
@@ -37,7 +37,7 @@ jobs:
       - name: Every script parses
         run: for f in *.js; do node --check "$f" || exit 1; done
       - name: Data files are valid
-        run: python3 -c "import json; [json.load(open(f)) for f in ('news.json','recipe.json','recipe-outlines.json','share.json','shares.json','manifest.webmanifest')]"
+        run: python3 -c "import json; [json.load(open(f)) for f in ('news.json','recipe.json','recipe-outlines.json','share.json','shares.json','growth.json','manifest.webmanifest')]"
       - name: Shares list is complete
         run: python3 scripts/fetch_shares.py --check
       - name: One site version everywhere
