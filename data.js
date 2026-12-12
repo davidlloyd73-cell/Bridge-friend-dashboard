@@ -4,7 +4,7 @@
 // race.js (race-to-50000 page) so the two pages never disagree on totals.
 // =============================================================================
 
-import { CONFIG } from "./config.js?v=20261212b";
+import { CONFIG } from "./config.js?v=20261212c";
 
 // ---- Fixed players & their signature colours -------------------------------
 // COLORS holds CSS custom-property references, not hex, so every inline style
@@ -508,7 +508,59 @@ export function classOf(level, suit) {
   return (nt ? level >= 3 : major ? level >= 4 : level >= 5) ? "game" : "part";
 }
 
-export function buildModel(rows) {
+/**
+ * When would a player reach the target, at the round's rhythm so far?
+ *
+ * A round can only be won on a night we play, so this counts whole sessions:
+ * at the average points per session so far, how many more nights are needed
+ * (rounded up), and when those nights are likely to fall. The next night is
+ * taken to be one average gap after the last one, but never a day that has
+ * already gone by: if we are overdue, the next night is today at the earliest.
+ * The nights after it follow at the average gap. So the date can never be in
+ * the past, and it moves on by itself while nobody is playing.
+ *
+ * If config.js names the next session (SESSION.NEXT_SESSION) and that day has
+ * not passed and is after the last night played, it is used instead of a guess.
+ *
+ * Returns null when there is no positive average to project from. Otherwise:
+ *   perSession    average points a session so far
+ *   sessionsLeft  whole sessions still needed (0 once the target is reached)
+ *   date          the night the target would be reached
+ *   nextKnown     true when the next session's date came from config.js
+ *   label         "next session" / "next session, 14 Dec" / "around 20 Dec"
+ *   short         the same for a narrow table cell: "next session" / "14 Dec" / "~20 Dec"
+ */
+export function projectFinish({ total, sessions, first, last, target, now = new Date(), nextKnown = null }) {
+  if (!(sessions >= 2) || !first || !last) return null;
+  const avg = total / sessions;
+  if (!(avg > 0)) return null;
+  const DAY = 86400000;
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const plusDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const lastDay = midnight(last), today = midnight(now);
+  const gapDays = Math.max(1, Math.round((lastDay.getTime() - midnight(first).getTime()) / (sessions - 1) / DAY));
+  const sessionsLeft = Math.ceil(Math.max(0, target - total) / avg);
+  if (sessionsLeft === 0) {
+    return { perSession: avg, sessionsLeft: 0, date: lastDay, nextKnown: false, label: "now", short: "now" };
+  }
+  const known = nextKnown && midnight(nextKnown);
+  const useKnown = !!known && known.getTime() >= today.getTime() && known.getTime() > lastDay.getTime();
+  const guess = plusDays(lastDay, gapDays);
+  const next = useKnown ? known : (guess.getTime() < today.getTime() ? today : guess);
+  const date = plusDays(next, (sessionsLeft - 1) * gapDays);
+  const dm = date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  let label, short;
+  if (sessionsLeft === 1) {
+    label = useKnown ? `next session, ${dm}` : "next session";
+    short = useKnown ? dm : "next session";
+  } else {
+    label = `around ${dm}`;
+    short = `~${dm}`;
+  }
+  return { perSession: avg, sessionsLeft, date, nextKnown: useKnown, label, short };
+}
+
+export function buildModel(rows, now = new Date()) {
   // Drop the header row; ignore fully-empty rows.
   const dataRows = rows.slice(1).filter((r) => r && r.length && String(r[COL.PLAYER] ?? "").trim() !== "");
 
@@ -653,25 +705,20 @@ export function buildModel(rows) {
   const latestRoundSession = sessionsRound.length ? sessionsRound[sessionsRound.length - 1] : null;
 
   // ---- Pace: when would each player reach the target at the round's rhythm? --
-  // Straight-line projection from the round so far: average points per session
-  // so far, and the average gap between sessions. A guess, labelled as one on
-  // screen. Needs three sessions to mean anything, and a positive average.
+  // See projectFinish below. A guess, labelled as one on screen. Needs three
+  // sessions to mean anything, and a positive average.
   const pace = {};
   PLAYERS.forEach((p) => (pace[p] = null));
   const firstRound = sessionsRound[0], lastRound = sessionsRound[sessionsRound.length - 1];
   if (sessionsRound.length >= 3 && firstRound.date && lastRound.date) {
-    const DAY = 86400000;
-    const daysPerSession = (lastRound.date.getTime() - firstRound.date.getTime()) / (sessionsRound.length - 1) / DAY;
     PLAYERS.forEach((p) => {
-      const total = raceRound.series[p][sessionsRound.length - 1];
-      const avg = total / sessionsRound.length;
-      if (avg <= 0) return;
-      const sessionsToGo = Math.max(0, ROUND.TARGET - total) / avg;
-      pace[p] = {
-        perSession: avg,
-        sessionsLeft: Math.ceil(sessionsToGo),
-        date: new Date(lastRound.date.getTime() + sessionsToGo * daysPerSession * DAY),
-      };
+      pace[p] = projectFinish({
+        total: raceRound.series[p][sessionsRound.length - 1],
+        sessions: sessionsRound.length,
+        first: firstRound.date, last: lastRound.date,
+        target: ROUND.TARGET, now,
+        nextKnown: parseUKDate(CONFIG.SESSION?.NEXT_SESSION),
+      });
     });
   }
 

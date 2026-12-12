@@ -300,7 +300,7 @@ tests run that check on every change.
 
 ### ✅ Automatic tests
 
-`.github/workflows/tests.yml` runs on every push and pull request: the six
+`.github/workflows/tests.yml` runs on every push and pull request: the seven
 test files in `scripts/` (including the scoreboard smoke test and the trophies), a syntax check of every script, a check that the data
 files are valid, and the site-version check above. A red cross on GitHub means
 something broke; nothing is blocked, it is a warning to look.

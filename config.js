@@ -103,8 +103,15 @@ export const CONFIG = {
   // hours AND the evening before actually has hands to join. Entering a hand
   // the next afternoon still files it under the date you typed.
   // ---------------------------------------------------------------------------
+  //
+  // NEXT_SESSION (optional) is the date of the next night we plan to play,
+  // dd/mm/yyyy. The "on pace to finish" guess uses it instead of assuming the
+  // usual gap between sessions. Leave it as "" when the date isn't known. An
+  // old date does no harm: once that day has passed, or we have played on or
+  // after it, it is ignored.
   SESSION: {
     NIGHT_ENDS_AT_HOUR: 5,
+    NEXT_SESSION: "14/12/2026",
   },
 
   // ---------------------------------------------------------------------------
