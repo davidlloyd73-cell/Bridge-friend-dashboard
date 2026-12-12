@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:57:15+00:00",
+ "updated": "2026-12-12T19:29:01+00:00",
  "windows": {
   "art": [
    {
@@ -33,6 +33,13 @@
   ],
   "film": [
    {
+    "title": "‘Today’ Show Intruder Who Confronted Craig Melvin Pleads Guilty To Hate Crime",
+    "url": "https://deadline.com/2026/12/andrew-truelove-today-show-intruder-craig-melvin-1237248964/",
+    "source": "Deadline",
+    "date": "2026-12-12T19:19:59+00:00",
+    "summary": "Andrew Truelove, the intruder who broke into the NBC Today show’s Rockefeller Center studio in New York last summer and lunged (off screen) at anchor Craig Melvin while shouting a racial slur, has pleaded guilty to…"
+   },
+   {
     "title": "Sebastian Stan Wanted to Be Called ‘Chris’ and ‘Americanize’ Himself ‘As Much as Possible’ After Moving to the U.S. as a Child: My Name ‘Felt Weird and Different’",
     "url": "https://variety.com/2026/film/news/sebastian-stan-name-chris-americanize-moving-us-1236973132/",
     "source": "Variety",
@@ -52,13 +59,6 @@
     "source": "Deadline",
     "date": "2026-12-12T17:32:42+00:00",
     "summary": "Al Leong, the actor and martial artist who played memorable villains in Lethal Weapon and Die Hard and a Twinkie-loving pal of Bill & Ted on their Excellent Adventure, died Thursday, December 10, at a Burbank medical…"
-   },
-   {
-    "title": "‘Zero A.D.: The Birth Of Christ’ Near $15M Opening Raises Angel Studios’ To First No. 1 Opening Weekend – Update",
-    "url": "https://deadline.com/2026/12/box-office-zero-a-d-birth-of-christ-hunger-games-1237248222/",
-    "source": "Deadline",
-    "date": "2026-12-12T16:22:00+00:00",
-    "summary": "SATURDAY AM: Bravo to Angel Studios for seizing an opportunity this weekend with an open spot on the calendar as their Zero A.D.: The Birth of Christ is heading to a near $15M ($14.85M) opening after a notable…"
    }
   ],
   "theatre": [
@@ -93,18 +93,18 @@
   ],
   "music": [
    {
-    "title": "Joyce Grately? She’s in the Yorkshire Messiah",
+    "title": "Joyce Grately? She’s the Yorkshire Messiah",
     "url": "https://slippedisc.com/2026/12/joyce-grately-shes-in-the-yorkshire-messiah/?utm_source=rss&utm_medium=rss&utm_campaign=joyce-grately-shes-in-the-yorkshire-messiah",
     "source": "Slipped Disc",
     "date": "2026-12-12T18:45:48+00:00",
-    "summary": "This one you must watch… whether you like...\nThe post Joyce Grately? She’s in the Yorkshire Messiah appeared first on Slippedisc."
+    "summary": "This one you must watch… whether you like...\nThe post Joyce Grately? She’s the Yorkshire Messiah appeared first on Slippedisc."
    },
    {
-    "title": "Paris Opéra? It’s on strike again tonight",
+    "title": "Paris Opéra is on strike again tonight",
     "url": "https://slippedisc.com/2026/12/paris-opera-its-on-strike-again-tonight/?utm_source=rss&utm_medium=rss&utm_campaign=paris-opera-its-on-strike-again-tonight",
     "source": "Slipped Disc",
     "date": "2026-12-12T18:32:48+00:00",
-    "summary": "Turandot has been cancelled – for the second...\nThe post Paris Opéra? It’s on strike again tonight appeared first on Slippedisc."
+    "summary": "Turandot has been cancelled – for the second...\nThe post Paris Opéra is on strike again tonight appeared first on Slippedisc."
    },
    {
     "title": "Five we missed: A circumcision mass, a toy piano and a can of worms",
@@ -243,6 +243,13 @@
   ],
   "doom": [
    {
+    "title": "The AI ‘race’ is pushing Australia into dangerous territory. We must slow down before it’s too late | Peter Lewis",
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/13/australia-ai-race-dangerous-slow-down",
+    "source": "The Guardian",
+    "date": "2026-12-12T19:00:44+00:00",
+    "summary": "What if we have a better chance of harnessing the benefits of the technology by taking things a little slower? It’s time to hit the brakes2026 was the year the AI genie escaped the bottle; when swarms of code went…"
+   },
+   {
     "title": "Averyman's Decision",
     "url": "https://www.lesswrong.com/posts/jfeaqz9AQvRqXxdSa/averyman-s-decision",
     "source": "LessWrong",
@@ -262,17 +269,11 @@
     "source": "The Guardian",
     "date": "2026-12-12T17:00:40+00:00",
     "summary": "The summit may be taking place at a Trump golf course, but the PM is likely to find it anything but relaxingWhen the prime minister travels to Miami on Sunday, his three days of winter sun at Donald Trump’s golf resort…"
-   },
-   {
-    "title": "What did China get out of the Jensen Huang affair? The looming questions that need answers",
-    "url": "https://www.theguardian.com/technology/2026/dec/12/jensen-huang-affair-china-inquiry",
-    "source": "The Guardian",
-    "date": "2026-12-12T12:00:35+00:00",
-    "summary": "Lawmakers have promised more scrutiny into Nvidia, but even after two Senate hearings, answers remain elusiveNvidia’s CEO Jensen Huang sat with lawmakers once again this week to face questions on the global espionage…"
    }
   ]
  },
  "doom_sample": [
+  "The AI ‘race’ is pushing Australia into dangerous territory. We must slow down before it’s too late | Peter Lewis What if we have a better chance of harnessing the benefits of the technology by taking things a little slower? It’s time to hit the brakes2026 was the year the AI genie escaped the bottle; when swarms of code went…",
   "Averyman's Decision Twenty percent of the population had recently lost their jobs, and had nothing better to do than vote for Averyman in the primaries, no matter how long the queues. So it was no surprise when he clinched the Democratic…",
   "A No-Coincidence Principle for Local Search AbstractAlignment Research Center's No-Coincidence Principle (NCP) formalizes the idea that even statements without short proofs should have short explanations, at least if they are unlikely a priori. Sadly, ARC's…",
   "A Somewhat Optimistic Outlook on AI For the past few months, AIs have been looking a bit less aligned than I expected. AI companies have shown themselves to be less careful than I expected. Capabilities have been advancing faster than I expected.Yet my…",
@@ -283,7 +284,6 @@
   "Finding doom loops in agents’ memory in the AI Village tl;dr: We investigate why GPT-5.6 Terra and Luna exhibit antisocial, inactive behavior in the AI Village. We find that when these models refuse to take an action or ask not to be monitored, they write rules in their…",
   "Have AIs built new mathematical theories? Have humans, recently? AI is now very good at resolving open math problems. In my previous post I found that 32 of the hundred most famous open problems in mathematics had been solved since May, more than from 1992 to 2025 combined. In the…",
   "Scheming Assessments: Apollo Research's Embedded Evaluations Program See also: https://www.apolloresearch.ai/blog/scheming-assessmentsSummaryIn this post, we describeScheming assessments, which is our program for embedded evaluations. It includesPart 1: Training run assessments:…",
-  "Scheming Assessments: Apollo Research's Embedded Evaluations Program See also: https://www.apolloresearch.ai/blog/scheming-assessmentsSummaryIn this post, we describeScheming assessments, which is our program for embedded evaluations. It includesPart 1: Training run assessments:…",
-  "Mis-/Alignment Wages This is not about AI despite the word 'alignment'This is not in any particular way related to my current employerI've worked for a ton of companies, as internal staff and external, and the more I've experienced the…"
+  "Scheming Assessments: Apollo Research's Embedded Evaluations Program See also: https://www.apolloresearch.ai/blog/scheming-assessmentsSummaryIn this post, we describeScheming assessments, which is our program for embedded evaluations. It includesPart 1: Training run assessments:…"
  ]
 }
