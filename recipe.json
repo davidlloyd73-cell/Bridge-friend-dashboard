@@ -1,27 +1,29 @@
 {
- "name": "Chocolate, orange and pistachio buns (aka V’s fabulous buns)",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Chocolate_orange_and_pistachio_buns.jpg?v=1744199110&width=1000",
- "category": "Baking",
+ "name": "Bridget Jones's pan-fried salmon with pine nut salsa",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Bridget_Jones_s_salmon.jpg?v=1716187679&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "125g whole milk, lukewarm",
-  "2 tsp dried yeast (1x 7g sachet)",
-  "50g caster sugar",
-  "50g pistachios, blitzed to a fine powder, plus 1 tbsp extra roughly chopped",
-  "200g bread flour",
-  "130g plain flour",
-  "1 tsp salt",
-  "20 cardamom pods, pods removed and seeds finely crushed in pestle and mortar",
-  "1-2 large oranges; 3 ¼ tsp finely grated zest, 1½ tbsp juice",
-  "1 tsp vanilla bean paste",
-  "3 large eggs",
-  "100g unsalted butter, cool and cut into 1 ½ cm cubes",
-  "125g dark orange or milk chocolate (or a mix), roughly chopped",
-  "100g icing sugar"
+  "100g currants",
+  "4 salmon fillets, skin on and pin-boned (500g)",
+  "100ml olive oil",
+  "4 celery sticks, cut into 1cm dice (180g), leaves removed but kept for garnish",
+  "30g pine nuts, roughly chopped",
+  "40g capers, plus 2 tbsp of their brine",
+  "40g large green olives, pitted and cut into 1cm dice (about 8)",
+  "1 good pinch of saffron threads (1/4tsp), mixed with 1 tbsp hot water",
+  "20g parsley, roughly chopped",
+  "1 lemon: finely grate the zest to get 1 tsp, then juice to get 1 tsp",
+  "salt and black pepper"
  ],
- "slug": "chocolate-orange-and-pistachio-buns",
- "url": "https://ottolenghi.co.uk/pages/recipes/chocolate-orange-and-pistachio-buns",
+ "slug": "grilled-salmon-pine-nut-salsa",
+ "url": "https://ottolenghi.co.uk/pages/recipes/grilled-salmon-pine-nut-salsa",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Soak the currants in boiling water for 20 minutes. Oil and season the salmon.",
+  "Fry the celery and pine nuts in olive oil until the nuts start to brown (watch them). Off the heat add the capers and brine, olives, saffron and its water, the drained currants, parsley, lemon zest and juice.",
+  "Fry the salmon skin side down for 3 minutes until crisp, then flip and cook 2 to 4 minutes more on a lower heat.",
+  "Serve with the salsa spooned over."
+ ],
  "note": "",
- "date": "2026-12-13"
+ "date": "2026-12-14"
 }
