@@ -1,29 +1,28 @@
 {
- "name": "Bridget Jones's pan-fried salmon with pine nut salsa",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Bridget_Jones_s_salmon.jpg?v=1716187679&width=1000",
+ "name": "Blackened chicken with caramel and clementine dressing",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Blackened_chicken_with_caramel_and_clementine_dressing.jpg?v=1716187676&width=1000",
  "category": "Mains",
  "ingredients": [
-  "100g currants",
-  "4 salmon fillets, skin on and pin-boned (500g)",
-  "100ml olive oil",
-  "4 celery sticks, cut into 1cm dice (180g), leaves removed but kept for garnish",
-  "30g pine nuts, roughly chopped",
-  "40g capers, plus 2 tbsp of their brine",
-  "40g large green olives, pitted and cut into 1cm dice (about 8)",
-  "1 good pinch of saffron threads (1/4tsp), mixed with 1 tbsp hot water",
-  "20g parsley, roughly chopped",
-  "1 lemon: finely grate the zest to get 1 tsp, then juice to get 1 tsp",
-  "salt and black pepper"
+  "6 large chicken thighs (1kg), boneless and skin on (850g)",
+  "1 1⁄2 tsp ground turmeric",
+  "1 tsp chilli flakes",
+  "1 tbsp fish sauce",
+  "2 tbsp olive oil",
+  "12 spring onions, trimmed, washed well and dried (180g)",
+  "salt",
+  "85g caster sugar",
+  "30g fresh ginger, peeled and julienned",
+  "2 red chillies, deseeded, halved widthways and julienned (20g)",
+  "3 tbsp rice wine vinegar",
+  "3–4 limes: 1 halved, to serve, and the rest juiced to get 3 tbsp",
+  "2 tbsp fish sauce",
+  "2–3 clementines (200g), peeled (140g)",
+  "5g fresh coriander, roughly chopped, to serve"
  ],
- "slug": "grilled-salmon-pine-nut-salsa",
- "url": "https://ottolenghi.co.uk/pages/recipes/grilled-salmon-pine-nut-salsa",
+ "slug": "blackened-chicken-caramel-clementine-dressing",
+ "url": "https://ottolenghi.co.uk/pages/recipes/blackened-chicken-caramel-clementine-dressing",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Soak the currants in boiling water for 20 minutes. Oil and season the salmon.",
-  "Fry the celery and pine nuts in olive oil until the nuts start to brown (watch them). Off the heat add the capers and brine, olives, saffron and its water, the drained currants, parsley, lemon zest and juice.",
-  "Fry the salmon skin side down for 3 minutes until crisp, then flip and cook 2 to 4 minutes more on a lower heat.",
-  "Serve with the salsa spooned over."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-14"
+ "date": "2026-12-15"
 }
