@@ -1,28 +1,25 @@
 {
- "name": "Blackened chicken with caramel and clementine dressing",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Blackened_chicken_with_caramel_and_clementine_dressing.jpg?v=1716187676&width=1000",
- "category": "Mains",
+ "name": "Big pot of beans with onion, fennel and garlic",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/IMG_9791.heic?v=1793378273&width=1000",
+ "category": "Soups",
  "ingredients": [
-  "6 large chicken thighs (1kg), boneless and skin on (850g)",
-  "1 1⁄2 tsp ground turmeric",
-  "1 tsp chilli flakes",
-  "1 tbsp fish sauce",
-  "2 tbsp olive oil",
-  "12 spring onions, trimmed, washed well and dried (180g)",
-  "salt",
-  "85g caster sugar",
-  "30g fresh ginger, peeled and julienned",
-  "2 red chillies, deseeded, halved widthways and julienned (20g)",
-  "3 tbsp rice wine vinegar",
-  "3–4 limes: 1 halved, to serve, and the rest juiced to get 3 tbsp",
-  "2 tbsp fish sauce",
-  "2–3 clementines (200g), peeled (140g)",
-  "5g fresh coriander, roughly chopped, to serve"
+  "500g dried cannellini beans (or similar), soaked in plenty of water for at least 8 hours, then drained",
+  "50ml olive oil, plus extra to serve",
+  "2 onions, halved through the root",
+  "1 fennel bulb, halved",
+  "1 head of garlic, top 2cm removed to expose the cloves",
+  "35g fresh bunches of hard herbs (such as rosemary, thyme and bay), tied together with kitchen string",
+  "Fine sea salt and black pepper"
  ],
- "slug": "blackened-chicken-caramel-clementine-dressing",
- "url": "https://ottolenghi.co.uk/pages/recipes/blackened-chicken-caramel-clementine-dressing",
+ "slug": "big-pot-of-beans",
+ "url": "https://ottolenghi.co.uk/pages/recipes/big-pot-of-beans",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Caramelise the onions, fennel and whole garlic lightly in the oil, then add the herbs.",
+  "Add the soaked, drained beans, the water and salt and simmer until creamy. This takes anything from 45 minutes to 2 hours; keep them mostly covered with liquid.",
+  "To keep for other dishes, cool them in their liquid and fish out the herbs.",
+  "To eat now, ladle out with some broth, season, add plenty of olive oil and squeeze the soft garlic over."
+ ],
  "note": "",
- "date": "2026-12-15"
+ "date": "2026-12-16"
 }
