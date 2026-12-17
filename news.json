@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:01:50+00:00",
+ "updated": "2026-12-17T05:48:45+00:00",
  "windows": {
   "art": [
    {
@@ -33,32 +33,32 @@
   ],
   "film": [
    {
-    "title": "CAA Promotes 29 to Agent and Executive Roles",
-    "url": "https://variety.com/2026/film/news/caa-agent-executive-promotions-1236977332/",
-    "source": "Variety",
-    "date": "2026-12-17T00:00:36+00:00",
-    "summary": "Creative Artists Agency has promoted 29 Elevate trainees to agent or executive roles. CAA Elevate is the agency’s next-generation training and practical development curriculum. Those making the jump are Matthew Bevan,…"
-   },
-   {
-    "title": "‘Avengers: Doomsday’ Sinks to MCU’s Lowest Rotten Tomatoes Score Ever at 45% on Night Before First Showtimes",
-    "url": "https://variety.com/2026/film/news/avengers-doomsday-mcu-lowest-rotten-tomatoes-score-1236977243/",
-    "source": "Variety",
-    "date": "2026-12-16T23:45:09+00:00",
-    "summary": "“Avengers: Doomsday” is already making history for the Marvel Cinematic Universe ahead of opening in theaters, albeit not in the way Marvel Studios was probably hoping. The comic book tentpole’s Rotten Tomatoes score…"
-   },
-   {
-    "title": "‘Josephine’: Read The Screenplay That Turns A Filmmaker’s Childhood Trauma Into A Coming-Of-Age Drama",
-    "url": "https://deadline.com/2026/12/josephine-script-read-the-screenplay-beth-de-araujo-1237252049/",
+    "title": "Crunchyroll Reveals Makoto Shinkai’s Next Film As ‘Window Between Us’",
+    "url": "https://deadline.com/2026/12/crunchyroll-reveals-makoto-shinkai-film-window-between-us-1237252865/",
     "source": "Deadline",
-    "date": "2026-12-16T23:30:00+00:00",
-    "summary": "Deadline’s Read the Screenplay series spotlighting the year’s most talked-about scripts continues with the psychological drama Josephine, from writer-director Beth de Araújo, starring newcomer Mason Reeves, Channing…"
+    "date": "2026-12-17T05:30:00+00:00",
+    "summary": "Crunchyroll has revealed details of acclaimed Japanese filmmaker Makoto Shinkai’s next film, which has been titled Window Between Us. On Wednesday, the anime platform released the first teaser visual and announced the…"
    },
    {
-    "title": "Former CNN And MS Now Anchor Ana Cabrera Joins Tegna’s Denver NBC Affiliate KUSA-TV",
-    "url": "https://deadline.com/2026/12/former-cnn-ms-now-anchor-ana-cabrera-joins-tegna-denver-kusa-1237252585/",
+    "title": "Jimmy Kimmel Thanks President Trump After Scoring ABC Renewal: “Without You, I Would Be At Home Enjoying My Life Right Now”",
+    "url": "https://deadline.com/2026/12/jimmy-kimmel-thanks-president-trump-abc-renewal-1237252932/",
     "source": "Deadline",
-    "date": "2026-12-16T22:35:54+00:00",
-    "summary": "Ana Cabrera, who had lengthy stints at CNN and MS Now over the past decade-plus, has joined Denver station KUSA-TV as an anchor. She will start January 29 behind the desk for newscasts at 4, 5 and 10 p.m. It is a return…"
+    "date": "2026-12-17T05:07:44+00:00",
+    "summary": "Jimmy Kimmel has said it out loud, he’s still doing his show thanks to President Donald Trump. Hours after it emerged that Kimmel had struck a new, one-year renewal deal for Jimmy Kimmel Live! to remain on ABC, the…"
+   },
+   {
+    "title": "Robin Williams and Dustin Hoffman Told ‘Hook’ Child Actor to ‘Get Out’ of Hollywood ‘While You Still Can,’ He Says: ‘I Ended Up Taking Their Advice’",
+    "url": "https://variety.com/2026/film/news/robin-williams-dustin-hoffman-hook-child-actor-hollywood-1236977653/",
+    "source": "Variety",
+    "date": "2026-12-17T05:02:48+00:00",
+    "summary": "“Hook” child actor Charlie Korsmo is reflecting on his time working with the legendary Robin Williams. The two both appeared in the 1991 Steven Spielberg film, which saw an adult Peter Pan’s Neverland homecoming with…"
+   },
+   {
+    "title": "Tom Holland’s Fred Astaire Biopic Delayed Due to Script; ‘Everybody’s Still Working On It,’ Says Sony’s Tom Rothman",
+    "url": "https://variety.com/2026/film/news/tom-holland-fred-astaire-biopic-delayed-avengers-1236977638/",
+    "source": "Variety",
+    "date": "2026-12-17T04:21:55+00:00",
+    "summary": "Sony Pictures’ Motion Picture Group Chairman and CEO Tom Rothman is setting the record straight on why the studio’s Tom Holland-led Fred Astaire biopic was recently delayed until fall 2027. While some fans believed…"
    }
   ],
   "theatre": [
@@ -243,18 +243,18 @@
   ],
   "doom": [
    {
-    "title": "When could AI survive without us?",
-    "url": "https://www.lesswrong.com/posts/ss4oaakiXLe4trqsn/when-could-ai-survive-without-us",
+    "title": "Instant Emacs over Laggy Connections",
+    "url": "https://www.lesswrong.com/posts/hXhyRzBgJugax48Ky/instant-emacs-over-laggy-connections",
     "source": "LessWrong",
-    "date": "2026-12-16T23:55:28+00:00",
-    "summary": "As a kid, I watched the History Channel documentary Life After People, something of a rip-off of the book The World Without Us, which had come out six months earlier. Both ask what would happen if humans suddenly…"
+    "date": "2026-12-17T05:20:54+00:00",
+    "summary": "I edit my blog posts by logging into my server and running\n\n\nemacs in the terminal on an \n\n11MB HTML\nfile.  Perhaps this is silly, but it \n\nworks for me.  A \n\nfew years ago I switched to\n\n\nmosh, and it was a…"
    },
    {
-    "title": "(Löb v. United States) v. (Curry v. United States)",
-    "url": "https://www.lesswrong.com/posts/8uKDmHtQjRKsDzDci/loeb-v-united-states-v-curry-v-united-states",
+    "title": "AI Safety Research Futarchy: A Brief Follow-Up",
+    "url": "https://www.lesswrong.com/posts/R2mWrAjrAgiQGDndy/ai-safety-research-futarchy-a-brief-follow-up",
     "source": "LessWrong",
-    "date": "2026-12-16T22:32:39+00:00",
-    "summary": "Noted logician Haskell Curry files a confusing brief that Justice Oliver Wendell Holmes can't seem to decipher: \"If the court rules in favor of this brief, then I am owed a billion dollars in restitution from the US…"
+    "date": "2026-12-17T04:53:14+00:00",
+    "summary": "Just over a year ago, I ran AI Safety Research Futarchy: Using Prediction Markets to Choose Research Projects for MARS. This post is a quick update on that project, and my current thoughts on using prediction markets to…"
    },
    {
     "title": "Google to pay $1bn and allow US schools to turn off AI mode as part of FTC deal",
@@ -273,16 +273,16 @@
   ]
  },
  "doom_sample": [
+  "Instant Emacs over Laggy Connections I edit my blog posts by logging into my server and running\n\n\nemacs in the terminal on an \n\n11MB HTML\nfile.  Perhaps this is silly, but it \n\nworks for me.  A \n\nfew years ago I switched to\n\n\nmosh, and it was a…",
+  "AI Safety Research Futarchy: A Brief Follow-Up Just over a year ago, I ran AI Safety Research Futarchy: Using Prediction Markets to Choose Research Projects for MARS. This post is a quick update on that project, and my current thoughts on using prediction markets to…",
+  "JF Lens IntroductionGurnee et al. (2026) propose that language models keep a small \"workspace\" of internal representations that the model can report on and reason with, which makes it a promising place to monitor frontier…",
+  "Add variance when you’re losing In many competitive games, as well as some non-competitive real life situations, when you’re in a bad spot and you're the favorite to lose or fail, adding variance is a good play. Examples:In football, a team trailing…",
   "When could AI survive without us? As a kid, I watched the History Channel documentary Life After People, something of a rip-off of the book The World Without Us, which had come out six months earlier. Both ask what would happen if humans suddenly…",
   "(Löb v. United States) v. (Curry v. United States) Noted logician Haskell Curry files a confusing brief that Justice Oliver Wendell Holmes can't seem to decipher: \"If the court rules in favor of this brief, then I am owed a billion dollars in restitution from the US…",
   "Compilation of my jhana experiences in 2025 This post compiles my experiences with jhana and jhana-related things in 2025, the bulk of my personal jhana journey, which I posted on my personal Discord server.Context: I first thought started to attempt accessing…",
   "Some weird things about chips: part 2 In part 1, we wrote about how Alibaba renamed chips in Ulanqab to match the names of chips not subject to export controls, such as calling their B300s “L20D”s. They would often give away the game not only in their own…",
   "My Statement for Rhode Island v. OpenAI This is the statement I provided for The State of Rhode Island et al. v. OpenAI et al.. It was initially written for that audience, and has been lightly edited for LessWrong.Summary of OpinionsWe do not know…",
   "Obstacles to Scalable Oversight Superintelligence is coming soonThe usual existential risk story often implies that only a very general system would have the skills or propensities necessary to take over the world. But we could also lose control of…",
-  "Interpersonal Attention [LW Meta: Brief overview of (a) the process of cultural evolution (b) the theory of \"interaction ritual chains\", describing human social motivation. Part of the 'thermontology' website/sequence]3.3.1 Human…",
-  "Considering supporting Evitable? I'm the executive director of Evitable.  Our mission is to inform and organize the public to confront societal-scale risks of AI, and put an end to the reckless race to develop superintelligent AI.I have written some…",
-  "Empirical Scalable Oversight at Resolution AI development increasingly relies on models themselves to harden and improve task specifications. As model capabilities improve, it will be difficult or impossible for humans (and weaker models) to verify the safety or…",
-  "ACX Meetup Boyar: The Second Worst Job in the World I’m Skyler, AKA Screwtape, and I'm the ACX Meetups Czar. I’m looking to hire one to three additional generalists to enable ACX Meetups to do more things and to provide coverage when the organization is engaged in a busy…",
   "Google to pay $1bn and allow US schools to turn off AI mode as part of FTC deal Company to allow schools to use a version of Google Search without Gemini after accusations it forced AI on studentsGoogle has agreed to pay $1bn to settle claims brought by the US’s main trade regulator, which accused…",
   "Meta planned to scan and destroy books to train AI systems, documents show Tech company’s ‘destructive scanning’ project allegedly aimed to digitise as many as 20m booksMeta drew up plans to strip millions of printed books of their spines and scan them to train its artificial intelligence…"
  ]
