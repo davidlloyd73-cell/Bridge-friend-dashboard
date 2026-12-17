@@ -1,25 +1,23 @@
 {
- "name": "Big pot of beans with onion, fennel and garlic",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/IMG_9791.heic?v=1793378273&width=1000",
- "category": "Soups",
+ "name": "Shakshuka",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/shakshuka-6_1_1.jpg?v=1708090280&width=1000",
+ "category": "Brunch",
  "ingredients": [
-  "500g dried cannellini beans (or similar), soaked in plenty of water for at least 8 hours, then drained",
-  "50ml olive oil, plus extra to serve",
-  "2 onions, halved through the root",
-  "1 fennel bulb, halved",
-  "1 head of garlic, top 2cm removed to expose the cloves",
-  "35g fresh bunches of hard herbs (such as rosemary, thyme and bay), tied together with kitchen string",
-  "Fine sea salt and black pepper"
+  "2 tbsp olive oil",
+  "2 tbsp Pilpelchuma or harissa paste",
+  "2 tsp tomato purée",
+  "2 large red peppers, cut into 0.5cm dice (300g in total)",
+  "4 garlic cloves, finely chopped",
+  "1 tsp ground cumin",
+  "5 large, very ripe tomatoes, chopped (800g in total); tinned are also fine",
+  "6 medium free-range eggs",
+  "120g Labneh or thick yoghurt",
+  "salt"
  ],
- "slug": "big-pot-of-beans",
- "url": "https://ottolenghi.co.uk/pages/recipes/big-pot-of-beans",
+ "slug": "shakshuka",
+ "url": "https://ottolenghi.co.uk/pages/recipes/shakshuka",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Caramelise the onions, fennel and whole garlic lightly in the oil, then add the herbs.",
-  "Add the soaked, drained beans, the water and salt and simmer until creamy. This takes anything from 45 minutes to 2 hours; keep them mostly covered with liquid.",
-  "To keep for other dishes, cool them in their liquid and fish out the herbs.",
-  "To eat now, ladle out with some broth, season, add plenty of olive oil and squeeze the soft garlic over."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-16"
+ "date": "2026-12-17"
 }
