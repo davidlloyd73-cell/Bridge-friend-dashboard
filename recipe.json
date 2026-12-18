@@ -1,23 +1,33 @@
 {
- "name": "Shakshuka",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/shakshuka-6_1_1.jpg?v=1708090280&width=1000",
- "category": "Brunch",
+ "name": "Mee goreng",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/mee-goreng_15da9aae-2a68-4f57-ae12-a3648fc6e9aa.jpg?v=1715244806&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "2 tbsp olive oil",
-  "2 tbsp Pilpelchuma or harissa paste",
-  "2 tsp tomato purée",
-  "2 large red peppers, cut into 0.5cm dice (300g in total)",
-  "4 garlic cloves, finely chopped",
+  "2 tbsp groundnut oil",
+  "½ onion, peeled and diced",
+  "220g firm tofu (tau kwa), cut into 0.5cm thick strips",
+  "100g french beans, trimmed and cut in half on an angle",
+  "100g choi sum (or pak choi), leaves and stems, cut into large chunks",
+  "300g fresh egg noodles",
+  "1½ tsp ground coriander",
   "1 tsp ground cumin",
-  "5 large, very ripe tomatoes, chopped (800g in total); tinned are also fine",
-  "6 medium free-range eggs",
-  "120g Labneh or thick yoghurt",
-  "salt"
+  "2 tsp sambal olek (or other savoury chilli paste), plus extra to serve",
+  "2 tsp thick soy sauce",
+  "2 tsp light soy sauce",
+  "50g bean sprouts",
+  "1 handful shredded iceberg lettuce",
+  "1 tbsp crispy fried shallots (available from oriental grocers; alternatively, use dry onion flakes)",
+  "lemon wedges, to serve"
  ],
- "slug": "shakshuka",
- "url": "https://ottolenghi.co.uk/pages/recipes/shakshuka",
+ "slug": "mee-goreng",
+ "url": "https://ottolenghi.co.uk/pages/recipes/mee-goreng",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "In a very hot wok, soften the onion briefly, then colour the tofu and French beans, stirring gently.",
+  "Add the choi sum; once wilted, add the noodles and spread them out so they fry for a couple of minutes.",
+  "Add the spices, sambal, soy sauce, bean sprouts and a spoonful of water and toss for a minute.",
+  "Serve topped with shredded lettuce and crispy shallots, with lemon wedges and extra sambal."
+ ],
  "note": "",
- "date": "2026-12-17"
+ "date": "2026-12-18"
 }
