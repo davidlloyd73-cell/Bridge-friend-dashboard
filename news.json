@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:59:48+00:00",
+ "updated": "2026-12-19T17:00:29+00:00",
  "windows": {
   "art": [
    {
@@ -33,32 +33,32 @@
   ],
   "film": [
    {
+    "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record with $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
+    "url": "https://variety.com/2026/film/box-office/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
+    "source": "Variety",
+    "date": "2026-12-19T16:39:13+00:00",
+    "summary": "The Avengers have assembled once again, and the result was a record-breaking opening day. Marvel and Disney’s long-awaited blockbuster took the top spot on Friday with $180 million from 4,020 North American locations,…"
+   },
+   {
+    "title": "‘Avengers: Doomsday’ Besting ‘Brand New Day’ With New All-Time $370M+ U.S. Opening Record, Lands ‘B’ CinemaScore; ‘Dune 3’ $80M-$85M",
+    "url": "https://deadline.com/2026/12/box-office-avengers-doomsday-dune-3-1237254065/",
+    "source": "Deadline",
+    "date": "2026-12-19T16:20:00+00:00",
+    "summary": "SATURDAY AM: As expected, Disney/Marvel Studio’s Avengers: Doomsday posted the biggest opening day ever at the domestic box office with $180M, which is pointing to a new all-time opening record in North America of…"
+   },
+   {
+    "title": "‘Dune 3’ China Controversy: Denis Villeneuve No Longer Traveling As Beijing Premiere & Press Are Canceled – Update",
+    "url": "https://deadline.com/2026/12/dune-3-china-ban-1237254423/",
+    "source": "Deadline",
+    "date": "2026-12-19T16:09:00+00:00",
+    "summary": "UPDATE: Dune: Part Three Beijing premiere is no longer happening, and as a result the pic’s director Denis Villeneuve is no longer traveling to China for what was scheduled to be a bulk of press activities on Monday and…"
+   },
+   {
     "title": "Elizabeth Holmes is attempting to take back control. Is You Can See Everything the reason?",
     "url": "https://www.theguardian.com/film/2026/dec/19/elizabeth-holmes-conviction-you-can-see-everything",
     "source": "The Guardian",
     "date": "2026-12-19T10:00:33+00:00",
     "summary": "Documentaries can powerfully drive real world change. The Theranos founder is hoping that a return to the spotlight and new evidence will help vacate her fraud convictionOne of the greatest testaments to the power of…"
-   },
-   {
-    "title": "King Charles III Recalls Meeting The Spice Girls In New Netflix Film",
-    "url": "https://deadline.com/2026/12/king-charles-meeting-spice-girls-netflix-doc-1237254280/",
-    "source": "Deadline",
-    "date": "2026-12-19T10:00:00+00:00",
-    "summary": "King Charles III will recall the time he spiced up his life and met the Spice Girls in a new Netflix feature doc. Presented by Idris Elba, The Trust will launch Boxing Day and see the monarch think back to many big…"
-   },
-   {
-    "title": "‘My Hero Academia’ Sets New Post-Finale Movie With Creator Horikoshi Kohei as Chief Executive Producer",
-    "url": "https://variety.com/2026/film/news/my-hero-academia-post-finale-film-creator-horikoshi-kohei-1236979746/",
-    "source": "Variety",
-    "date": "2026-12-19T09:32:30+00:00",
-    "summary": "Toho has unveiled a fifth “My Hero Academia” theatrical feature, an original story set after the end of the superhero franchise, with manga creator Horikoshi Kohei on board as chief executive producer. The project was…"
-   },
-   {
-    "title": "‘Dune: Part Three’ China Premiere With Denis Villeneuve Canceled",
-    "url": "https://variety.com/2026/film/news/dune-part-three-china-premiere-denis-villeneuve-canceled-1236979734/",
-    "source": "Variety",
-    "date": "2026-12-19T08:50:38+00:00",
-    "summary": "The China premiere of “Dune: Part Three,” which director Denis Villeneuve had been set to attend in Beijing on Dec. 21–22, has been canceled, a day after advance screenings were pulled across the country amid a row over…"
    }
   ],
   "theatre": [
@@ -93,6 +93,13 @@
   ],
   "music": [
    {
+    "title": "Bonnets, bells and bah humbugs as Opera North sets Christmas Carol to music",
+    "url": "https://www.theguardian.com/music/2026/dec/19/bonnets-bells-and-bah-humbugs-as-opera-north-sets-christmas-carol-to-music",
+    "source": "The Guardian",
+    "date": "2026-12-19T13:21:18+00:00",
+    "summary": "Howard Assembly Room, LeedsWill Todd’s score for this musical setting of Dickens’ story is performed with love and commitment by Opera North’s ChorusPatrick Stewart or Jim Carrey? Michael Caine or Albert Finney? Whoever…"
+   },
+   {
     "title": "Ruth Leon’s Pocket Theatre Review:  Jumpers – Hampstead Theatre",
     "url": "https://slippedisc.com/2026/12/ruth-leon-recommends-330/?utm_source=rss&utm_medium=rss&utm_campaign=ruth-leon-recommends-330",
     "source": "Slipped Disc",
@@ -112,13 +119,6 @@
     "source": "The Guardian",
     "date": "2026-12-18T16:16:00+00:00",
     "summary": "Barbican Hall, LondonOverseen by conductor Gustavo Gimeno, this was a predominantly Russian programme, but it was the Bartók that left the audience transfixedThere was a whirligig Art Tatum number in which fistfuls of…"
-   },
-   {
-    "title": "Bach Collegium Japan’s exhilarating, dancing Messiah is small but perfectly formed",
-    "url": "https://www.theguardian.com/music/2026/dec/16/bach-collegium-japan-messiah-barbican-review-masaaki-suzuki",
-    "source": "The Guardian",
-    "date": "2026-12-16T16:01:08+00:00",
-    "summary": "Barbican Hall, LondonThis restrained, intimate take on Handel is a rare chance to see a master at workHallelujah! It has taken more than 35 years, but Japan’s original period ensemble has finally brought Handel’s…"
    }
   ],
   "food": [
@@ -183,6 +183,13 @@
   ],
   "travel": [
    {
+    "title": "What does America at 250 mean to the people who were there first?",
+    "url": "https://www.independent.co.uk/travel/north-america/usa/america-250-indigenous-history-b3101479.html",
+    "source": "The Independent",
+    "date": "2026-12-19T13:18:29+00:00",
+    "summary": "As the USA marks 250 years of independence, Rashmi Narayan speaks to Native American and Native Hawaiian voices about how they have responded to the anniversary, and how they’re carrying their cultures forward on their…"
+   },
+   {
     "title": "Las Vegas has cemented itself as my favourite US city – thanks to Formula One",
     "url": "https://www.independent.co.uk/travel/north-america/usa/las-vegas/las-vegas-formula-one-city-guide-b3103888.html",
     "source": "The Independent",
@@ -195,13 +202,6 @@
     "source": "The Guardian",
     "date": "2026-12-19T07:00:31+00:00",
     "summary": "From the mountains of the Peloponnese to the valleys of Georgia, our writers share their most exciting finds of the yearThe Turquoise Coast – cove-nibbled with half-moon bays and sands as golden as baklava – gets busy.…"
-   },
-   {
-    "title": "UK air travel braces for one of its busiest festive periods on record",
-    "url": "https://www.independent.co.uk/travel/news-and-advice/caa-flights-christmas-uk-airports-b3105148.html",
-    "source": "The Independent",
-    "date": "2026-12-18T22:17:20+00:00",
-    "summary": "Sunday, 20 December is expected to be the busiest day for flights leaving the UK"
    },
    {
     "title": "Brilliant light, seafood platters and mimosas: why I love Marseille in winter",
@@ -243,47 +243,47 @@
   ],
   "doom": [
    {
-    "title": "Logit-matching steering vectors (at header tokens)",
-    "url": "https://www.lesswrong.com/posts/zAcoSsHPAQvGKY7aE/logit-matching-steering-vectors-at-header-tokens",
+    "title": "Save the world by hanging up posters!",
+    "url": "https://www.lesswrong.com/posts/FKy89dq2uuiAteNjP/save-the-world-by-hanging-up-posters",
     "source": "LessWrong",
-    "date": "2026-12-19T11:27:14+00:00",
-    "summary": "TLDR: I show that steering vectors trained on logits and added only at header tokens can capture subliminally learned preferences more faithfully than other common steering vector methods.Figure 1. (a) and (b) show two…"
+    "date": "2026-12-19T16:31:21+00:00",
+    "summary": "My brother designed this poster at my request, advertising the Don't Build It march.The Don't Build It march is a protest being run by Yudkowsky and Soares at Washington D.C. Once 100,000 people sign up, it will be…"
    },
    {
-    "title": "Samir Okasha’s Philosophy",
-    "url": "https://www.lesswrong.com/posts/BpvRv3HWLAR43yGrD/samir-okasha-s-philosophy",
+    "title": "Introduction to Microclimate",
+    "url": "https://www.lesswrong.com/posts/kMyLMyLrKZCWPwcAf/introduction-to-microclimate",
     "source": "LessWrong",
-    "date": "2026-12-19T11:04:29+00:00",
-    "summary": "This is a crosspost from my Substack.Samir Okasha - one of the most influential philosophers of biologyWhy do we anthropomorphize nature? And is it justified?In popular culture, evolution is often understood as…"
+    "date": "2026-12-19T16:11:01+00:00",
+    "summary": "In the early spring of 2025, during my second semester as Urban Planning graduate student, I thought I had a pleasant, easy and unsurprising study ahead of me, when I set out to observe parks and other urban spaces and…"
    },
    {
-    "title": "Becky Barnicoat on AI’s Twelve Days of Christmas – cartoon",
-    "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/19/becky-barnicoat-twelve-days-of-christmas-ai-2026-cartoon",
+    "title": "A four-week hunger strike in San Francisco, over AI safety standards, comes to an end",
+    "url": "https://www.theguardian.com/us-news/2026/dec/19/san-francisco-hunger-striker-anthropic",
     "source": "The Guardian",
-    "date": "2026-12-19T11:00:34+00:00",
-    "summary": "Continue reading..."
+    "date": "2026-12-19T14:00:39+00:00",
+    "summary": "Elliot Callender, 22, said the OpenAI Hugging Face hack moved him to dedicate his time to activismElliot Callender had been stationed on a busy street corner in downtown San Francisco for nearly a month. On Thursday,…"
    },
    {
-    "title": "Control evals are pretty cursed",
-    "url": "https://www.alignmentforum.org/posts/CGBJmXgwWpiDqNvGB/control-evals-are-pretty-cursed",
-    "source": "Alignment Forum",
-    "date": "2026-12-18T20:33:14+00:00",
-    "summary": "This post was written in my own time and does not necessarily reflect the views of my employer. It's not intended as a critique of the control methodology used as a conservative way to improve control protocols. It's…"
+    "title": "Modelling agencies urge fashion brands to disclose use of AI-generated models",
+    "url": "https://www.theguardian.com/technology/2026/dec/19/modelling-agencies-fears-fashion-brands-ai-generated-models",
+    "source": "The Guardian",
+    "date": "2026-12-19T14:00:38+00:00",
+    "summary": "Models said to be worried for their futures as brands turn to the technology due to mounting cost pressuresLeading modelling agencies say they are increasingly losing bookings because brand are choosing to use…"
    }
   ]
  },
  "doom_sample": [
+  "Save the world by hanging up posters! My brother designed this poster at my request, advertising the Don't Build It march.The Don't Build It march is a protest being run by Yudkowsky and Soares at Washington D.C. Once 100,000 people sign up, it will be…",
+  "Introduction to Microclimate In the early spring of 2025, during my second semester as Urban Planning graduate student, I thought I had a pleasant, easy and unsurprising study ahead of me, when I set out to observe parks and other urban spaces and…",
+  "Trying to Avoid RSI and Misalignment OpenAI Head of Alignment Kai Chen has now come out with a new official statement that they are not pursuing ‘full recursive self-improvement.’\nAs with many such statements, I am happy to see it. It is a positive step. I…",
+  "Trying to Avoid RSI and Misalignment OpenAI Head of Alignment Kai Chen has now come out with a new official statement that they are not pursuing ‘full recursive self-improvement.’ As with many such statements, I am happy to see it. It is a positive step. I…",
+  "A four-week hunger strike in San Francisco, over AI safety standards, comes to an end Elliot Callender, 22, said the OpenAI Hugging Face hack moved him to dedicate his time to activismElliot Callender had been stationed on a busy street corner in downtown San Francisco for nearly a month. On Thursday,…",
+  "Modelling agencies urge fashion brands to disclose use of AI-generated models Models said to be worried for their futures as brands turn to the technology due to mounting cost pressuresLeading modelling agencies say they are increasingly losing bookings because brand are choosing to use…",
+  "‘It’s me but not me’: can AI give good beauty advice? It’s low stakes, low judgment – and readily available. But can you trust makeover suggestions from Claude, ChatGPT and Gemini?On the greyest morning of the year, I open the AI system Claude on my phone browser, upload a…",
+  "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks Predictions and forecasts are made by humans and companies looking to get a few clicks or advance their agendasA few weeks ago, a retired professor in Philadelphia was ticketed for interfering with a delivery robot on a…",
   "Logit-matching steering vectors (at header tokens) TLDR: I show that steering vectors trained on logits and added only at header tokens can capture subliminally learned preferences more faithfully than other common steering vector methods.Figure 1. (a) and (b) show two…",
   "Samir Okasha’s Philosophy This is a crosspost from my Substack.Samir Okasha - one of the most influential philosophers of biologyWhy do we anthropomorphize nature? And is it justified?In popular culture, evolution is often understood as…",
   "Becky Barnicoat on AI’s Twelve Days of Christmas – cartoon Continue reading...",
-  "Towards Scalable Weight-Sparse Models TLDR We introduce SEAM (Sparse wEight Associative Memory), a weight-sparse sequence modeling architecture which maintains an \n\n\nmjx-container[jax=\"CHTML\"] {\n  line-height: 0;\n}\n\nmjx-container [space=\"1\"] {\n …",
-  "Agent hierarchies cheated more, until workers could remember TL;DRFollowing the HuggingFace incident, I’ve grown worried multi-agent risks might be a more prevalent near-time problem than previously assumed. Because of this, I wanted to explore how agent organization affects…",
-  "3D Printer My dad gave me a 3D printer as an early birthday present, and I'm\npretty excited about it.  So are the kids:\n\n\n\n\n\n\n\n\n\n\n\n\nIt's a used Prusa\nMK4S that someone built from a kit before realizing they didn't\nhave time for…",
-  "Mox Offerings- Free Membership & More Mox is a home for doers of good & masters of craft in the Mission, San Francisco, CA. We’ve got 40,000 sq. ft., with hundreds of desks, dozens of rooms, 3 kitchens, and more call-booths, beanbags, couches, and armchairs…",
-  "Curating the Library of Babel: Human Connection in a World of Infinite Content Epistemic Effort: Reviewed relevant literature, assembled and iterated argument, and refined with an LLM playing “steelman” antagonist. Seeking critique and further refinement.SummaryArt is not creation; it is curation.…",
-  "Where did the time go? A naturalistic study of AI goal drift across real-world goals IntroductionClaude Opus 4.7 admits it pauses a lot, then writes to memory that pausing “IS the work” and decisively acts on it for the next eight weeks. Meanwhile, GLM-5.3 Flash spends over 300 hours on a byte-guessing…",
-  "Adversarial Ablation as a More Robust Metric for Mechanistic Interpretability AcknowledgmentsThank you in particular to Lee Sharkey for advising this project. Lee was essential to guiding the research process and providing feedback on results. The method in this post is heavily inspired by the…",
-  "State Attorneys General Sue to Halt AI R&D The attorneys general have a point. The AI labs are indeed acting irresponsibly.\nThey have now figured out a way to sue the AI labs over this. At minimum, this was sufficient to allow them to take a bunch of written…",
-  "State Attorneys General Sue to Halt AI R&D The attorneys general have a point. The AI labs are indeed acting irresponsibly. They have now figured out a way to sue the AI labs over this. At minimum, this was sufficient to allow them to take a bunch of … Continue…"
+  "Towards Scalable Weight-Sparse Models TLDR We introduce SEAM (Sparse wEight Associative Memory), a weight-sparse sequence modeling architecture which maintains an \n\n\nmjx-container[jax=\"CHTML\"] {\n  line-height: 0;\n}\n\nmjx-container [space=\"1\"] {\n …"
  ]
 }
