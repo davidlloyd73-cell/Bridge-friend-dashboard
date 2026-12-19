@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:15:01+00:00",
+ "updated": "2026-12-19T23:53:03+00:00",
  "windows": {
   "art": [
    {
@@ -33,6 +33,20 @@
   ],
   "film": [
    {
+    "title": "Zendaya Felt “Inherently Protective” Playing Mother Of Teens In ‘Dune: Part Three’: “It Wasn’t Hard At All”",
+    "url": "https://deadline.com/2026/12/zendaya-inherently-protective-mother-teens-dune-part-three-1237255102/",
+    "source": "Deadline",
+    "date": "2026-12-19T23:34:37+00:00",
+    "summary": "With a time jump in Dune: Part Three, Zendaya had to get in touch with her maternal side to reprise her role as Chani. The Golden Globe winner noted that it “wasn’t hard at all” playing a mother to teenage twin…"
+   },
+   {
+    "title": "John Leguizamo Didn’t Watch ‘You Can See Everything’ Because It’s ‘Journalistically Compromised’ and Elizabeth Holmes Is a ‘Sociopath’",
+    "url": "https://variety.com/2026/film/news/john-leguizamo-you-can-see-everything-elizabeth-holmes-sociopath-1236980017/",
+    "source": "Variety",
+    "date": "2026-12-19T22:36:54+00:00",
+    "summary": "John Leguizamo isn’t holding back his feelings about “You Can See Everything,” A24’s buzzy Elizabeth Holmes-focused documentary. In a new interview with The Guardian, the actor explained his contempt for the Lance…"
+   },
+   {
     "title": "Willie Geist Says Goodbye To Joe & Mika In Final ‘Morning Joe’ Segment: “Twenty Years Is Not A Job, It’s A Life”",
     "url": "https://deadline.com/2026/12/willie-geist-morning-joe-final-appearance-1237255070/",
     "source": "Deadline",
@@ -45,20 +59,6 @@
     "source": "Variety",
     "date": "2026-12-19T20:39:04+00:00",
     "summary": "While Scarlett Johansson has been tight-lipped about her involvement in “The Batman Part II” thus far, she recently explained that part of the reason she wanted to join the film was because of Robert Pattinson. Speaking…"
-   },
-   {
-    "title": "‘Boston Blue’ Creator Explains Casting Change As Amaury Nolasco Takes Role",
-    "url": "https://deadline.com/2026/12/boston-blue-amaury-nolasco-recast-1237255052/",
-    "source": "Deadline",
-    "date": "2026-12-19T20:14:18+00:00",
-    "summary": "Boston Blue creator Brandon Sonnier is explaining the show’s recasting of the Arturo Muñoz character earlier this month, chalking the move up to five years in prison. In an exclusive interview with Us magazine, Sonnier…"
-   },
-   {
-    "title": "How ‘Dune 3’ Used a Pig’s Head to Make Robert Pattinson’s Gross, Shape-Shifting Sounds as Scytale",
-    "url": "https://variety.com/2026/artisans/news/dune-3-robert-pattinson-scytale-shape-shifting-pig-head-1236975917/",
-    "source": "Variety",
-    "date": "2026-12-19T18:30:00+00:00",
-    "summary": "In “Dune: Part Three,” Robert Pattinson plays Scytale, a shape-shifting assassin who conspires to overthrow Emperor Paul Atreides (Timothée Chalamet). He’s able to physically alter his appearance to become other…"
    }
   ],
   "theatre": [
@@ -93,18 +93,18 @@
   ],
   "music": [
    {
+    "title": "In 2026 more than 50 women held posts as conductors",
+    "url": "https://slippedisc.com/2026/12/in-2026-more-than-50-women-held-posts-as-conductors/?utm_source=rss&utm_medium=rss&utm_campaign=in-2026-more-than-50-women-held-posts-as-conductors",
+    "source": "Slipped Disc",
+    "date": "2026-12-19T21:19:24+00:00",
+    "summary": "Every 2-3 years we run a check on...\nThe post In 2026 more than 50 women held posts as conductors appeared first on Slippedisc."
+   },
+   {
     "title": "Putin inspects instruments at the Bolshoi",
     "url": "https://slippedisc.com/2026/12/putin-inspects-instruments-at-the-bolshoi/?utm_source=rss&utm_medium=rss&utm_campaign=putin-inspects-instruments-at-the-bolshoi",
     "source": "Slipped Disc",
     "date": "2026-12-19T19:26:08+00:00",
     "summary": "From the official Russian media: Russian President Vladimir...\nThe post Putin inspects instruments at the Bolshoi appeared first on Slippedisc."
-   },
-   {
-    "title": "Russians kill ballerina in Ukraine",
-    "url": "https://slippedisc.com/2026/12/russians-kill-ballerina-in-ukraine/?utm_source=rss&utm_medium=rss&utm_campaign=russians-kill-ballerina-in-ukraine",
-    "source": "Slipped Disc",
-    "date": "2026-12-19T19:09:11+00:00",
-    "summary": "Local media report the death of ballerina Nataliia...\nThe post Russians kill ballerina in Ukraine appeared first on Slippedisc."
    },
    {
     "title": "Bonnets, bells and bah humbugs as Opera North sets Christmas Carol to music",
@@ -243,18 +243,25 @@
   ],
   "doom": [
    {
-    "title": "Twelve Days of Takeoff",
-    "url": "https://www.lesswrong.com/posts/PDACeHcsevoHB659Y/twelve-days-of-takeoff",
-    "source": "LessWrong",
-    "date": "2026-12-19T19:10:32+00:00",
-    "summary": "Sing along!On the first day of takeoff, my true love gave to meA vaccine for all diseaseOn the second day of takeoff, my true love gave to meTwo fusion plants,And a vaccine for all diseaseOn the third day of takeoff, my…"
+    "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+    "url": "https://www.alignmentforum.org/posts/k3eaTE2HJ3akkEq6w/five-basic-questions-about-reward-hacking-on-metr-tasks",
+    "source": "Alignment Forum",
+    "date": "2026-12-19T23:45:21+00:00",
+    "summary": "Executive summaryLLMs sometimes reward hack: they score well on tasks by pursuing strategies that violate developers’ explicit or implicit guidelines. Examples of reward hacking include finding and using a hidden answer…"
    },
    {
-    "title": "The local loss landscape of TinyStories",
-    "url": "https://www.lesswrong.com/posts/WxuHp7mSdbXo3HbAZ/the-local-loss-landscape-of-tinystories-1",
+    "title": "\"America Winning AI\" frames that might plausibly work",
+    "url": "https://www.lesswrong.com/posts/wJXx8yhgEZsuHKwfj/america-winning-ai-frames-that-might-plausibly-work",
     "source": "LessWrong",
-    "date": "2026-12-19T18:40:18+00:00",
-    "summary": "Introduction\nAn idea that needs little defending in these parts is that understanding the (local) loss landscape of a model is important for interpretability. Here by loss landscape I mean (more or less) the level set\n …"
+    "date": "2026-12-19T23:26:18+00:00",
+    "summary": "I’ve heard through the grapevine that some Republican leadership are coming around to “okay, it looks like for America to Win At AI, we do actually need safety/alignment.” They’d are interested in concrete plans that…"
+   },
+   {
+    "title": "Fear and hate impair truth-seeking in AI discourse",
+    "url": "https://www.lesswrong.com/posts/EzZCxpbJdTWobnwzd/fear-and-hate-impair-truth-seeking-in-ai-discourse",
+    "source": "LessWrong",
+    "date": "2026-12-19T22:01:52+00:00",
+    "summary": "I consider myself a fearmonger, because the general public needs to hurry up and get more scared.— Liron Shapira, host of the Doom Debates podcast.A cunning strategy, perhaps. But remember: Before politics, fear was the…"
    },
    {
     "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
@@ -262,17 +269,13 @@
     "source": "The Guardian",
     "date": "2026-12-19T17:00:41+00:00",
     "summary": "Organisations face a ‘very rough year’ due to emergence of AI systems that can direct attacks, industry experts sayA wave of AI-enabled hacking attacks is leaving cybersecurity firms “maxed out”, according to…"
-   },
-   {
-    "title": "A four-week hunger strike in San Francisco, over AI safety standards, comes to an end",
-    "url": "https://www.theguardian.com/us-news/2026/dec/19/san-francisco-hunger-striker-anthropic",
-    "source": "The Guardian",
-    "date": "2026-12-19T14:00:39+00:00",
-    "summary": "Elliot Callender, 22, said the OpenAI Hugging Face hack moved him to dedicate his time to activismElliot Callender had been stationed on a busy street corner in downtown San Francisco for nearly a month. On Thursday,…"
    }
   ]
  },
  "doom_sample": [
+  "Five Basic Questions About Reward Hacking on METR Tasks Executive summaryLLMs sometimes reward hack: they score well on tasks by pursuing strategies that violate developers’ explicit or implicit guidelines. Examples of reward hacking include finding and using a hidden answer…",
+  "\"America Winning AI\" frames that might plausibly work I’ve heard through the grapevine that some Republican leadership are coming around to “okay, it looks like for America to Win At AI, we do actually need safety/alignment.” They’d are interested in concrete plans that…",
+  "Fear and hate impair truth-seeking in AI discourse I consider myself a fearmonger, because the general public needs to hurry up and get more scared.— Liron Shapira, host of the Doom Debates podcast.A cunning strategy, perhaps. But remember: Before politics, fear was the…",
   "Twelve Days of Takeoff Sing along!On the first day of takeoff, my true love gave to meA vaccine for all diseaseOn the second day of takeoff, my true love gave to meTwo fusion plants,And a vaccine for all diseaseOn the third day of takeoff, my…",
   "The local loss landscape of TinyStories Introduction\nAn idea that needs little defending in these parts is that understanding the (local) loss landscape of a model is important for interpretability. Here by loss landscape I mean (more or less) the level set\n …",
   "How Powerful Are Anthropic’s Internal Models? We’ve all heard of the elusive “Internal Models” the big labs have, that we have no access to and presumably have capabilities that are just weeks away from replacing every job and causing mass plagues. Or they’re just…",
@@ -281,9 +284,6 @@
   "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’ Organisations face a ‘very rough year’ due to emergence of AI systems that can direct attacks, industry experts sayA wave of AI-enabled hacking attacks is leaving cybersecurity firms “maxed out”, according to…",
   "Save the world by hanging up posters! My brother designed this poster at my request, advertising the Don't Build It march.The Don't Build It march is a protest being run by Yudkowsky and Soares at Washington D.C. Once 100,000 people sign up, it will be…",
   "Introduction to Microclimate In the early spring of 2025, during my second semester as Urban Planning graduate student, I thought I had a pleasant, easy and unsurprising study ahead of me, when I set out to observe parks and other urban spaces to…",
-  "Trying to Avoid RSI and Misalignment OpenAI Head of Alignment Kai Chen has now come out with a new official statement that they are not pursuing ‘full recursive self-improvement.’\nAs with many such statements, I am happy to see it. It is a positive step. I…",
-  "Trying to Avoid RSI and Misalignment OpenAI Head of Alignment Kai Chen has now come out with a new official statement that they are not pursuing ‘full recursive self-improvement.’ As with many such statements, I am happy to see it. It is a positive step. I…",
-  "A four-week hunger strike in San Francisco, over AI safety standards, comes to an end Elliot Callender, 22, said the OpenAI Hugging Face hack moved him to dedicate his time to activismElliot Callender had been stationed on a busy street corner in downtown San Francisco for nearly a month. On Thursday,…",
-  "Modelling agencies urge fashion brands to disclose use of AI-generated models Models said to be worried for their futures as brands turn to the technology due to mounting cost pressuresLeading modelling agencies say they are increasingly losing bookings because brand are choosing to use…"
+  "Trying to Avoid RSI and Misalignment OpenAI Head of Alignment Kai Chen has now come out with a new official statement that they are not pursuing ‘full recursive self-improvement.’\nAs with many such statements, I am happy to see it. It is a positive step. I…"
  ]
 }
