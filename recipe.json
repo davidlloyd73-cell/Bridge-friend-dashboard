@@ -1,25 +1,30 @@
 {
- "name": "Tomatoes with wasabi mascarpone and pine nuts",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Tomatoes_and_Wasabi_Mascarpone_fecb1796-dfec-4514-bfe4-741dde09d69b.jpg?v=1717759634&width=1000",
- "category": "Salads",
+ "name": "Baked mint rice with pomegranate and olive salsa",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Baked_mint_rice_with_pomegranate_and_olive_salsa.jpg?v=1716838471&width=1000",
+ "category": "Sides",
  "ingredients": [
-  "250g mascarpone",
-  "1 tbsp wasabi paste",
-  "10g chives, finely chopped",
-  "10g tarragon, finely chopped",
-  "1 spring onion, finely sliced (20g)",
-  "2 banana shallots, thinly sliced widthways (100g)",
-  "2 tbsp pedro ximénez sherry vinegar (or another good-quality sweet sherry vinegar)",
-  "1 tbsp olive oil",
-  "1kg mixed tomatoes, cut into a mixture of slices and wedges, 1cm thick",
-  "20g pine nuts, toasted",
-  "5g mixed basil leaves (plain, purple and micro-basil) or just plain basil, to garnish",
-  "coarse sea salt and black pepper"
+  "400g basmati rice",
+  "50g unsalted butter, melted",
+  "800ml boiling water",
+  "50g mint (40g left on the sprigs; leaves shredded for the remaining 10g, to use in the salsa)",
+  "150g feta, crumbled into 1–2cm pieces",
+  "salt and black pepper",
+  "40g pitted green olives, thinly sliced",
+  "seeds from 1 small pomegranate (90g)",
+  "50g walnut halves, lightly roasted and roughly broken",
+  "3 tbsp olive oil",
+  "1 tbsp pomegranate molasses",
+  "1 small garlic clove, crushed"
  ],
- "slug": "tomatoes-wasabi-mascarpone-pine-nuts",
- "url": "https://ottolenghi.co.uk/pages/recipes/tomatoes-wasabi-mascarpone-pine-nuts",
+ "slug": "baked-mint-rice-pomegranate-olive-salsa",
+ "url": "https://ottolenghi.co.uk/pages/recipes/baked-mint-rice-pomegranate-olive-salsa",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Put the rice in a deep oven dish, season, pour over the butter and boiling water and lay the mint sprigs on top.",
+  "Seal tightly with foil and bake in a very hot oven (230°C fan) for 25 minutes.",
+  "Meanwhile mix the salsa, holding back the shredded mint until the last moment.",
+  "Uncover, strip the mint leaves back over the rice, crumble on the feta and spoon over the salsa."
+ ],
  "note": "",
- "date": "2026-12-19"
+ "date": "2026-12-20"
 }
