@@ -1,30 +1,27 @@
 {
- "name": "Baked mint rice with pomegranate and olive salsa",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Baked_mint_rice_with_pomegranate_and_olive_salsa.jpg?v=1716838471&width=1000",
- "category": "Sides",
+ "name": "Labneh with olives, pistachios and oregano",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Labneh-with-olives-pistachios-and-oregano_3d8578d8-e195-464d-b987-d2cc1219205f.jpg?v=1715244805&width=1000",
+ "category": "Canapes / Party food",
  "ingredients": [
-  "400g basmati rice",
-  "50g unsalted butter, melted",
-  "800ml boiling water",
-  "50g mint (40g left on the sprigs; leaves shredded for the remaining 10g, to use in the salsa)",
-  "150g feta, crumbled into 1–2cm pieces",
-  "salt and black pepper",
-  "40g pitted green olives, thinly sliced",
-  "seeds from 1 small pomegranate (90g)",
-  "50g walnut halves, lightly roasted and roughly broken",
-  "3 tbsp olive oil",
-  "1 tbsp pomegranate molasses",
-  "1 small garlic clove, crushed"
+  "450g goat’s yoghurt",
+  "450g natural yoghurt",
+  "20 black olives, pitted",
+  "1½ tbsp roughly chopped fresh oregano",
+  "1 tbsp chopped parsley",
+  "2 lemons, zested",
+  "1 small garlic clove, crushed",
+  "100ml olive oil",
+  "20g pistachios, lightly toasted",
+  "20g pine nuts, lightly toasted",
+  "½ tsp flaked chilli",
+  "3 ripe tomatoes",
+  "½ of a small red onion, thinly sliced",
+  "coarse sea salt"
  ],
- "slug": "baked-mint-rice-pomegranate-olive-salsa",
- "url": "https://ottolenghi.co.uk/pages/recipes/baked-mint-rice-pomegranate-olive-salsa",
+ "slug": "labneh-olives-pistachios-oregano",
+ "url": "https://ottolenghi.co.uk/pages/recipes/labneh-olives-pistachios-oregano",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Put the rice in a deep oven dish, season, pour over the butter and boiling water and lay the mint sprigs on top.",
-  "Seal tightly with foil and bake in a very hot oven (230°C fan) for 25 minutes.",
-  "Meanwhile mix the salsa, holding back the shredded mint until the last moment.",
-  "Uncover, strip the mint leaves back over the rice, crumble on the feta and spoon over the salsa."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-20"
+ "date": "2026-12-21"
 }
