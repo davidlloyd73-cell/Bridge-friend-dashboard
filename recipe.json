@@ -1,27 +1,27 @@
 {
- "name": "Labneh with olives, pistachios and oregano",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Labneh-with-olives-pistachios-and-oregano_3d8578d8-e195-464d-b987-d2cc1219205f.jpg?v=1715244805&width=1000",
- "category": "Canapes / Party food",
+ "name": "Baked halloumi with lemon and thyme",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/IMG_2545.jpg?v=1774455263&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "450g goat’s yoghurt",
-  "450g natural yoghurt",
-  "20 black olives, pitted",
-  "1½ tbsp roughly chopped fresh oregano",
-  "1 tbsp chopped parsley",
-  "2 lemons, zested",
-  "1 small garlic clove, crushed",
-  "100ml olive oil",
-  "20g pistachios, lightly toasted",
-  "20g pine nuts, lightly toasted",
-  "½ tsp flaked chilli",
-  "3 ripe tomatoes",
-  "½ of a small red onion, thinly sliced",
-  "coarse sea salt"
+  "1 small lemon, very thinly sliced",
+  "6 garlic cloves, peeled and smashed with the flat side of a knife",
+  "4-5 thyme sprigs",
+  "1 ½ tbsp small capers (optional)",
+  "250g block of halloumi",
+  "80ml Ottolenghi honey mustard dressing",
+  "3 tbsp olive oil",
+  "1 tsp runny honey, to serve",
+  "Black pepper"
  ],
- "slug": "labneh-olives-pistachios-oregano",
- "url": "https://ottolenghi.co.uk/pages/recipes/labneh-olives-pistachios-oregano",
+ "slug": "baked-halloumi-with-lemon-and-thyme",
+ "url": "https://ottolenghi.co.uk/pages/recipes/baked-halloumi-with-lemon-and-thyme",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Lay the lemon slices in a small ovenproof dish with the garlic, thyme and capers tucked between them.",
+  "Sit the halloumi on top, score it in a criss-cross, and pour over the dressing, oil and pepper.",
+  "Bake at 200°C for about 25 minutes until soft and catching at the edges.",
+  "Finish with flaked salt and a drizzle of honey."
+ ],
  "note": "",
- "date": "2026-12-21"
+ "date": "2026-12-22"
 }
