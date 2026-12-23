@@ -1,27 +1,22 @@
 {
- "name": "Baked halloumi with lemon and thyme",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/IMG_2545.jpg?v=1774455263&width=1000",
+ "name": "Roasted peach, tomato and miso pasta",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Pasta_1.jpg?v=1783697235&width=1000",
  "category": "Mains",
  "ingredients": [
-  "1 small lemon, very thinly sliced",
-  "6 garlic cloves, peeled and smashed with the flat side of a knife",
-  "4-5 thyme sprigs",
-  "1 ½ tbsp small capers (optional)",
-  "250g block of halloumi",
-  "80ml Ottolenghi honey mustard dressing",
-  "3 tbsp olive oil",
-  "1 tsp runny honey, to serve",
-  "Black pepper"
+  "2 peaches (approx 300g)",
+  "450g cherry tomatoes",
+  "7 tbsp olive oil",
+  "1 tsp miso",
+  "160g trofie pasta",
+  "30g blanched almonds, chopped",
+  "10g basil leaves",
+  "1 tsp Aleppo chilli flakes",
+  "Flaked sea salt"
  ],
- "slug": "baked-halloumi-with-lemon-and-thyme",
- "url": "https://ottolenghi.co.uk/pages/recipes/baked-halloumi-with-lemon-and-thyme",
+ "slug": "roasted-peach-tomato-miso-pasta",
+ "url": "https://ottolenghi.co.uk/pages/recipes/roasted-peach-tomato-miso-pasta",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Lay the lemon slices in a small ovenproof dish with the garlic, thyme and capers tucked between them.",
-  "Sit the halloumi on top, score it in a criss-cross, and pour over the dressing, oil and pepper.",
-  "Bake at 200°C for about 25 minutes until soft and catching at the edges.",
-  "Finish with flaked salt and a drizzle of honey."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-22"
+ "date": "2026-12-23"
 }
