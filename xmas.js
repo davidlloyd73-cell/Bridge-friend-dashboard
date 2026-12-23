@@ -4,23 +4,29 @@
 // nothing at all. To take it down for good, delete this file and the one
 // <script src="xmas.js"> line in index.html, hub.html, race.html and go.html.
 //
-// Two things, both decoration only (nothing here reads or changes a score):
+// Four things, all decoration only (nothing here reads or changes a score):
 //   1. Fairy lights along the top of every section. Pure CSS on ::before and
 //      ::after, so they survive the pages rewriting their own contents.
 //   2. Sleighs rushing across the screen, Santa at the reins with his sack,
 //      and now and then a Santa on foot hauling one along the bottom.
-//      Clicks pass straight through them. A small button (bottom left) stops
-//      and restarts them; the choice is remembered on this device.
+//      Clicks pass straight through them.
+//   3. Falling snow, drawn on one canvas over the page.
+//   4. Bells now and then: a handbell phrase or a shake of sleigh bells, made
+//      in the browser (no sound files). Off until somebody turns them on,
+//      because a page that makes a noise unasked is a nuisance.
+//
+// The 🎄 button (bottom left) opens three switches, for sleighs, snow and
+// bells. Each choice is remembered on this device.
 //
 // People who have asked their device for less motion get the lights, still,
-// and no sleighs. Inside the hub's Bridge window only the lights show: the
-// hub's own sleighs already fly over it.
+// and the bells if they want them, but no sleighs or snow. Inside the hub's
+// Bridge window only the lights show: the hub's own sleighs and snow already
+// pass over it.
 //
 // To look at it out of season, add ?xmas=1 to the address (?xmas=0 hides it).
 // =============================================================================
 (function () {
   var ENDS = new Date(2027, 0, 6);            // midnight after Twelfth Night
-  var KEY = "bridge-xmas-sleighs";
   var force = /[?&]xmas=([01])/.exec(location.search);
   if (force ? force[1] === "0" : new Date() >= ENDS) return;
 
@@ -55,21 +61,27 @@
     ".xmas-legs-b{animation-direction:alternate-reverse}" +
     "@keyframes xmas-bob{from{translate:0 -4px}to{translate:0 4px}}" +
     "@keyframes xmas-gallop{from{rotate:-16deg}to{rotate:16deg}}" +
-    ".xmas-toggle{position:fixed;left:10px;bottom:10px;z-index:801;font:600 .8rem/1 system-ui,sans-serif;" +
-      "padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);cursor:pointer;" +
-      "background:#a3201d;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.9}" +
-    ".xmas-toggle:hover,.xmas-toggle:focus-visible{opacity:1}" +
-    ".xmas-toggle[aria-pressed='false']{background:#44505c}" +
+    ".xmas-snow{position:absolute;inset:0;width:100%;height:100%}" +
+    ".xmas-controls{position:fixed;left:10px;bottom:10px;z-index:801;display:flex;flex-direction:column;align-items:flex-start;gap:6px}" +
+    ".xmas-controls button{font:600 .8rem/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;" +
+      "border:1px solid rgba(255,255,255,.35);cursor:pointer;background:#a3201d;color:#fff;" +
+      "box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.92}" +
+    ".xmas-controls button:hover,.xmas-controls button:focus-visible{opacity:1}" +
+    ".xmas-controls button[aria-pressed='false']{background:#44505c}" +
+    ".xmas-controls .xmas-menu{background:#1f6b3a;font-size:1rem;padding:7px 11px}" +
+    ".xmas-switches{display:flex;flex-direction:column;align-items:flex-start;gap:6px}" +
+    ".xmas-switches[hidden]{display:none}" +
     "@media (prefers-reduced-motion:reduce){html.xmas :is(" + SECTIONS + ")::before,html.xmas :is(" + SECTIONS + ")::after{animation:none}}" +
-    "@media print{html.xmas :is(" + SECTIONS + ")::before,html.xmas :is(" + SECTIONS + ")::after,.xmas-sky,.xmas-toggle{display:none}}";
+    "@media print{html.xmas :is(" + SECTIONS + ")::before,html.xmas :is(" + SECTIONS + ")::after,.xmas-sky,.xmas-controls{display:none}}";
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
 
   // --- Sleighs --------------------------------------------------------------
-  var framed = window.self !== window.top;
+  if (window.self !== window.top) return;                 // lights only in the hub's window
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (framed || calm || !Element.prototype.animate) return;
+  var canFly = !calm && !!Element.prototype.animate;
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
 
   // One reindeer, drawn facing right around (0, 0) and moved into place.
   function deer(x, y, lead) {
@@ -133,10 +145,12 @@
     '<g transform="translate(72 40)">' + SANTA_HEAD + "</g>" +
     "</svg>";
 
-  function on() { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
-  var sky = null, button = null, timer = null, flying = 0;
+  var sky = null;
+
+  // --- Sleighs: launching them ----------------------------------------------
+  var flightTimer = null, flying = 0;
 
   function launch() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -174,44 +188,195 @@
       if (el.parentNode) { el.parentNode.removeChild(el); flying--; }
     };
   }
-
-  function tick() {
+  function flightTick() {
     if (!document.hidden) launch();
-    timer = setTimeout(tick, rnd(700, 2300));
+    flightTimer = setTimeout(flightTick, rnd(700, 2300));
   }
-  function start() {
-    if (timer) return;
-    sky.hidden = false;
-    launch(); launch();
-    tick();
+  function sleighs(going) {
+    if (going && !flightTimer) { launch(); launch(); flightTick(); }
+    if (!going) {
+      clearTimeout(flightTimer); flightTimer = null;
+      Array.prototype.slice.call(sky.querySelectorAll(".xmas-flyer")).forEach(function (el) { sky.removeChild(el); });
+      flying = 0;
+    }
   }
-  function stop() {
-    clearTimeout(timer); timer = null;
-    sky.hidden = true;
-    sky.textContent = ""; flying = 0;
+
+  // --- Snow -----------------------------------------------------------------
+  // One canvas, a hundred or so flakes (fewer on a phone), each drifting on its
+  // own slow sway. White on the dark theme; a soft blue-grey on the light one,
+  // where white would vanish into the cream.
+  var canvas = null, pen = null, flakes = [], snowFrame = 0, lastFrame = 0;
+
+  function sizeSnow() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var want = Math.round(Math.min(140, window.innerWidth * window.innerHeight / 9000));
+    while (flakes.length < want) flakes.push(flake(true));
+    flakes.length = want;
   }
-  function sync() {
-    var going = on();
-    button.setAttribute("aria-pressed", going ? "true" : "false");
-    button.textContent = going ? "🎅 Sleighs: on" : "🎅 Sleighs: off";
-    button.title = going ? "Stop the sleighs" : "Bring back the sleighs";
-    if (going) start(); else stop();
+  function flake(anywhere) {
+    var r = rnd(1, 3.6);
+    return {
+      x: rnd(0, window.innerWidth), y: anywhere ? rnd(0, window.innerHeight) : -6,
+      r: r, fall: 18 + r * 16 + rnd(0, 14),               // px a second: big flakes look nearer
+      sway: rnd(8, 26), phase: rnd(0, 6.3), turn: rnd(0.4, 1.1)
+    };
+  }
+  function snowStep(now) {
+    snowFrame = requestAnimationFrame(snowStep);
+    var dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    var w = window.innerWidth, h = window.innerHeight;
+    pen.clearRect(0, 0, w, h);
+    pen.fillStyle = root.getAttribute("data-theme") === "light" ? "rgba(120,155,195,.75)" : "rgba(255,255,255,.85)";
+    pen.beginPath();
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.fall * dt;
+      f.phase += f.turn * dt;
+      if (f.y > h + 6) { flakes[i] = f = flake(false); }
+      var x = f.x + Math.sin(f.phase) * f.sway;
+      pen.moveTo(x + f.r, f.y);
+      pen.arc(x, f.y, f.r, 0, 6.3);
+    }
+    pen.fill();
+  }
+  function snow(going) {
+    if (going && !canvas) {
+      canvas = document.createElement("canvas");
+      canvas.className = "xmas-snow";
+      pen = canvas.getContext("2d");
+      sky.insertBefore(canvas, sky.firstChild);            // behind the sleighs
+      window.addEventListener("resize", function () { if (canvas) sizeSnow(); });
+      sizeSnow();
+    }
+    if (canvas) canvas.hidden = !going;
+    cancelAnimationFrame(snowFrame); snowFrame = 0;
+    if (going) { lastFrame = performance.now(); snowFrame = requestAnimationFrame(snowStep); }
+  }
+
+  // --- Bells ----------------------------------------------------------------
+  // Made with the browser's own sound generator. A handbell is a handful of
+  // pure tones that are not quite in tune with each other, dying away over a
+  // couple of seconds; sleigh bells are short bursts of very high tones.
+  // Browsers only allow sound after a tap or key press, so if bells were left
+  // on from last time they start at the first one.
+  var audio = null, out = null, bellTimer = null, bellsOn = false;
+  var NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];   // C D E G A C
+
+  function tone(freq, at, peak, life) {
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(peak, at + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + life);
+    osc.connect(gain); gain.connect(out);
+    osc.start(at); osc.stop(at + life + 0.05);
+  }
+  function handbell(freq, at) {
+    [[1, 0.5, 2.4], [2, 0.3, 1.8], [2.76, 0.2, 1.2], [4.07, 0.12, 0.8], [5.4, 0.07, 0.5]]
+      .forEach(function (p) { tone(freq * p[0], at, p[1], p[2]); });
+  }
+  function jingle(at) {
+    var shakes = 4 + Math.floor(rnd(0, 6)), gap = rnd(0.16, 0.24);
+    for (var s = 0; s < shakes; s++) {
+      for (var k = 0; k < 5; k++) tone(rnd(2600, 6200), at + s * gap + rnd(0, 0.02), 0.09, rnd(0.07, 0.16));
+    }
+  }
+  function ring() {
+    if (!audio || audio.state !== "running") return;
+    var at = audio.currentTime + 0.05;
+    if (Math.random() < 0.45) { jingle(at); return; }
+    var n = 1 + Math.floor(rnd(0, 4)), i = Math.floor(rnd(0, NOTES.length));
+    for (var k = 0; k < n; k++) {
+      handbell(NOTES[i], at + k * 0.42);
+      i = Math.max(0, Math.min(NOTES.length - 1, i + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(rnd(0, 2)))));
+    }
+  }
+  function bellTick() {
+    if (!document.hidden) ring();
+    bellTimer = setTimeout(bellTick, rnd(7000, 22000));
+  }
+  function wake() {                                        // needs a tap or key press behind it
+    if (!bellsOn) return;
+    if (!audio) {
+      audio = new AudioCtx();
+      out = audio.createGain();
+      out.gain.value = 0.16;
+      out.connect(audio.destination);
+    }
+    if (audio.state !== "running") audio.resume();
+  }
+  function bells(going, byHand) {
+    bellsOn = going;
+    clearTimeout(bellTimer); bellTimer = null;
+    if (!going) { if (audio) audio.suspend(); return; }
+    if (byHand) { wake(); audio.resume().then(ring, function () {}); }
+    bellTimer = setTimeout(bellTick, byHand ? rnd(7000, 14000) : 1500);
+  }
+
+  // --- The switches ---------------------------------------------------------
+  var FEATURES = [
+    { key: "sleighs", label: "🎅 Sleighs", start: true, can: canFly, set: sleighs },
+    { key: "snow", label: "❄️ Snow", start: true, can: !calm, set: snow },
+    { key: "bells", label: "🔔 Bells", start: false, can: !!AudioCtx, set: bells }
+  ].filter(function (f) { return f.can; });
+
+  function wanted(f) {
+    try { var v = localStorage.getItem("bridge-xmas-" + f.key); return v ? v === "on" : f.start; }
+    catch (e) { return f.start; }
+  }
+  function show(f, going, byHand) {
+    f.on = going;
+    f.button.setAttribute("aria-pressed", going ? "true" : "false");
+    f.button.textContent = f.label + ": " + (going ? "on" : "off");
+    f.set(going, byHand);
   }
 
   function begin() {
     sky = document.createElement("div");
     sky.className = "xmas-sky";
     sky.setAttribute("aria-hidden", "true");
-    button = document.createElement("button");
-    button.type = "button";
-    button.className = "xmas-toggle";
-    button.addEventListener("click", function () {
-      try { localStorage.setItem(KEY, on() ? "off" : "on"); } catch (e) { /* not remembered */ }
-      sync();
-    });
     document.body.appendChild(sky);
-    document.body.appendChild(button);
-    sync();
+    if (!FEATURES.length) return;
+
+    var box = document.createElement("div");
+    box.className = "xmas-controls";
+    var switches = document.createElement("div");
+    switches.className = "xmas-switches";
+    switches.id = "xmas-switches";
+    switches.hidden = true;
+    var menu = document.createElement("button");
+    menu.type = "button";
+    menu.className = "xmas-menu";
+    menu.textContent = "🎄";
+    menu.title = "Christmas: sleighs, snow and bells";
+    menu.setAttribute("aria-label", menu.title);
+    menu.setAttribute("aria-controls", switches.id);
+    menu.setAttribute("aria-expanded", "false");
+    menu.addEventListener("click", function () {
+      switches.hidden = !switches.hidden;
+      menu.setAttribute("aria-expanded", switches.hidden ? "false" : "true");
+    });
+
+    FEATURES.forEach(function (f) {
+      f.button = document.createElement("button");
+      f.button.type = "button";
+      f.button.addEventListener("click", function () {
+        var going = !f.on;
+        try { localStorage.setItem("bridge-xmas-" + f.key, going ? "on" : "off"); } catch (e) { /* not remembered */ }
+        show(f, going, true);
+      });
+      switches.appendChild(f.button);
+      show(f, wanted(f), false);
+    });
+    box.appendChild(switches);
+    box.appendChild(menu);
+    document.body.appendChild(box);
+
+    ["pointerdown", "keydown"].forEach(function (type) { window.addEventListener(type, wake, { passive: true }); });
   }
   if (document.body) begin(); else document.addEventListener("DOMContentLoaded", begin);
 })();
