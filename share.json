@@ -2,8 +2,8 @@
  "turn": 11,
  "week": "2026-12-21",
  "session": "2026-12-14",
- "date": "2026-12-23",
- "updated": "2026-12-23T05:57:43+00:00",
+ "date": "2026-12-24",
+ "updated": "2026-12-24T01:26:47+00:00",
  "written": "December 2026",
  "picks": [
   {
@@ -24,10 +24,10 @@
    "market": "UK",
    "url": "https://finance.yahoo.com/quote/SHEL.L",
    "currency": "GBp",
-   "price": 3811.5,
-   "as_of": "2026-12-22",
-   "change_1y": 41.3,
-   "change_5y": 131.8,
+   "price": 3821.5,
+   "as_of": "2026-12-23",
+   "change_1y": 41.6,
+   "change_5y": 132.5,
    "high_52w": 4110.0,
    "low_52w": 2553.772,
    "spark": [
@@ -292,8 +292,8 @@
      3757.5
     ],
     [
-     "2026-12-22",
-     3811.5
+     "2026-12-23",
+     3821.5
     ]
    ],
    "picked_price": 3665.0,
@@ -317,10 +317,10 @@
    "market": "US",
    "url": "https://finance.yahoo.com/quote/BRK-B",
    "currency": "USD",
-   "price": 584.17,
-   "as_of": "2026-12-22",
-   "change_1y": 17.2,
-   "change_5y": 98.4,
+   "price": 585.42,
+   "as_of": "2026-12-23",
+   "change_1y": 17.5,
+   "change_5y": 98.8,
    "high_52w": 596.92,
    "low_52w": 464.01,
    "spark": [
@@ -585,8 +585,8 @@
      581.95
     ],
     [
-     "2026-12-22",
-     584.17
+     "2026-12-23",
+     585.42
     ]
    ],
    "picked_price": 576.17,
@@ -612,10 +612,10 @@
    "market": "UK",
    "url": "https://finance.yahoo.com/quote/AZN.L",
    "currency": "GBp",
-   "price": 13714.0,
-   "as_of": "2026-12-22",
-   "change_1y": 0.3,
-   "change_5y": 59.3,
+   "price": 13858.0,
+   "as_of": "2026-12-23",
+   "change_1y": 1.3,
+   "change_5y": 60.9,
    "high_52w": 15732.0,
    "low_52w": 9892.0,
    "spark": [
@@ -880,8 +880,8 @@
      14568.0
     ],
     [
-     "2026-12-22",
-     13714.0
+     "2026-12-23",
+     13858.0
     ]
    ]
   },
@@ -903,10 +903,10 @@
    "market": "US",
    "url": "https://finance.yahoo.com/quote/JNJ",
    "currency": "USD",
-   "price": 254.42,
-   "as_of": "2026-12-22",
-   "change_1y": 22.5,
-   "change_5y": 51.2,
+   "price": 256.17,
+   "as_of": "2026-12-23",
+   "change_1y": 23.4,
+   "change_5y": 52.3,
    "high_52w": 290.25,
    "low_52w": 200.91,
    "spark": [
@@ -1171,8 +1171,8 @@
      268.29
     ],
     [
-     "2026-12-22",
-     254.42
+     "2026-12-23",
+     256.17
     ]
    ]
   }
@@ -1185,8 +1185,8 @@
    "shown": "2026-12-14",
    "currency": "GBp",
    "picked_price": 5133.0,
-   "price": 5067.0,
-   "change": -1.3
+   "price": 5126.0,
+   "change": -0.1
   },
   {
    "market": "US",
@@ -1195,8 +1195,8 @@
    "shown": "2026-12-14",
    "currency": "USD",
    "picked_price": 428.19,
-   "price": 458.91,
-   "change": 7.2
+   "price": 460.21,
+   "change": 7.5
   },
   {
    "market": "UK",
@@ -1205,8 +1205,8 @@
    "shown": "2026-12-14",
    "currency": "GBp",
    "picked_price": 2280.0,
-   "price": 2224.0,
-   "change": -2.5
+   "price": 2238.0,
+   "change": -1.8
   },
   {
    "market": "US",
@@ -1215,8 +1215,8 @@
    "shown": "2026-12-14",
    "currency": "USD",
    "picked_price": 302.9,
-   "price": 307.5,
-   "change": 1.5
+   "price": 308.99,
+   "change": 2.0
   },
   {
    "market": "UK",
@@ -1225,8 +1225,8 @@
    "shown": "2026-12-07",
    "currency": "GBp",
    "picked_price": 292.1,
-   "price": 300.9,
-   "change": 3.0
+   "price": 303.3,
+   "change": 3.8
   },
   {
    "market": "US",
@@ -1235,8 +1235,8 @@
    "shown": "2026-12-07",
    "currency": "USD",
    "picked_price": 127.53,
-   "price": 134.93,
-   "change": 5.8
+   "price": 140.81,
+   "change": 10.4
   }
  ]
 }

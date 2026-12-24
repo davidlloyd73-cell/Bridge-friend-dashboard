@@ -1,22 +1,29 @@
 {
- "name": "Roasted peach, tomato and miso pasta",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Pasta_1.jpg?v=1783697235&width=1000",
- "category": "Mains",
+ "name": "Braised eggs with leek and za'atar",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Braised_eggs_with_leek_and_za_atar.jpg?v=1717492571&width=1000",
+ "category": "Brunch",
  "ingredients": [
-  "2 peaches (approx 300g)",
-  "450g cherry tomatoes",
-  "7 tbsp olive oil",
-  "1 tsp miso",
-  "160g trofie pasta",
-  "30g blanched almonds, chopped",
-  "10g basil leaves",
-  "1 tsp Aleppo chilli flakes",
-  "Flaked sea salt"
+  "30g unsalted butter",
+  "2 tbsp olive oil",
+  "2 large leeks (or 4 smaller), trimmed and cut into ½ cm slices (530g)",
+  "1 tsp cumin seeds, toasted and lightly crushed",
+  "2 small preserved lemon, pips discarded, skin and flesh finely chopped (30g)",
+  "300ml vegetable stock",
+  "200g baby spinach leaves",
+  "6 large eggs",
+  "90g feta, broken into 2cm pieces",
+  "1 tbsp za'atar",
+  "salt and black pepper"
  ],
- "slug": "roasted-peach-tomato-miso-pasta",
- "url": "https://ottolenghi.co.uk/pages/recipes/roasted-peach-tomato-miso-pasta",
+ "slug": "braised-eggs-leek-zaatar",
+ "url": "https://ottolenghi.co.uk/pages/recipes/braised-eggs-leek-zaatar",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Soften the leeks in butter and oil, then add the cumin, preserved lemon and stock and boil hard until most of the liquid has gone.",
+  "Wilt in the spinach and lower the heat.",
+  "Make six hollows, crack an egg into each, dot with feta, cover and cook 4 to 5 minutes so the whites set and the yolks stay runny.",
+  "Brush the eggs with za'atar mixed with oil and serve from the pan."
+ ],
  "note": "",
- "date": "2026-12-23"
+ "date": "2026-12-24"
 }
