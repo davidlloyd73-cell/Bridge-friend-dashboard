@@ -21,6 +21,24 @@ export function contractText(h) {
   const re = /^redouble/i.test(String(h.doubled || "").trim());
   return `${h.level}${SUITS[String(h.suit).toLowerCase()] || " " + h.suit}${re ? " redoubled" : isDoubled(h.doubled) ? " doubled" : ""}`;
 }
+/** What this result pays the side that won it: [not vulnerable, vulnerable]. */
+function pays(h, dbl) {
+  const s = SUITS[String(h.suit).toLowerCase()], trick = s === "♣" || s === "♦" ? 20 : 30, n = Math.abs(h.resultDiff);
+  if (h.resultDiff < 0) {
+    return dbl ? [n < 3 ? 200 * n - 100 : 300 * n - 400, 300 * n - 100] : [50 * n, 100 * n];
+  }
+  const below = (h.level * trick + (s === "NT" ? 10 : 0)) * (dbl ? 2 : 1);
+  return [0, 1].map((vul) => below + n * (dbl ? (vul ? 200 : 100) : trick) + (dbl ? 50 : 0) +
+    (below < 100 ? 50 : vul ? 500 : 300) + (h.level === 7 ? (vul ? 1500 : 1000) : h.level === 6 ? (vul ? 750 : 500) : 0));
+}
+/** The form's Doubled box is optional and sometimes missed. If the score is
+ *  exactly what the contract pays doubled, and can't be had undoubled, treat it
+ *  as doubled (on this page only). Any other odd score is just a typing slip. */
+function withDouble(h) {
+  if (h.resultDiff === null || isDoubled(h.doubled)) return h;
+  const score = h.resultDiff < 0 ? h.defScore : h.declScore;
+  return pays(h, true).includes(score) && !pays(h, false).includes(score) ? { ...h, doubled: "Doubled" } : h;
+}
 /** "24 January" */
 export const dayText = (d) => (d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : "");
 export const andList = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}`);
@@ -100,7 +118,7 @@ export function buildYear(rows, year, now = new Date()) {
   })).sort((x, y) => y.perHand - x.perHand);
 
   // ---- Hands: the biggest, and the costliest contract (ties are all kept) ----
-  const whole = m.wholeHands.map((h) => ({ ...h.summary, date: h.rows[0].sessionDate }));
+  const whole = m.wholeHands.map((h) => ({ ...withDouble({ ...h.summary, doubled: h.summary.doubled || (h.rows.find((r) => isDoubled(r.doubled)) || {}).doubled }), date: h.rows[0].sessionDate }));
   const topOf = (list, value) => {
     const v = Math.max(0, ...list.map(value));
     return v > 0 ? { score: v, hands: list.filter((h) => value(h) === v) } : null;
@@ -118,16 +136,20 @@ export function buildYear(rows, year, now = new Date()) {
     if (top > drought.n) { drought.n = top; drought.who = [p]; } else if (top && top === drought.n) drought.who.push(p);
   });
 
+  // A double counts if either partner ticked the box, or the score proves it.
+  const doubledHands = new Set(known.filter((r) => isDoubled(r.doubled)).map((r) => `${r.sessionKey}|${r.hand}`));
+  m.wholeHands.forEach((h) => { if (isDoubled(withDouble(h.summary).doubled)) doubledHands.add(h.key); });
+
   // ---- Declarers: slams, doubles, near misses, games left behind ----
   const d = {};
   PLAYERS.forEach((p) => (d[p] = { of: 0, slams: 0, slamsMade: 0, dbl: 0, dblMade: 0, oneOff: 0, part: 0, partGame: 0 }));
   const slams = { bid: 0, made: 0, twelve: 0, twelveBid: 0 };
-  m.declarerByHand.forEach((h) => {
+  m.declarerByHand.forEach((h, key) => {
     if (h.made === null) return;
     const x = d[h.player], need = h.level + 6;
     x.of += 1;
     if (h.tricks === need - 1) x.oneOff += 1;
-    if (isDoubled(h.doubled)) { x.dbl += 1; if (h.made) x.dblMade += 1; }
+    if (doubledHands.has(key)) { x.dbl += 1; if (h.made) x.dblMade += 1; }
     if (h.tricks >= 12) { slams.twelve += 1; if (h.level >= 6) slams.twelveBid += 1; }
     if (h.level >= 6) { x.slams += 1; slams.bid += 1; if (h.made) { x.slamsMade += 1; slams.made += 1; } }
     if (classOf(h.level, h.suit) === "part") {
@@ -144,7 +166,7 @@ export function buildYear(rows, year, now = new Date()) {
   const cardsTop = best((p) => (luck[p].hands >= 20 && luck[p].diffPerHand > 0 ? luck[p].diffPerHand : null));
   const nightsTop = best((p) => nightsWon[p] || null);
   const awards = oneEach([
-    { icon: "🎯", title: "Slam Hunter", who: slamTop.who, text: (p) => `Bid ${plural(d[p].slams, "slam")} and made ${d[p].slamsMade}, the most of anyone.` },
+    { icon: "🎯", title: "Slam Hunter", who: slamTop.who, text: (p) => `Bid ${plural(d[p].slams, "slam")}, made ${d[p].slamsMade}. Nobody made more.` },
     { icon: "🧱", title: "The Wall", who: wallTop.who, text: (p) => `Beat ${pct(quirks.defence[p].set, quirks.defence[p].of)}% of the contracts defended, the best at the table.` },
     { icon: "🔥", title: "Hot Streak", who: rb.nightStreak && rb.nightStreak.n > 1 ? [rb.nightStreak.p] : [], text: () => `Won ${rb.nightStreak.n} nights in a row, the longest run of the year.` },
     { icon: "🧠", title: "Card Wizard", who: cardsTop.who, text: (p) => `Scored about ${fmtNum(Math.round(luck[p].diffPerHand))} points a hand more than those cards usually bring.` },

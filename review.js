@@ -81,7 +81,7 @@ function slides(y) {
   if (y.slams.twelve) {
     out.push(slide("🚀", "The slams that got away", `<p>We took twelve tricks or more on</p>${big(y.slams.twelve)}
       <p>hands, and had bid the slam on <b>${y.slams.twelveBid}</b> of them.</p>
-      <p>In all we bid ${y.slams.bid} slams and made ${y.slams.made}. Some of the others were lucky, but not all.</p>`));
+      <p>In all we bid ${y.slams.bid} slams and made ${y.slams.made}.</p>`));
   }
   out.push(slide("🎖️", "The awards", cards(y, y.awards)));
   out.push(slide("📝", `Resolutions for ${y.year + 1}`, cards(y, y.resolutions)));

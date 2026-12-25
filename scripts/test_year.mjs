@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 
 const V = readFileSync(new URL("../review.html", import.meta.url), "utf8").match(/review\.js\?v=([0-9a-z]+)/)[1];
-const { buildYear, yearText } = await import(`../year.js?v=${V}`);
+const { buildYear, yearText, contractText } = await import(`../year.js?v=${V}`);
 
 let passed = 0, failed = 0;
 const check = (name, got, want) => {
@@ -39,6 +39,17 @@ check("slams", y.slams, { bid: 1, made: 1, twelve: 1, twelveBid: 1 });
 check("a month nobody played", y.months[5].who, []);
 check("everyone has an award", P.every((p) => y.awards[p]?.title && y.awards[p].text), true);
 check("everyone has a resolution", P.every((p) => y.resolutions[p]?.title && y.resolutions[p].text), true);
+check("logged as doubled", contractText(y.disaster.hands[0]), "5♦ doubled");
+check("a possible undoubled score is left alone", contractText(y.triumph.hands[0]), "6♣");
+// The Doubled box left blank, but the score is only possible doubled.
+hand("05/06/2026", "20:00:00", 20, "Vivienne", "David", 6, "Clubs", 12, 1540);
+hand("05/06/2026", "20:10:00", 21, "Vivienne", "Caroline", 4, "Hearts", 6, 1100);
+const z = buildYear(rows, 2026, new Date(2027, 0, 9));
+hand("05/06/2026", "20:20:00", 22, "Vivienne", "Caroline", 7, "Hearts", 13, 4000);
+const slip = buildYear(rows, 2026, new Date(2027, 0, 9));
+check("a typing slip is not a double", contractText(slip.triumph.hands[0]), "7♥");
+check("missed double, made", contractText(z.triumph.hands[0]), "6♣ doubled");
+check("missed double, down", contractText(z.disaster.hands[0]), "4♥ doubled");
 const text = yearText(y, "https://example.org");
 check("message names everyone, with no gaps", P.every((p) => text.includes(p)) && !/undefined|NaN|null/.test(text), true);
 check("the year is over", y.over, true);
