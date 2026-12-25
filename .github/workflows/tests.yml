@@ -30,6 +30,8 @@ jobs:
         run: node scripts/test_scoreboard.mjs
       - name: Round trophies
         run: node scripts/test_trophies.mjs
+      - name: Arranging the hub's windows
+        run: node scripts/test_arrange.mjs
       - name: Year in review
         run: node scripts/test_year.mjs
       - name: On pace to finish (the date guess)
