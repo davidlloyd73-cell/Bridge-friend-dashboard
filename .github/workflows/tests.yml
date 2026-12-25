@@ -32,6 +32,8 @@ jobs:
         run: node scripts/test_trophies.mjs
       - name: Arranging the hub's windows
         run: node scripts/test_arrange.mjs
+      - name: Picture of the day
+        run: node scripts/test_picture.mjs && python3 scripts/build_pictures.py --check
       - name: Year in review
         run: node scripts/test_year.mjs
       - name: On pace to finish (the date guess)

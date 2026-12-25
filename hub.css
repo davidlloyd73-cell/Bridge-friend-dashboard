@@ -174,3 +174,14 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-ra
 .arr-move:focus-visible { outline-offset: -2px; }
 .arr .arr-said { min-height: 1.4em; font-size: .85rem; color: var(--muted); }
 .arr-foot { display: flex; justify-content: space-between; gap: 8px; }
+
+/* Picture of the day: picture beside words on a wide screen, above them on a phone. */
+@media (min-width: 760px) { .win-picture { grid-column: span 2; } }
+.picture { display: grid; gap: 14px 22px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.pic-frame { display: block; text-align: center; background: var(--track-bg); border-radius: 10px; padding: 8px; }
+.pic-frame img { display: block; margin: 0 auto; max-width: 100%; width: auto; height: auto; max-height: 460px; border-radius: 4px; }
+.pic-side { min-width: 0; }
+.pic-name { margin: 0; font: 600 1.3rem/1.25 var(--font-display); }
+.pic-name a { color: var(--ink); }
+.pic-who { margin: 2px 0 8px; color: var(--ink-soft); font-size: .92rem; }
+.pic-text { margin: 0; }
