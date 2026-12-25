@@ -30,6 +30,8 @@ jobs:
         run: node scripts/test_scoreboard.mjs
       - name: Round trophies
         run: node scripts/test_trophies.mjs
+      - name: Year in review
+        run: node scripts/test_year.mjs
       - name: On pace to finish (the date guess)
         run: node scripts/test_pace.mjs
       - name: Shares window (when the pair moves on)

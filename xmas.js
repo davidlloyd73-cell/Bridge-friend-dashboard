@@ -2,7 +2,7 @@
 // xmas.js — the Christmas makeover. Temporary: it switches itself off after
 // Twelfth Night (the end of 5 January 2027), and from then on this file does
 // nothing at all. To take it down for good, delete this file and the one
-// <script src="xmas.js"> line in index.html, hub.html, race.html and go.html.
+// <script src="xmas.js"> line in index.html, hub.html, race.html, review.html and go.html.
 //
 // Four things, all decoration only (nothing here reads or changes a score):
 //   1. Fairy lights along the top of every section. Pure CSS on ::before and

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 in review — Bridge Friends</title>
+  <meta property="og:title" content="Bridge Friends: our 2026 in review" />
+  <meta property="og:description" content="The champion, the triumphs, the disasters, and an award for everyone." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bridge" />
+  <meta name="theme-color" content="#0E2338" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)" />
+  <script src="theme.js?v=20261225a"></script>
+  <!-- Christmas makeover: switches itself off after Twelfth Night (see xmas.js). -->
+  <script src="xmas.js?v=20261225a" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Fraunces (display) · Spectral (body) · IBM Plex Mono (all numerals).
+       400/600 only, and display=swap so text paints in the fallback stack
+       immediately rather than blocking on the webfont. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Spectral:wght@400;600&amp;display=swap" />
+  <link rel="stylesheet" href="review.css?v=20261225a" />
+  <link rel="preconnect" href="https://sheets.googleapis.com" />
+</head>
+<body>
+  <header>
+    <h1>🎉 2026 in review</h1>
+    <div class="header-status"><a href="index.html">← Scores</a></div>
+  </header>
+  <main>
+    <p id="status" role="status">Adding up the year…</p>
+    <nav id="nav" aria-label="Move through the review" hidden>
+      <button class="btn" id="prev">← Back</button>
+      <span id="where" aria-live="polite"></span>
+      <button class="btn primary" id="next">Next →</button>
+    </nav>
+    <div id="deck" hidden></div>
+  </main>
+  <script type="module" src="review.js?v=20261225a"></script>
+</body>
+</html>
