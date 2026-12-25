@@ -57,9 +57,11 @@ check("National Theatre: its own stages only", short(f.national_theatre(
 page = '''"text":"X is playing at Prince Edward Theatre in London. Your" <div class="item booking-until"><svg></svg>
 <span class='h4'>%s</span> <p>02/01/2027</p></div> data-cal='{&quot;dates&quot;:{&quot;2026-12-27&quot;:1,&quot;2027-01-02&quot;:1}}' '''
 check("a show that is closing", f.show(page % "Closing"), {"venue": "Prince Edward Theatre", "starts": "2026-12-27", "ends": "2027-01-02"})
+check("closing, with tickets sold elsewhere", f.show((page % "Closing").split("data-cal")[0]), {"venue": "Prince Edward Theatre", "ends": "2027-01-02"})
 check("booking until isn't closing", f.show(page % "Booking Until"), {})
-check("list of shows", f.listing('<article data-name="Oh, Mary&#039;s" data-x=""> <a href="https://officiallondontheatre.com/show/m-1/" class="l">'),
-      {"https://officiallondontheatre.com/show/m-1/": "Oh, Mary's"})
+check("list of shows", f.listing('<article data-name="Oh, Mary&#039;s" data-genres="Plays"> <a href="https://officiallondontheatre.com/show/m-1/" class="l"></a>'
+                                     '<article data-name="Stick Man" data-genres="Children&#039;s,Family"> <a href="https://officiallondontheatre.com/show/s-2/">'),
+      {"https://officiallondontheatre.com/show/m-1/": {"title": "Oh, Mary's"}, "https://officiallondontheatre.com/show/s-2/": {"title": "Stick Man", "kids": True}})
 
 now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
 check("which pages to read, and in what order", f.due({

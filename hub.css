@@ -212,7 +212,15 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-ra
 .sky .sky-note { margin: 8px 0 0; font-size: .75rem; color: var(--muted); }
 
 /* What's on, closing soon */
-.closing .sub:first-child { margin-top: 0; }
+.clo-part + .clo-part { margin-top: 14px; }
+.closing .sub { margin-top: 0; }
+@media (min-width: 760px) {
+  .win-closing { grid-column: span 2; }
+  .closing { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .clo-part { min-width: 0; }
+  .clo-part + .clo-part { margin-top: 0; }
+  .closing .clo-note, .closing > .muted { grid-column: 1 / -1; }
+}
 .closing .meta b { font-weight: 600; color: var(--ink-soft); }
 .closing .meta .clo-last { color: var(--bad); }
 .clo-more { font: 600 .85rem var(--font-body); color: var(--teal); background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; }

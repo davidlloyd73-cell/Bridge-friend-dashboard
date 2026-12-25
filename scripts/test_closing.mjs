@@ -18,19 +18,21 @@ const data = {
     C: { kind: "art", checked: "2026-12-15", items: [art("JustFresh", "2027-01-08"), art("frida!", "2027-01-03")] },
     N: { kind: "stage", checked: "2026-12-25", items: [art("Cloud 9", "2027-01-13")] },
   },
-  byhand: [art("Korea", "2027-01-31")],
+  byhand: [art("Korea", "2027-01-31"), art("Woods", "2027-01-09", { kind: "stage" })],
   shows: {
     "https://o/1": run("Beetlejuice", "2026-12-27", "2027-01-02"),
     "https://o/2": run("Not started", "2027-01-05", "2027-01-20"),
     "https://o/3": run("One night", "2026-12-28", "2026-12-28"),
     "https://o/4": { title: "Mormon", checked: "2026-12-25" },
     "https://o/5": run("Cloud 9", "2026-11-01", "2027-01-13"),
+    "https://o/7": { title: "Totoro", venue: "T", ends: "2027-01-03", checked: "2026-12-25" },
+    "https://o/8": { ...run("Stick Man", "2026-12-01", "2027-01-03"), kids: true },
     "https://o/6": run("Old news", "2026-12-01", "2027-01-02", "2026-12-10"),
   },
 };
 const titles = (day, k) => choose(data, day)[k].map((x) => x.title);
 check("exhibitions, soonest first", titles("2026-12-25", "art"), ["Today", "Frida", "JustFresh", "Korea", "Later"]);
-check("theatre: real endings of real runs, each once", titles("2026-12-25", "stage"), ["Beetlejuice", "Cloud 9"]);
+check("theatre: real endings of real runs, each once", titles("2026-12-25", "stage"), ["Beetlejuice", "Totoro", "Woods", "Cloud 9"]);
 check("gone the day after it closes", titles("2026-12-26", "art").includes("Today"), false);
 check("on its last day", when(choose(data, "2027-01-02").stage[0]), "Last day today");
 check("the day before", when(choose(data, "2027-01-01").stage[0]), "Ends tomorrow");

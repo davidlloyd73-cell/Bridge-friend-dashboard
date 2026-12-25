@@ -150,9 +150,11 @@ THEATRES = "https://officiallondontheatre.com/theatre-tickets/"
 
 
 def listing(page):
-    """Every show on Official London Theatre: {address: title}."""
-    return {m[2]: html.unescape(m[1]) for m in
-            re.finditer(r'data-name="([^"]*)"[^>]*>\s*<a href="(https://officiallondontheatre\.com/show/[^"]+)"', page)}
+    """Every show on Official London Theatre: {address: {title, and kids if it is a children's show}}."""
+    found = {}
+    for m in re.finditer(r'data-name="([^"]*)"([^>]*)>\s*<a href="(https://officiallondontheatre\.com/show/[^"]+)"', page):
+        found[m[3]] = {"title": html.unescape(m[1]), **({"kids": True} if "Children's" in html.unescape(m[2]) else {})}
+    return found
 
 
 def show(page):
@@ -163,9 +165,10 @@ def show(page):
         return {}
     where = re.search(r"is playing at ([^\"<]+?) in London", page)
     days = sorted(set(re.findall(r'"(20\d\d-\d\d-\d\d)":', page)))
-    if when[1].strip() != "Closing" or not days or not where:
+    if when[1].strip() != "Closing" or not where:
         return {}
-    return {"venue": where[1], "starts": days[0], "ends": f"{when[4]}-{when[3]}-{when[2]}"}
+    # No nights listed: tickets are sold elsewhere, so the start isn't known.
+    return {"venue": where[1], **({"starts": days[0]} if days else {}), "ends": f"{when[4]}-{when[3]}-{when[2]}"}
 
 
 def due(shows, now):
@@ -218,7 +221,7 @@ def main():
         now_on = listing(get(THEATRES))
         if len(now_on) < 40:
             raise ValueError(f"only {len(now_on)} shows listed")
-        shows = {u: {**shows.get(u, {}), "title": t} for u, t in now_on.items()}
+        shows = {u: {**{k: v for k, v in shows.get(u, {}).items() if k != "kids"}, **s} for u, s in now_on.items()}
         todo, read, bad = due(shows, now), 0, 0
         for url in todo[:PER_RUN]:
             if time.monotonic() - began > TIME_LIMIT or bad >= 4:
@@ -229,8 +232,8 @@ def main():
                 was = shows[url]
                 # The page only lists nights to come, so remember the first we ever saw.
                 if new and was.get("starts"):
-                    new["starts"] = min(new["starts"], was["starts"])
-                shows[url] = {"title": was["title"], **new, "checked": today}
+                    new["starts"] = min(new.get("starts", was["starts"]), was["starts"])
+                shows[url] = {k: was[k] for k in ("title", "kids") if k in was} | new | {"checked": today}
                 read += 1
             except Exception as err:
                 bad += 1

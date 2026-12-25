@@ -32,11 +32,12 @@
     Object.keys(places).forEach(function (k) {
       if (fresh(places[k].checked)) places[k].items.forEach(function (x) { add(places[k].kind, x); });
     });
-    (data.byhand || []).forEach(function (x) { add("art", x); });
+    (data.byhand || []).forEach(function (x) { add(x.kind || "art", x); });
     Object.keys(shows).forEach(function (url) {
       var s = shows[url];
+      if (!s.ends || s.kids || !fresh(s.checked)) return;
       // Already running (or about to), and a proper run rather than a night or two.
-      if (!s.ends || !fresh(s.checked) || num(s.starts) - t > 3 || num(s.ends) - num(s.starts) < 4) return;
+      if (s.starts && (num(s.starts) - t > 3 || num(s.ends) - num(s.starts) < 4)) return;
       add("stage", { title: s.title, venue: s.venue, ends: s.ends, url: url });
     });
     ["art", "stage"].forEach(function (k) {
@@ -69,7 +70,7 @@
     return li;
   }
   function section(kind, name, list) {
-    var ul = make("ul", "news"), parts = [make("h3", "sub", name), ul];
+    var ul = make("ul", "news"), parts = [make("h3", "sub", name), ul], part = make("div", "clo-part");
     ul.id = "clo-" + kind;
     if (!list.length) ul.append(make("li", "muted", "Nothing we know of ends in the next six weeks."));
     list.slice(0, open[kind] ? list.length : FIRST).forEach(function (x) { ul.append(row(x)); });
@@ -82,21 +83,22 @@
       b.onclick = function () { open[kind] = !open[kind]; draw(); document.querySelector("#clo-" + kind + " + .clo-more").focus(); };
       parts.push(b);
     }
-    return parts;
+    part.append.apply(part, parts);
+    return part;
   }
   var ALSO = [["Royal Academy", "https://www.royalacademy.org.uk/exhibitions-and-events"], ["British Museum", "https://www.britishmuseum.org/exhibitions-events"],
     ["National Portrait Gallery", "https://www.npg.org.uk/whatson/exhibitions"], ["Dulwich", "https://www.dulwichpicturegallery.org.uk/whats-on/"],
     ["Hayward", "https://www.southbankcentre.co.uk/whats-on/"], ["Courtauld", "https://courtauld.ac.uk/whats-on/"]];
   function draw() {
     var got = choose(data, londonToday(new Date()));
-    var note = make("p", "clo-note", "Dates can change, so check before you go. Not everything is listed. See also: ");
+    var note = make("p", "clo-note", "Dates can change, so check before you go. Not everything is listed, and children's shows are left out. See also: ");
     ALSO.forEach(function (v, i) {
       var a = make("a", "", v[0]);
       a.href = v[1]; a.target = "_blank"; a.rel = "noopener";
       note.append(i ? ", " : "", a);
     });
     note.append(".");
-    box.replaceChildren.apply(box, section("art", "Exhibitions", got.art).concat(section("stage", "Theatre", got.stage), note));
+    box.replaceChildren(section("art", "Exhibitions", got.art), section("stage", "Theatre", got.stage), note);
   }
   function load() {
     fetch("closing.json?t=" + Date.now())
