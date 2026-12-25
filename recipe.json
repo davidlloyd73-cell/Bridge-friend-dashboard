@@ -1,29 +1,25 @@
 {
- "name": "Braised eggs with leek and za'atar",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Braised_eggs_with_leek_and_za_atar.jpg?v=1717492571&width=1000",
- "category": "Brunch",
+ "name": "Malty chocolate fudge sauce and sesame sprinkle",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Choc_2.jpg?v=1754640903&width=1000",
+ "category": "Desserts",
  "ingredients": [
-  "30g unsalted butter",
-  "2 tbsp olive oil",
-  "2 large leeks (or 4 smaller), trimmed and cut into ½ cm slices (530g)",
-  "1 tsp cumin seeds, toasted and lightly crushed",
-  "2 small preserved lemon, pips discarded, skin and flesh finely chopped (30g)",
-  "300ml vegetable stock",
-  "200g baby spinach leaves",
-  "6 large eggs",
-  "90g feta, broken into 2cm pieces",
-  "1 tbsp za'atar",
-  "salt and black pepper"
+  "24g white sesame seeds",
+  "40g black sesame seeds",
+  "2 tsp caster sugar",
+  "½ tsp flaked sea salt",
+  "60g caster sugar",
+  "150ml double cream",
+  "30ml golden syrup",
+  "2 tsp horlicks",
+  "20g unsalted butter",
+  "⅛ tsp flaked sea salt",
+  "120g dark chocolate chips (70%)",
+  "Ottolenghi madagascan vanilla & miso salted caramel"
  ],
- "slug": "braised-eggs-leek-zaatar",
- "url": "https://ottolenghi.co.uk/pages/recipes/braised-eggs-leek-zaatar",
+ "slug": "malty-chocolate-fudge-sauce-sesame-sprinkle",
+ "url": "https://ottolenghi.co.uk/pages/recipes/malty-chocolate-fudge-sauce-sesame-sprinkle",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Soften the leeks in butter and oil, then add the cumin, preserved lemon and stock and boil hard until most of the liquid has gone.",
-  "Wilt in the spinach and lower the heat.",
-  "Make six hollows, crack an egg into each, dot with feta, cover and cook 4 to 5 minutes so the whites set and the yolks stay runny.",
-  "Brush the eggs with za'atar mixed with oil and serve from the pan."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-24"
+ "date": "2026-12-25"
 }
