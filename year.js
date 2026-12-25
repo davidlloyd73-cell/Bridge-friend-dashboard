@@ -8,7 +8,7 @@
 // in: hands after midnight on New Year's Eve still count for the old year.
 // =============================================================================
 
-import { PLAYERS, COL, buildModel, classOf, fmtNum } from "./data.js?v=20261225a";
+import { PLAYERS, COL, buildModel, classOf, fmtNum } from "./data.js?v=20261225b";
 
 const SUITS = { clubs: "♣", diamonds: "♦", hearts: "♥", spades: "♠", "no trumps": "NT", notrumps: "NT", nt: "NT" };
 const MIN_NIGHT_HANDS = 8; // the same bar as the Records panel for a full night
