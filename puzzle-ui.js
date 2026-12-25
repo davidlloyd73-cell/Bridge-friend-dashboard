@@ -10,10 +10,10 @@
 import {
   makeProblem, legalBids, bidText, parseCard, cardId, rankStr, SYM, SEAT_NAME,
   TYPES,
-} from "./bridge-puzzle.js?v=20261225c";
-import { CONFIG } from "./config.js?v=20261225c";
-import * as srs from "./srs.js?v=20261225c";
-import { createLog } from "./puzzle-log.js?v=20261225c";
+} from "./bridge-puzzle.js?v=20261225d";
+import { CONFIG } from "./config.js?v=20261225d";
+import * as srs from "./srs.js?v=20261225d";
+import { createLog } from "./puzzle-log.js?v=20261225d";
 
 const STORE = "bridgePuzzleStreak";
 const K_PLAYER = "bridgePuzzlePlayer";
