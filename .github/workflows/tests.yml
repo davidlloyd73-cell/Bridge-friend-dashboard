@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     # The news robot commits these every few hours; no code changes with them.
-    paths-ignore: ["news.json", "recipe.json", "share.json", "growth.json", "iss.json"]
+    paths-ignore: ["news.json", "recipe.json", "share.json", "growth.json", "iss.json", "closing.json"]
   pull_request:
   workflow_dispatch:
 
@@ -36,6 +36,8 @@ jobs:
         run: node scripts/test_picture.mjs && python3 scripts/build_pictures.py --check
       - name: Tonight's sky (against NASA and the US Naval Observatory)
         run: node scripts/test_sky.mjs
+      - name: What's on, closing soon
+        run: node scripts/test_closing.mjs && python3 scripts/test_closing.py
       - name: Year in review
         run: node scripts/test_year.mjs
       - name: On pace to finish (the date guess)
@@ -45,7 +47,7 @@ jobs:
       - name: Every script parses
         run: for f in *.js; do node --check "$f" || exit 1; done
       - name: Data files are valid
-        run: python3 -c "import json; [json.load(open(f)) for f in ('news.json','recipe.json','recipe-outlines.json','share.json','shares.json','growth.json','iss.json','manifest.webmanifest')]"
+        run: python3 -c "import json; [json.load(open(f)) for f in ('news.json','recipe.json','recipe-outlines.json','share.json','shares.json','growth.json','iss.json','closing.json','closing-byhand.json','manifest.webmanifest')]"
       - name: Shares list is complete
         run: python3 scripts/fetch_shares.py --check
       - name: One site version everywhere

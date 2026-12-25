@@ -22,11 +22,13 @@ jobs:
       - run: python3 scripts/fetch_shares.py
       # The Space Station's orbit, for Tonight's sky: about once a day.
       - run: python3 scripts/fetch_iss.py
+      # Closing dates for London exhibitions and shows: a few pages at a time.
+      - run: python3 scripts/fetch_closing.py
       # How the site has grown: only changes when the site's own code does.
       - run: python3 scripts/site_growth.py
       - name: Commit if changed
         run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add news.json recipe.json share.json growth.json iss.json
+          git add news.json recipe.json share.json growth.json iss.json closing.json
           git diff --cached --quiet || (git commit -m "Refresh news" && git push)
