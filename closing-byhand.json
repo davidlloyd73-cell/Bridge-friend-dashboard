@@ -1,0 +1,12 @@
+{
+ "note": "Venues that turn robots away, and shows Official London Theatre has not marked as closing. Each date agreed in two places when it was added. Entries disappear by themselves once they have closed.",
+ "written": "2026-12-25",
+ "items": [
+  {"title": "Into The Woods", "kind": "stage", "venue": "Noël Coward Theatre", "ends": "2027-01-09", "url": "https://officiallondontheatre.com/show/into-the-woods-111473840/"},
+  {"title": "Hokusai: Thirty-six Views of Mount Fuji", "venue": "Dulwich Picture Gallery", "ends": "2027-01-17", "url": "https://www.dulwichpicturegallery.org.uk/whats-on/"},
+  {"title": "Korea", "venue": "British Museum", "ends": "2027-01-31", "url": "https://www.britishmuseum.org/exhibitions-events"},
+  {"title": "Painting the French Riviera", "venue": "Royal Academy", "ends": "2027-01-31", "url": "https://www.royalacademy.org.uk/exhibitions-and-events"},
+  {"title": "Tim Walker's Fairyland: Love and Legends", "venue": "National Portrait Gallery", "ends": "2027-02-07", "url": "https://www.npg.org.uk/whatson/exhibitions"},
+  {"title": "Charlie Mackesy: The Boy, the Mole, the Fox, the Horse...and You", "venue": "Dulwich Picture Gallery", "ends": "2027-02-07", "url": "https://www.dulwichpicturegallery.org.uk/whats-on/"}
+ ]
+}
