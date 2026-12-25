@@ -12,8 +12,8 @@
 // scripts/test_trophies.mjs.
 // =============================================================================
 
-import { PLAYERS, classOf, fmtDate, fmtNum } from "./data.js?v=20261223b";
-import { replay, dayOf } from "./srs.js?v=20261223b";
+import { PLAYERS, classOf, fmtDate, fmtNum } from "./data.js?v=20261225a";
+import { replay, dayOf } from "./srs.js?v=20261225a";
 
 // ---- Every threshold, in one place ------------------------------------------
 export const RULES = {

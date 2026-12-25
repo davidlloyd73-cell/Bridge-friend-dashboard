@@ -133,6 +133,7 @@ Open that URL — the dashboard is live. 🎉
 | `data.js`    | Shared fetch/parse/compute — used by both `app.js` and `race.js` so the two pages can't disagree. |
 | `commentator.js` | The **🎙 State of play** button on the Tonight tab: a cartoon owl ("The Kibitzer") reads out who won the last hand, who leads tonight and who is allowed to whinge (fewest HCP dealt). Uses the browser's built-in speech — no key, no AI service, nothing leaves the page; if the device can't speak, the speech bubble steps through the same sentences silently. The owl is animated: its beak moves only while a sentence is being said, a wing lifts at each new sentence, and it looks pleased for good news and glum for the whinge. With "reduce motion" switched on, the swaying and waving stop but the beak and expressions stay. |
 | `race.html` / `race.js` / `race.css` | The live "Race to 50,000" page. |
+| `review.html` / `review.js` / `review.css` / `year.js` | The **Year in review**: slides to flick through, with a WhatsApp copy button. `year.js` does the sums by giving `buildModel` only that year's hands. For next year, change `YEAR` in `review.js` and the "2026" in `review.html` and the link in `index.html`. |
 | `README.md`  | This file. |
 
 ### 🏆 Who wins the round, and when the next one starts
