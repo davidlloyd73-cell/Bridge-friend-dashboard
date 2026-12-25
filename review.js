@@ -4,8 +4,8 @@
 // the year is out it is up to date next time somebody looks.
 // =============================================================================
 
-import { COLORS, fetchRows, escapeHtml, fmtNum } from "./data.js?v=20261225b";
-import { buildYear, yearText, contractText, dayText, andList, champions } from "./year.js?v=20261225b";
+import { COLORS, fetchRows, escapeHtml, fmtNum } from "./data.js?v=20261225c";
+import { buildYear, yearText, contractText, dayText, andList, champions } from "./year.js?v=20261225c";
 
 const YEAR = 2026; // next December: change this, and the "2026" in review.html and index.html
 
