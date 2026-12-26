@@ -1,25 +1,34 @@
 {
- "name": "Malty chocolate fudge sauce and sesame sprinkle",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Choc_2.jpg?v=1754640903&width=1000",
- "category": "Desserts",
+ "name": "Fattoush",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Fattoush.jpg?v=1716187845&width=1000",
+ "category": "Salads",
  "ingredients": [
-  "24g white sesame seeds",
-  "40g black sesame seeds",
-  "2 tsp caster sugar",
-  "½ tsp flaked sea salt",
-  "60g caster sugar",
-  "150ml double cream",
-  "30ml golden syrup",
-  "2 tsp horlicks",
-  "20g unsalted butter",
-  "⅛ tsp flaked sea salt",
-  "120g dark chocolate chips (70%)",
-  "Ottolenghi madagascan vanilla & miso salted caramel"
+  "200g greek yoghurt and 200ml full-fat milk or 400ml of buttermilk (replacing both yoghurt and milk)",
+  "2 large stale Turkish flatbread or naan (250g in total)",
+  "3 large tomatoes (380g in total), cut into 1.5cm dice",
+  "100g radishes, thinly sliced",
+  "3 lebanese or mini cucumbers (250g in total), peeled and chopped into 1.5cm dice",
+  "2 spring onions, thinly sliced",
+  "15g mint",
+  "25g flat-leaf parsley, roughly chopped",
+  "1 tbsp dried mint",
+  "2 garlic cloves, crushed",
+  "3 tbsp lemon juice",
+  "60ml olive oil, plus extra to drizzle",
+  "2 tbsp cider or white wine vinegar",
+  "¾ tsp coarsely ground black pepper",
+  "1 ½ tsp salt",
+  "1 tbsp sumac or more according to taste, to garnish"
  ],
- "slug": "malty-chocolate-fudge-sauce-sesame-sprinkle",
- "url": "https://ottolenghi.co.uk/pages/recipes/malty-chocolate-fudge-sauce-sesame-sprinkle",
+ "slug": "fattoush",
+ "url": "https://ottolenghi.co.uk/pages/recipes/fattoush",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "For the dressing base, whisk the yoghurt and milk and leave for three hours or more until it bubbles (or just use buttermilk).",
+  "Tear the bread into bite-size pieces in a big bowl.",
+  "Add the buttermilk and all the remaining ingredients, mix and leave 10 minutes.",
+  "Serve with a drizzle of olive oil and plenty of sumac."
+ ],
  "note": "",
- "date": "2026-12-25"
+ "date": "2026-12-26"
 }
