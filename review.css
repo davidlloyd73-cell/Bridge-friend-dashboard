@@ -7,7 +7,7 @@ header { max-width: 680px; margin: 0 auto; padding: 14px 16px 4px; display: flex
 h1 { font: 600 1.15rem var(--font-display); margin: 0; }
 .header-status { display: flex; align-items: center; gap: 12px; }
 a { color: var(--teal); }
-main { max-width: 680px; margin: 0 auto; padding: 0 0 72px; }   /* room for the Christmas button */
+main { max-width: 680px; margin: 0 auto; padding: 0 0 24px; }
 #status { padding: 60px 16px; text-align: center; color: var(--ink-soft); }
 
 #deck { position: relative; display: flex; gap: 16px; padding: 10px 16px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
