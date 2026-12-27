@@ -106,12 +106,13 @@ export const CONFIG = {
   //
   // NEXT_SESSION (optional) is the date of the next night we plan to play,
   // dd/mm/yyyy. The "on pace to finish" guess uses it instead of assuming the
-  // usual gap between sessions. Leave it as "" when the date isn't known. An
+  // usual gap between sessions, and if the round has been won the next round
+  // opens at 0 on that day, before the first hand is in. Leave it as "" when the date isn't known. An
   // old date does no harm: once that day has passed, or we have played on or
   // after it, it is ignored.
   SESSION: {
     NIGHT_ENDS_AT_HOUR: 5,
-    NEXT_SESSION: "14/12/2026",
+    NEXT_SESSION: "28/12/2026",
   },
 
   // ---------------------------------------------------------------------------

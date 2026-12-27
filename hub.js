@@ -379,7 +379,7 @@
   function loadShares() {
     var file = fetch("share.json?t=" + Date.now())
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-    var turn = Promise.all([import("./shares-turn.js?v=20261225f"), import("./config.js?v=20261225f")])
+    var turn = Promise.all([import("./shares-turn.js?v=20261227a"), import("./config.js?v=20261227a")])
       .then(function (m) {
         return m[0].fetchLatestSession(m[1].CONFIG).then(function (latest) {
           return function (d) { return m[0].onShow(d, latest); };

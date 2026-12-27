@@ -4,13 +4,13 @@
 // always match the main dashboard's round-total column exactly.
 // =============================================================================
 
-import { CONFIG } from "./config.js?v=20261225f";
-import { allTrophies } from "./trophies.js?v=20261225f";
-import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261225f";
+import { CONFIG } from "./config.js?v=20261227a";
+import { allTrophies } from "./trophies.js?v=20261227a";
+import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261227a";
 import {
   PLAYERS, COLORS, fmtNum, fmtDate, fmtClock, escapeHtml, fetchRows, buildModel, parseUKDate,
   ROUND, ROUND_START, verifyRound,
-} from "./data.js?v=20261225f";
+} from "./data.js?v=20261227a";
 
 // Both the target and the round's name come from CONFIG.ROUND — see config.js.
 const TARGET = CONFIG.ROUND.TARGET;
@@ -111,6 +111,10 @@ function statusLine(player, race) {
     return `${ordinal(place)} place — ${fmtNum(total)} points.`;
   }
 
+  if (leaderTotal <= 0) return `On the start line — ${fmtNum(toGo)} to go.`;
+  if (total === leaderTotal && PLAYERS.filter((p) => totals[p] === total).length > 1) {
+    return `Level at the front — ${fmtNum(toGo)} to go.`;
+  }
   if (player === leader) {
     return `Nose in front — ${fmtNum(toGo)} to glory.`;
   }
@@ -139,7 +143,7 @@ function renderBanner(race) {
   el.hidden = false;
   el.style.setProperty("--pf-color", color);
   el.innerHTML = `
-    <img class="pf-trophy" src="art/trophy-512.webp?v=20261225f" width="512" height="570" alt="Cartoon trophy with an owl applauding on its rim">
+    <img class="pf-trophy" src="art/trophy-512.webp?v=20261227a" width="512" height="570" alt="Cartoon trophy with an owl applauding on its rim">
     <div class="pf-main">🏁 ${names} ${shared ? "share the win" : "is home"}! ${escapeHtml(ROUND.LABEL)} is won.</div>
     <div class="pf-sub">First to ${fmtNum(TARGET)}: hand ${escapeHtml(f.handNo)}, ${escapeHtml(f.sessionLabel)}, on <b>${fmtNum(f.totalsAtLine[race.winner])}</b>.</div>
     <div class="pf-extra">The round runs to the end of this session, so the totals below still count tonight's hands. ${escapeHtml(nextLabel())} starts on its own the next time you play.</div>`;
@@ -207,7 +211,7 @@ function alchemistIcon(m, p) {
   const t = m && m.trophies && m.trophies.current.by.alchemist;
   if (!t || !t.holders.includes(p)) return "";
   const what = `The Alchemist: best efficiency in ${ROUND.LABEL}${t.provisional ? " so far" : ""}`;
-  return `<img class="trophy-icon" src="art/trophy-512.webp?v=20261225f" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
+  return `<img class="trophy-icon" src="art/trophy-512.webp?v=20261227a" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
 }
 
 /** Faint marks on the track at each 10,000, so progress reads against something. */
@@ -255,7 +259,7 @@ function renderTrack(race, m) {
     const total = race.totals[p];
     const pct = Math.min(100, (total / TARGET) * 100);
     const toGo = Math.max(0, TARGET - total);
-    const isLeader = p === race.leader && !race.raceOver;
+    const isLeader = race.leaderTotal > 0 && total === race.leaderTotal && !race.raceOver;
     const isWinner = race.raceOver && p === race.winner;
 
     return `
@@ -364,7 +368,8 @@ async function refresh({ manual = false } = {}) {
           const d = parseUKDate(r[0]); return d ? d.getTime() : 0;
         }))
       : 0;
-    const signature = `${rows.length}|${newestTs}`;
+    // The day is part of it: a planned night can open a new round with no new hands.
+    const signature = `${rows.length}|${newestTs}|${new Date().toDateString()}`;
 
     consecutiveErrors = 0;
     backoffUntil = 0;

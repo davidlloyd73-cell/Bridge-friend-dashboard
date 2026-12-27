@@ -7,7 +7,7 @@
 // doesn't replay old news.
 // =============================================================================
 
-import { PLAYERS, ROUND, fmtNum } from "./data.js?v=20261225f";
+import { PLAYERS, ROUND, fmtNum } from "./data.js?v=20261227a";
 
 const SUITS = { clubs: "♣", diamonds: "♦", hearts: "♥", spades: "♠", "no trumps": "NT", notrumps: "NT", nt: "NT" };
 
@@ -26,7 +26,9 @@ export function celebrate(prev, next) {
   // A new round has begun (the last one was won and a new night started).
   // Round totals reset, so none of the round comparisons below would mean
   // anything; say so and skip the round comparisons below.
-  const newRound = prev.roundLabel !== next.roundLabel;
+  // The page may already have opened the round, empty, before its first hand.
+  const newRound = prev.roundLabel !== next.roundLabel ||
+    ((next.pastRounds || []).length > 0 && !prev.sessionsRound.length && next.sessionsRound.length > 0);
   if (newRound) {
     const last = (next.pastRounds || []).at(-1);
     out.push(`🆕 ${next.roundLabel} is under way${last ? ` — ${last.winners.join(" & ")} won ${last.label}` : ""}.`);

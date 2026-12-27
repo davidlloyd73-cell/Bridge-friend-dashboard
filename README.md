@@ -131,6 +131,7 @@ Open that URL — the dashboard is live. 🎉
 | `picture.js` / `pictures.json` / `scripts/build_pictures.py` | The hub's **Picture of the day**: 366 paintings from the Art Institute of Chicago and the Cleveland Museum of Art, all public domain or CC0, with the opening of the museum's own description. The date picks the painting, so nothing is fetched daily; the list goes round again after a year. Run `python3 scripts/build_pictures.py` to choose a fresh year (change the `2027` in it for a different order). Chicago's words are CC BY 4.0, so keep the credit line. |
 | `sky.js` / `iss.json` / `scripts/fetch_iss.py` | The hub's **Tonight's sky**: sunset, the Moon, the planets worth looking for and the next good Space Station pass over London, all worked out on the page. The news Action refreshes the Station's orbit about once a day; pass times stop showing if it is more than five days old. The cloud forecast is Open-Meteo's. |
 | `closing.js` / `closing.json` / `closing-byhand.json` / `scripts/fetch_closing.py` | The hub's **What's on, closing soon**: London exhibitions and shows ending within six weeks, soonest first, the last two weeks in red. The news Action reads the National Gallery, both London Tates, the V&A, the Design Museum and the National Theatre about once a day, and Official London Theatre's show pages a few at a time (only shows it marks "Closing"; "Booking Until" isn't an ending; children's shows are left out). Only titles, places, dates and links are kept. A place that can't be read keeps its last dates for ten days, then drops out. **`closing-byhand.json` is the part that doesn't update itself**: the Royal Academy, British Museum, National Portrait Gallery and Dulwich turn robots away, so add their exhibitions there by hand, checking each date in two places. |
+| `new-race.js` | The **new race pop-up**, for the night of 28 December 2026 only (5pm to 5am), once per device. Preview it with `?newrace=1`. It does nothing after that night and can be deleted, with its line in the five pages. |
 | `tokens.css` | **All design tokens** — the navy/teal/gold palette, player colours, shadow, radius and the three font stacks. Shared by both pages; edit a colour here and both follow. |
 | `app.js`     | Fetches the sheet, parses it defensively, computes all the stats, renders, and runs the 60-second polling loop. |
 | `config.js`  | **The file you edit.** API key, sheet ID, range, refresh interval, form link, the current **round**, and when one **night** of play ends. |
@@ -148,7 +149,9 @@ House rules (agreed 21 Nov 2026):
    who overtakes later that night doesn't take it away.
 2. **The round runs to the end of that night.** Every hand that night still
    counts towards the round's final standings.
-3. **The next round starts by itself** with the next night that has hands:
+3. **The next round starts by itself** with the next night that has hands, or
+   at the start of the day given as `NEXT_SESSION` in `config.js`, if that is
+   filled in (so the pages are at nought before the first hand):
    "Round 2" becomes "Round 3", with the same target. Nobody needs to edit
    `config.js`.
 
