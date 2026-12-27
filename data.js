@@ -4,7 +4,7 @@
 // race.js (race-to-50000 page) so the two pages never disagree on totals.
 // =============================================================================
 
-import { CONFIG } from "./config.js?v=20261225f";
+import { CONFIG } from "./config.js?v=20261227a";
 
 // ---- Fixed players & their signature colours -------------------------------
 // COLORS holds CSS custom-property references, not hex, so every inline style
@@ -457,18 +457,22 @@ function findFinish(records) {
  * the first player to reach the target wins, but the round runs to the end of
  * that night, so every hand that night counts towards its final standings.
  * The next round (same target, next number) starts with the next night that
- * has hands. Until a later night appears, the won round stays current.
+ * has hands, or as soon as the day config.js gives as NEXT_SESSION arrives,
+ * so the pages are ready for the new round before its first hand is logged.
+ * Until one of those happens, the won round stays current.
  *
  * Sets ROUND / ROUND_START to the current round and marks each record's
  * inRound for it. Returns the rounds closed along the way, oldest first.
  * CONFIG.ROUND.AUTO_NEXT = false turns this off (rounds then change only when
  * config.js is edited).
  */
-function rollRounds(records) {
+function rollRounds(records, now) {
   setRound(BASE_ROUND.LABEL, parseUKDate(BASE_ROUND.START));
   const mark = () => records.forEach((r) => { r.inRound = inRound(r.sessionDate); });
   mark();
   const past = [];
+  const planned = parseUKDate(CONFIG.SESSION?.NEXT_SESSION);
+  const plannedMs = planned && planned.getTime() <= now.getTime() ? planned.getTime() : -Infinity;
   if (BASE_ROUND.AUTO_NEXT === false || !ROUND_START) return past;
 
   for (let guard = 0; guard < 100; guard++) {
@@ -477,6 +481,8 @@ function rollRounds(records) {
     const later = records
       .filter((r) => r.sessionDate && r.sessionDate.getTime() > f.sessionMs)
       .map((r) => r.sessionDate.getTime());
+    // No later hands yet: open the next round anyway if its night has come.
+    if (!later.length && plannedMs > f.sessionMs) later.push(plannedMs);
     if (!later.length) break; // won, but still the latest night: the round runs on
 
     const finalTotals = {};
@@ -614,7 +620,7 @@ export function buildModel(rows, now = new Date()) {
   });
 
   // Settle which round is current before anything round-scoped is counted.
-  const pastRounds = rollRounds(records);
+  const pastRounds = rollRounds(records, now);
 
   // ---- Per-player totals (all-time + current round) ----
   // handsPlayed counts this player's rows: the sheet holds one row per player

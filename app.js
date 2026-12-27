@@ -5,18 +5,18 @@
 // Fetch/parse/compute logic lives in data.js (shared with race.js).
 // =============================================================================
 
-import { celebrate } from "./celebrations.js?v=20261225f";
-import { buildRecap, nightLines } from "./recap.js?v=20261225f";
-import { initCommentator } from "./commentator.js?v=20261225f";
-import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261225f";
-import { CONFIG } from "./config.js?v=20261225f";
-import { allTrophies } from "./trophies.js?v=20261225f";
-import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261225f";
+import { celebrate } from "./celebrations.js?v=20261227a";
+import { buildRecap, nightLines } from "./recap.js?v=20261227a";
+import { initCommentator } from "./commentator.js?v=20261227a";
+import { nightCheck, newIssueAlerts } from "./nightcheck.js?v=20261227a";
+import { CONFIG } from "./config.js?v=20261227a";
+import { allTrophies } from "./trophies.js?v=20261227a";
+import { isConfigured, readLogRows } from "./puzzle-log.js?v=20261227a";
 import {
   PLAYERS, COLORS, colorHex, COL, fmtNum, fmtDate, fmtClock, escapeHtml,
   fetchRows, buildModel, parseUKDate,
   ROUND, ROUND_START, verifyRound,
-} from "./data.js?v=20261225f";
+} from "./data.js?v=20261227a";
 
 // ---- Polling / backoff state ----
 let pollTimer = null;
@@ -145,10 +145,10 @@ function renderHeadline(m) {
       round ? leadSentence(round) : '<span class="muted">Not started</span>'));
   }
 
-  // On the first night of a new round, still give the last round's winner a
+  // Before and during the first night of a new round, still give the last round's winner a
   // mention; after that the race page's Honours keeps the record.
   const last = (m.pastRounds || []).at(-1);
-  if (last && (m.sessionsRound || []).length === 1) {
+  if (last && (m.sessionsRound || []).length <= 1) {
     items.push(headlineItem(`${last.label} champion`,
       `🏆 <b>${last.winners.map(escapeHtml).join(" &amp; ")}</b> <span class="muted">&middot; first to ${fmtNum(last.target)}</span>`));
   }
@@ -524,7 +524,7 @@ function alchemistIcon(m, p) {
   const t = m.trophies && m.trophies.current.by.alchemist;
   if (!t || !t.holders.includes(p)) return "";
   const what = `The Alchemist: best efficiency in ${ROUND.LABEL}${t.provisional ? " so far" : ""}`;
-  return ` <img class="trophy-icon" src="art/trophy-512.webp?v=20261225f" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
+  return ` <img class="trophy-icon" src="art/trophy-512.webp?v=20261227a" width="512" height="570" alt="${escapeHtml(what)}" title="${escapeHtml(what)}">`;
 }
 
 /** The Trophies panel on the Round tab: one card per trophy, Victor Ludorum first. */
@@ -543,7 +543,7 @@ function renderTrophies(m) {
     const who = held ? t.holders.map(one).join(" &amp; ")
       : `<span class="muted">${t.unavailable ? "Not available" : t.pending ? "Checking…" : t.provisional ? "Not yet earned" : "Not awarded"}</span>`;
     const art = t.key === "victor"
-      ? `<img class="trophy-art" src="art/trophy-512.webp?v=20261225f" width="512" height="570" alt="">` : "";
+      ? `<img class="trophy-art" src="art/trophy-512.webp?v=20261227a" width="512" height="570" alt="">` : "";
     return `
       <div class="record trophy-card${t.key === "victor" ? " trophy-victor" : ""}${t.key === "icarus" ? " trophy-booby" : ""}">
         ${art}
@@ -562,11 +562,11 @@ function renderTrophies(m) {
 function renderRoundCards(m) {
   const el = $("#player-cards-2026");
   const ranked = [...PLAYERS].sort((a, b) => m.roundTotal[b] - m.roundTotal[a]);
-  const leader = ranked[0];
+  const top = m.roundTotal[ranked[0]]; // shared after a new round's first hand
   const sessTotals = m.latestRoundSession ? m.latestRoundSession.perPlayer : null;
 
   el.innerHTML = ranked.map((p) => {
-    const isLeader = p === leader && m.roundTotal[p] > 0;
+    const isLeader = top > 0 && m.roundTotal[p] === top;
     const sess = sessTotals ? sessTotals[p] : 0;
     return `
       <div class="pcard ${isLeader ? "leader" : ""}" style="--pc:${COLORS[p]}">
@@ -876,10 +876,11 @@ function renderEfficiencyTable(m) {
 function renderMiniRound(m) {
   const el = $("#mini-2026");
   const ranked = [...PLAYERS].sort((a, b) => m.roundTotal[b] - m.roundTotal[a]);
-  el.innerHTML = ranked.map((p, i) => `
+  const top = m.roundTotal[ranked[0]];
+  el.innerHTML = ranked.map((p) => `
     <span class="mini-pill">
       <span class="swatch" style="background:${COLORS[p]}"></span>
-      ${i === 0 && m.roundTotal[p] > 0 ? "🏆 " : ""}${escapeHtml(p)} <b>${fmtNum(m.roundTotal[p])}</b>
+      ${top > 0 && m.roundTotal[p] === top ? "🏆 " : ""}${escapeHtml(p)} <b>${fmtNum(m.roundTotal[p])}</b>
     </span>`).join("");
 }
 
@@ -1412,6 +1413,7 @@ function renderNightCheck(m) {
 }
 
 function renderAll(m) {
+  renderRoundLabels(); // the round can move on between refreshes
   renderNightCheck(m);
   renderHeadline(m);
   renderLatestHand(m);
@@ -1489,7 +1491,8 @@ async function refresh({ manual = false } = {}) {
           const d = parseUKDate(r[COL.TIMESTAMP]); return d ? d.getTime() : 0;
         }))
       : 0;
-    const signature = `${rows.length}|${newestTs}`;
+    // The day is part of it: a planned night can open a new round with no new hands.
+    const signature = `${rows.length}|${newestTs}|${new Date().toDateString()}`;
 
     consecutiveErrors = 0;
     backoffUntil = 0;
@@ -1673,4 +1676,4 @@ if (typeof document !== "undefined") {
 
 // Exported for unit testing (no effect in the browser). Re-exported from
 // data.js, which is now the single source of truth for parsing/computing.
-export { buildModel, parseUKDate } from "./data.js?v=20261225f";
+export { buildModel, parseUKDate } from "./data.js?v=20261227a";

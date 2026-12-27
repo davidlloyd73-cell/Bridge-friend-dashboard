@@ -9,6 +9,8 @@ import { readFileSync } from "node:fs";
 const VERSION = readFileSync(new URL("../index.html", import.meta.url), "utf8").match(/app\.js\?v=([0-9a-z]+)/)[1];
 const { CONFIG } = await import(`../config.js?v=${VERSION}`);
 const data = await import(`../data.js?v=${VERSION}`);
+// The real next-session date would open a new round behind these made-up evenings.
+CONFIG.SESSION.NEXT_SESSION = "";
 const T = await import(`../trophies.js?v=${VERSION}`);
 const srs = await import(`../srs.js?v=${VERSION}`);
 const { readLogRows } = await import(`../puzzle-log.js?v=${VERSION}`);

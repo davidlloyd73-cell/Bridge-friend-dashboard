@@ -30,6 +30,8 @@ jobs:
         run: node scripts/test_scoreboard.mjs
       - name: Round trophies
         run: node scripts/test_trophies.mjs
+      - name: One round ending and the next beginning
+        run: node scripts/test_rounds.mjs
       - name: Arranging the hub's windows
         run: node scripts/test_arrange.mjs
       - name: Picture of the day
