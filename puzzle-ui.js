@@ -10,7 +10,7 @@
 import {
   makeProblem, legalBids, bidText, parseCard, cardId, rankStr, SYM, SEAT_NAME,
   TYPES,
-} from "./bridge-puzzle.js?v=20261227a";
+} from "./bridge-puzzle.js?v=20261228a";
 import { CONFIG } from "./config.js?v=20261227a";
 import * as srs from "./srs.js?v=20261227a";
 import { createLog } from "./puzzle-log.js?v=20261227a";
@@ -154,6 +154,7 @@ function suitBlock(p, onPick) {
       b.type = "button";
       b.dataset.card = `${who}:${r}`;
       b.setAttribute("aria-label", `${rankStr(r)} from ${who === "Y" ? "your hand" : "dummy"}`);
+      if (p.leadFrom && p.leadFrom !== who) b.disabled = true; // on lead in the other hand
       b.addEventListener("click", () => onPick(`${who}:${r}`));
       wrap.appendChild(b);
     });
@@ -436,7 +437,7 @@ export function initPuzzle(host, meta) {
     }
 
     if (p.kind === "bid") host.appendChild(biddingBox(p, (c) => answer(c)));
-    else if (p.kind !== "choice") host.appendChild(h("p", "pz-hint muted", p.kind === "suit" ? "Tap the card you'd play first, from either hand." : p.follow !== undefined ? "Tap a card in your hand (you must follow suit)." : "Tap a card in your hand."));
+    else if (p.kind !== "choice") host.appendChild(h("p", "pz-hint muted", p.kind === "suit" ? (p.leadFrom ? `Tap the card you'd lead from ${p.leadFrom === "Y" ? "your hand" : "dummy"}.` : "Tap the card you'd play first, from either hand.") : p.follow !== undefined ? "Tap a card in your hand (you must follow suit)." : "Tap a card in your hand."));
 
     const fb = h("div", "pz-feedback");
     fb.setAttribute("aria-live", "polite");
