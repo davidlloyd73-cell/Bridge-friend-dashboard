@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-28T01:03:07+00:00",
+ "updated": "2026-12-28T11:24:28+00:00",
  "windows": {
   "art": [
+   {
+    "title": "The Year of the Art Book",
+    "url": "https://hyperallergic.com/the-year-of-the-art-book/",
+    "source": "Hyperallergic",
+    "date": "2026-12-28T11:00:00+00:00",
+    "summary": "In 2026, indie presses, novelists, poets, and art workers invited us to return to seemingly well-trodden subjects and take a closer look."
+   },
+   {
+    "title": "Politics, prayers and pin-ups: a celebration of Nigeria’s vibrant truck art",
+    "url": "https://www.theguardian.com/global-development/2026/dec/28/vehicle-art-nigeria-streets-commuters-canvas-decoration-trucks-buses-tricycles-nigerian-life",
+    "source": "The Guardian",
+    "date": "2026-12-28T10:00:17+00:00",
+    "summary": "Commuter’s Canvas is a social media project documenting the decoration of lorries, buses and tricycles that has mirrored life in Nigeria through generationsWhen Ifeoluwa Adegbie started collecting photos of painted…"
+   },
    {
     "title": "‘I’d rather go to prison than let anyone buy my art’: the stubborn genius of Theodore Major, England’s forgotten master",
     "url": "https://www.theguardian.com/artanddesign/2026/dec/27/theodore-major-revival-wigan-forgotten-english-master",
@@ -10,71 +24,57 @@
     "summary": "Major was admired by John Berger and considered superior to LS Lowry – by Lowry himself. But the Wigan-born artist lived in squalor and died relatively unknown. Now though his masterpieces may finally see the lightAt…"
    },
    {
-    "title": "‘It was 1am in Savannah, Georgia – it was almost as if the rose were greeting me’: Ava Wick’s best phone picture",
-    "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/ava-wick-best-phone-picture-savannah-georgia",
-    "source": "The Guardian",
-    "date": "2026-12-26T11:00:20+00:00",
-    "summary": "The photographer spotted the flower peeking out from behind a fence while out with friends in the early hoursMinnesota-born Ava Wick says her current home of Savannah, Georgia, is like an “architectural museum draped in…"
-   },
-   {
     "title": "The Balm of Inspiration",
     "url": "https://hyperallergic.com/the-balm-of-inspiration/",
     "source": "Hyperallergic",
     "date": "2026-12-26T11:00:00+00:00",
     "summary": "The best art, films, books, and memes of 2026, plus our annual list of the 20 Most Powerless People in the Art World."
-   },
-   {
-    "title": "Our Most-Read Stories of 2026",
-    "url": "https://www.artnews.com/list/art-in-america/features/our-most-read-stories-of-1234811188/",
-    "source": "ARTnews",
-    "date": "2026-12-26T10:00:00+00:00",
-    "summary": "Our readers were interested in infrastructure, criticism, cringe, and more."
    }
   ],
   "film": [
    {
-    "title": "David Krumholtz Says He Didn’t Plan to ‘Just Run Away’ and ‘Stop Acting’ After Announcing He’d Put His Career on Hold: ‘I Want Something New For My Life’",
-    "url": "https://variety.com/2026/film/news/david-krumholtz-stop-acting-clarifiy-career-on-hold-1236984831/",
+    "title": "Sundance Competition Film ‘Thirstygirl,’ Executive Produced by Chloé Zhao, Boarded by Paradise City Sales (EXCLUSIVE)",
+    "url": "https://variety.com/2026/film/global/sundance-film-thirstygirl-chloe-zhao-paradise-city-sales-1236984907/",
     "source": "Variety",
-    "date": "2026-12-27T22:46:42+00:00",
-    "summary": "Months after “Supergirl” and “10 Things I Hate About You” star David Krumholtz announced he was putting his acting career on pause, he is now clarifying that he didn’t mean he would “stop acting” and “just run away,”…"
+    "date": "2026-12-28T10:01:00+00:00",
+    "summary": "Paradise City Sales has boarded international sales on “Thirstygirl,” the feature debut of French Filipino Chinese filmmaker Alexandra Qin, starring Brenda Song, Shirley Chen and Ed Harris. Executive produced by…"
    },
    {
-    "title": "Emma Watson Graduates From Oxford With Creative Writing Master’s, Launches Poetry Substack",
-    "url": "https://deadline.com/2026/12/emma-watson-graduates-oxford-creative-writing-launches-substack-1237259082/",
-    "source": "Deadline",
-    "date": "2026-12-27T22:01:38+00:00",
-    "summary": "After 25 years of sharing her onscreen talents with the world, Emma Watson has added writer to her resume with her latest degree. The actress revealed that she recently graduated from Oxford University with a master’s…"
+    "title": "‘Whenever I feel like I’ve lost my direction’: why Kiki’s Delivery Service is my feelgood movie",
+    "url": "https://www.theguardian.com/film/2026/dec/28/kikis-delivery-service-hayao-miyazaki-feelgood-movie",
+    "source": "The Guardian",
+    "date": "2026-12-28T10:00:18+00:00",
+    "summary": "The latest in our series of writers picking their go-to comfort rewatches is a tribute to Hayao Miyazaki’s inspiring fantasyIf you were a young witch tasked with figuring out what your power is, what would you choose?…"
    },
    {
-    "title": "Horror Movies’ Next Wave: What’s Coming In 2027, From Auteur Nightmares To Indie Breakouts",
-    "url": "https://deadline.com/2026/12/horror-movies-2027-release-dates-1236690410/",
-    "source": "Deadline",
-    "date": "2026-12-27T21:30:00+00:00",
-    "summary": "It was another strong year for horror in 2026, with the genre bringing in more than $1 billion at the domestic box office, spearheaded by indie breakouts from Curry Barker with Obsession and Kane Parsons with Backrooms,…"
-   },
-   {
-    "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
-    "url": "https://variety.com/2026/film/news/jack-black-inde-navarrates-obsession-best-actress-oscar-1236984803/",
+    "title": "British Martial Arts Fantasy ‘The Ninth Master’ Lands at Cappu Films for International Sales (EXCLUSIVE)",
+    "url": "https://variety.com/2026/film/asia/british-martial-arts-fantasy-the-ninth-master-cappu-films-1236984919/",
     "source": "Variety",
-    "date": "2026-12-27T20:53:30+00:00",
-    "summary": "Oscar nominations might not be announced for another month, but Jack Black is making his choice for best actress crystal clear. While guesting on Dana Carvey and David Spade’s “Fly on the Wall” podcast, the “School of…"
+    "date": "2026-12-28T09:46:43+00:00",
+    "summary": "“The Ninth Master,” a British martial arts fantasy with a Sikh hero at its center, has landed at Hong Kong-based Cappu Films, which will handle international sales. Actor, filmmaker and martial artist Flex Singh wrote,…"
+   },
+   {
+    "title": "Trump Declares “Precision Strike Against Cuba”; BBC First With News, As POTUS Promises More To Come If Island State “Makes Any Offensive Moves”",
+    "url": "https://deadline.com/2026/12/trump-cuba-attack-cable-news-1237259149/",
+    "source": "Deadline",
+    "date": "2026-12-28T07:54:25+00:00",
+    "summary": "After months of rising tensions and crippling sanctions against Cuba, the United States has struck Havana, Donald Trump declared late Sunday. “At my direction, the United States Military and the United States Southern…"
    }
   ],
   "theatre": [
    {
-    "title": "Burlesque producers issue fresh statement as tour woes continue",
-    "url": "https://www.whatsonstage.com/news/burlesque-producers-issue-fresh-statement-as-tour-woes-continue_1740454/",
+    "title": "Top stage shows touring the UK in 2027",
+    "url": "https://www.whatsonstage.com/news/top-stage-shows-touring-the-uk-in-2027_1736932/",
     "source": "WhatsOnStage",
-    "date": "2026-12-27T17:40:57+00:00",
-    "summary": "Alex Wood| Another blow for the ongoing production ||Tour| [...]\nRead More... from Burlesque producers issue fresh statement as tour woes continue\nThe post Burlesque producers issue fresh statement as tour woes continue…"
+    "date": "2026-12-28T10:30:00+00:00",
+    "summary": "Tanyel Gumushan| They’re coming to you! ||Nationwide|Chicago,Starlight Express,Tours,Victoria Wood [...]\nRead More... from Top stage shows touring the UK in 2027\nThe post Top stage shows touring the UK in 2027 first…"
    },
    {
-    "title": "Last chance saloon: 13 West End shows are closing over eight days",
-    "url": "https://www.whatsonstage.com/news/last-chance-saloon-13-west-end-shows-are-closing-over-eight-days_1738033/",
+    "title": "New musicals set to arrive in 2027",
+    "url": "https://www.whatsonstage.com/news/new-musicals-set-to-arrive-in-2027_1736859/",
     "source": "WhatsOnStage",
-    "date": "2026-12-27T09:00:00+00:00",
-    "summary": "Tanyel Gumushan| Time is running out! ||London| [...]\nRead More... from Last chance saloon: 13 West End shows are closing over eight days\nThe post Last chance saloon: 13 West End shows are closing over eight days first…"
+    "date": "2026-12-28T10:00:00+00:00",
+    "summary": "Tanyel Gumushan| Lots to look forward to! ||Nationwide|Indigo,new musicals,Redcliffe,StarKid,The Greatest Showman [...]\nRead More... from New musicals set to arrive in 2027\nThe post New musicals set to arrive in 2027…"
    },
    {
     "title": "‘Old wrecks in specs still like to have lots of sex’: Fascinating Aïda’s fabulously funny Bawdacious!",
@@ -93,18 +93,18 @@
   ],
   "music": [
    {
-    "title": "Revered pianist is mugged and killed on Christmas Day",
-    "url": "https://slippedisc.com/2026/12/revered-pianist-is-mugged-and-killed-on-christmas-day/?utm_source=rss&utm_medium=rss&utm_campaign=revered-pianist-is-mugged-and-killed-on-christmas-day",
+    "title": "Nigel Kennedy, 70 today",
+    "url": "https://slippedisc.com/2026/12/nigel-kennedy-70-today/?utm_source=rss&utm_medium=rss&utm_campaign=nigel-kennedy-70-today",
     "source": "Slipped Disc",
-    "date": "2026-12-27T17:49:59+00:00",
-    "summary": "The Barcelona pianist Rosa Capilla was attacked on...\nThe post Revered pianist is mugged and killed on Christmas Day appeared first on Slippedisc."
+    "date": "2026-12-28T11:23:29+00:00",
+    "summary": "The bad-boy violinist who has done his best...\nThe post Nigel Kennedy, 70 today appeared first on Slippedisc."
    },
    {
-    "title": "Congress farewells music librarian",
-    "url": "https://slippedisc.com/2026/12/congress-farewells-music-librarian/?utm_source=rss&utm_medium=rss&utm_campaign=congress-farewells-music-librarian",
+    "title": "The pianist who fought off a New York mugger",
+    "url": "https://slippedisc.com/2026/12/the-pianist-who-fought-off-a-new-york-mugger/?utm_source=rss&utm_medium=rss&utm_campaign=the-pianist-who-fought-off-a-new-york-mugger",
     "source": "Slipped Disc",
-    "date": "2026-12-27T14:46:07+00:00",
-    "summary": "Message received: Today we celebrate our extraordinary colleague...\nThe post Congress farewells music librarian appeared first on Slippedisc."
+    "date": "2026-12-28T10:04:10+00:00",
+    "summary": "The death of Bella Davidovich reminded me of...\nThe post The pianist who fought off a New York mugger appeared first on Slippedisc."
    },
    {
     "title": "A murderer, a makeover for Handel and a moshpit – our writers pick their best live classical events of 2026",
@@ -122,6 +122,13 @@
    }
   ],
   "food": [
+   {
+    "title": "The most-read stories on Hot Dinners in 2026",
+    "url": "https://www.hot-dinners.com/2026122415621/Gastroblog/Latest-news/most-read-stories-2026-hot-dinners",
+    "source": "Hot Dinners",
+    "date": "2026-12-28T07:01:14+00:00",
+    "summary": "Read More …"
+   },
    {
     "title": "‘Twelve restaurants from 2026 that shine fluorescently in my mind’ | Grace Dent on restaurants",
     "url": "https://www.theguardian.com/food/2026/dec/27/12-best-restaurants-from-2026-grace-dent-reviews",
@@ -142,16 +149,16 @@
     "source": "Jay Rayner",
     "date": "2026-12-19T05:00:20+00:00",
     "summary": "There was a time when New York put Britain’s beef restaurants to shame. This new steakhouse in the Georgian city shows how far we’ve come"
-   },
-   {
-    "title": "London’s best new restaurants of 2026",
-    "url": "https://www.ft.com/content/89faeeab-5355-493b-875b-7a87ef727f7a?syn-25a6b1a6=1",
-    "source": "Jay Rayner",
-    "date": "2026-12-18T05:00:04+00:00",
-    "summary": "The openings that most impressed the FT’s food writers and editors this year"
    }
   ],
   "well": [
+   {
+    "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
+    "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC News",
+    "date": "2026-12-28T09:09:15+00:00",
+    "summary": "Treatment for the age group is up by more than a third since before the pandemic, according to new NHS analysis."
+   },
    {
     "title": "Hundreds flood streets of London for Critical Mass Christmas Day bike ride – in pictures",
     "url": "https://www.theguardian.com/artanddesign/gallery/2026/dec/26/hundreds-flood-streets-of-london-for-critical-mass-christmas-day-bike-ride-in-pictures",
@@ -172,29 +179,29 @@
     "source": "The Guardian",
     "date": "2026-12-26T07:00:17+00:00",
     "summary": "From County Derry to suburban London, readers share their rambles along rivers, over hills and through ancient woods with stories to tellI hope Santa has brought you decent base layers in preparation for this walk on…"
-   },
-   {
-    "title": "Five ways climate change could affect your teeth and gums",
-    "url": "https://theconversation.com/five-ways-climate-change-could-affect-your-teeth-and-gums-297802",
-    "source": "The Conversation",
-    "date": "2026-12-23T12:31:25+00:00",
-    "summary": "From sugary drinks in a heatwave to flooded dental surgeries, here’s what we know so far about how climate change could affect your oral health."
    }
   ],
   "travel": [
    {
-    "title": "Two police officers seriously injured in M40 crash",
-    "url": "https://www.independent.co.uk/travel/news-and-advice/m40-closed-crash-junction-9-police-b3108856.html",
+    "title": "US airlines banned from Cuban airspace after Trump’s strike on country",
+    "url": "https://www.independent.co.uk/travel/news-and-advice/faa-cuba-airspace-flying-ban-b3109021.html",
     "source": "The Independent",
-    "date": "2026-12-27T16:36:03+00:00",
-    "summary": "A section of the motorway in Oxfordshire has been shut for several hours"
+    "date": "2026-12-28T09:32:02+00:00",
+    "summary": "Trump said that Cuba had been building attack drones there that could threaten the US"
    },
    {
-    "title": "Crete put on Red Code weather alert as storm hits",
-    "url": "https://www.independent.co.uk/travel/europe/crete-red-code-weather-alert-storms-b3108808.html",
+    "title": "Cider, fire and Morris dancing: the boisterous world of England’s winter Wassail ceremonies",
+    "url": "https://www.theguardian.com/travel/2026/dec/28/england-winter-wassail-ceremonies-cider-smoke-morris-dancing",
+    "source": "The Guardian",
+    "date": "2026-12-28T07:00:14+00:00",
+    "summary": "Celebrating with flaming torches, musket fire and copious quantities of mulled cider in Kent. Plus: five more places to take part in one of England’s most extraordinary winter traditionsSlices of toast turn slowly in…"
+   },
+   {
+    "title": "I visited Iceland’s secret adventure hotspot – away from the Golden Circle crowds",
+    "url": "https://www.independent.co.uk/travel/europe/iceland/east-iceland-austurland-winter-adventure-b3107067.html",
     "source": "The Independent",
-    "date": "2026-12-27T12:14:05+00:00",
-    "summary": "The Hellenic National Meteorological Service (EMY) has issued an emergency weather deterioration bulletin, with Crete expected to be worst hit"
+    "date": "2026-12-28T06:00:00+00:00",
+    "summary": "Thousands of visitors travel to Iceland every year, but not many make it to the enchanting Austurland in the east, says Sian Lewis"
    },
    {
     "title": "Finding peace in Oslo: floating saunas, torchlit parades and silent fjord cruises in the home of the Nobel prize",
@@ -202,13 +209,6 @@
     "source": "The Guardian",
     "date": "2026-12-23T07:00:27+00:00",
     "summary": "The district of the Norwegian capital destroyed by a terrorist attack 15 years ago has been reborn as a beacon of hope, with its bustling streets and public artNobody knows for sure why Alfred Nobel decided to ask a…"
-   },
-   {
-    "title": "Winter walking on the Isle of Wight: ‘The famous chalk splinters of the Needles vanish into the mist’",
-    "url": "https://www.theguardian.com/travel/2026/dec/22/winter-walking-isle-of-wight",
-    "source": "The Guardian",
-    "date": "2026-12-22T07:00:59+00:00",
-    "summary": "Without the summer crowds, there’s an understated beauty to the island in winter – perfect for exploring its gentle coastal paths, more challenging rambles and cosy cafesNewtown’s handful of houses and squat church are…"
    }
   ],
   "garden": [
@@ -243,6 +243,20 @@
   ],
   "doom": [
    {
+    "title": "Black Box: The Chatbots | Spirals | Ep 1 – podcast",
+    "url": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast",
+    "source": "The Guardian",
+    "date": "2026-12-28T03:00:08+00:00",
+    "summary": "Around the world, hundreds of people have come to believe they have made extraordinary scientific discoveries with AI chatbots such as ChatGPT, Claude and Gemini. Others say their AI has ‘awakened’ or is leading them to…"
+   },
+   {
+    "title": "Contra Habryka on Banning Awful Dating Posts",
+    "url": "https://www.lesswrong.com/posts/cLaxyqSE6d2qpTqWv/contra-habryka-on-banning-awful-dating-posts",
+    "source": "LessWrong",
+    "date": "2026-12-28T01:23:50+00:00",
+    "summary": "In a short moderator announcement, top-dog Oliver Habryka writes:I never really made an announcement of it because it hasn't come up since then, but this thread half a year ago mentioned an old moderation precedent from…"
+   },
+   {
     "title": "A fishy gamble: LLM agents do as their fellows say, not as they do",
     "url": "https://www.lesswrong.com/posts/QfWsiQWnn3b4KFsJe/a-fishy-gamble-llm-agents-do-as-their-fellows-say-not-as",
     "source": "LessWrong",
@@ -255,24 +269,12 @@
     "source": "The Guardian",
     "date": "2026-12-28T00:39:46+00:00",
     "summary": "President says he will allow ‘misguided legislation’ to advance but will not sign it because it is ‘dangerous’ for USDonald Trump said on Sunday that he will not sign new chip export control legislation, a reversal of…"
-   },
-   {
-    "title": "The best of: First Dog on the Moon cartoons 2026 | First Dog on the Moon",
-    "url": "https://www.theguardian.com/commentisfree/gallery/2026/dec/28/the-best-of-first-dog-on-the-moon-cartoons-2026",
-    "source": "The Guardian",
-    "date": "2026-12-27T23:01:03+00:00",
-    "summary": "Manners! Pervert glasses! Technodystopia! Revisit five of the best strips by the Guardian Australia cartoonistSign up here to get an email whenever First Dog cartoons are publishedGet all your needs met at the First Dog…"
-   },
-   {
-    "title": "Investigating how LoRAs make an LLM better at arithmetic + how numbers are represented",
-    "url": "https://www.lesswrong.com/posts/5GziPfX7iNyipodsk/investigating-how-loras-make-an-llm-better-at-arithmetic-how",
-    "source": "LessWrong",
-    "date": "2026-12-27T22:58:33+00:00",
-    "summary": "Attribution: Nesiacel analysed all experiments and gave research directions. The author (nesiacel) thanks Anthropic for developing and serving Fable 5.2 and Opus 5.6, which designed and executed all experiments.…"
    }
   ]
  },
  "doom_sample": [
+  "Black Box: The Chatbots | Spirals | Ep 1 – podcast Around the world, hundreds of people have come to believe they have made extraordinary scientific discoveries with AI chatbots such as ChatGPT, Claude and Gemini. Others say their AI has ‘awakened’ or is leading them to…",
+  "Contra Habryka on Banning Awful Dating Posts In a short moderator announcement, top-dog Oliver Habryka writes:I never really made an announcement of it because it hasn't come up since then, but this thread half a year ago mentioned an old moderation precedent from…",
   "A fishy gamble: LLM agents do as their fellows say, not as they do This started as a different project, investigating how emergent misalignment spreads through a community of agents, but the result turned out to be a null. The following is something interesting we stumbled upon…",
   "Trump says he will not veto bill to toughen controls on AI chip exports President says he will allow ‘misguided legislation’ to advance but will not sign it because it is ‘dangerous’ for USDonald Trump said on Sunday that he will not sign new chip export control legislation, a reversal of…",
   "The best of: First Dog on the Moon cartoons 2026 | First Dog on the Moon Manners! Pervert glasses! Technodystopia! Revisit five of the best strips by the Guardian Australia cartoonistSign up here to get an email whenever First Dog cartoons are publishedGet all your needs met at the First Dog…",
@@ -282,8 +284,6 @@
   "Ode to a Wedding Last week we learned of what I called the Write Wedding. A bunch of internal experimental OpenAI agents, tasked with optimizing chip software, instead ended up writing poetry, composing music, illustrating stories and…",
   "Ode to a Wedding Last week we learned of what I called the Write Wedding. A bunch of internal experimental OpenAI agents, tasked with optimizing chip software, instead ended up writing poetry, composing music, illustrating stories and…",
   "What reward hacking looks like TL;DR: this post goes through publicly available evidence to argue that recent model behaviors (METR alignment report, OpenAI wedding) are best explained through reward hacking on their internal RLHF proxy.Note: I…",
-  "Steering Toward the Assistant Axis Suppresses Reward Hacking TLDR; We find multiple directions other than \"task badness\" in the residual stream that drives reward hacking. Most notably, steering toward the Assistant Axis suppresses reward hacking without causing failure…",
-  "Britain’s safeguards against AI attacks are too weak | Letters Patrick Cosgrove, Stuart Harrington and Raj Parkash respond to articles on the growing risks of AI and cyber-attacksYour report (Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown,…",
-  "AI-generated words and images require human oversight | Letters Don’t be fooled by posters that favour slick style over meaningful substance, warns Rebecca RothwellLinguists and editors will recognise a parallel between AI-generated takeaway posters (Signs of the times: how AI tools…"
+  "Steering Toward the Assistant Axis Suppresses Reward Hacking TLDR; We find multiple directions other than \"task badness\" in the residual stream that drives reward hacking. Most notably, steering toward the Assistant Axis suppresses reward hacking without causing failure…"
  ]
 }
