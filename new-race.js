@@ -52,7 +52,7 @@
     box.className = "new-race";
     box.setAttribute("aria-labelledby", "new-race-title");
     box.innerHTML =
-      '<img src="art/trophy-512.webp?v=20261227a" width="512" height="570" alt="">' +
+      '<img src="art/trophy-512.webp?v=20261228b" width="512" height="570" alt="">' +
       '<h2 id="new-race-title">A new race starts tonight</h2>' +
       "<p>This is Round 3. Everyone is back to nought, and the first to 50,000 wins.</p>" +
       '<p class="new-race-last">David won Round 2 on the last hand of the night, with 50,070. ' +
