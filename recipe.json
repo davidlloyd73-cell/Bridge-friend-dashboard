@@ -1,28 +1,28 @@
 {
- "name": "Skillet blintzes with lemon, mascarpone and thyme",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Skillet_blintzes_with_lemon_mascarpone_and_thyme.jpg?v=1716188101&width=1000",
- "category": "Breakfast",
+ "name": "Hummus",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Creamy_dreamy_hummus_621c0cf1-fdb9-4e5e-a6e6-93b60a523eac.jpg?v=1716187271&width=1000",
+ "category": "Starters",
  "ingredients": [
-  "125g plain flour",
-  "2 eggs",
-  "300ml whole milk",
-  "70g unsalted butter, melted",
-  "+ Salt",
-  "2 lemons",
-  "75g caster sugar",
-  "1 tbsp lemon juice",
-  "3-4 sprigs thyme, plus 1 tsp picked leaves",
-  "1½ tsp vanilla bean paste",
-  "100g mascarpone",
-  "50g double cream",
-  "130g good-quality lemon curd",
-  "½ tsp icing sugar",
-  "1 tbsp toasted hazelnuts, roughly chopped"
+  "200g dried chickpeas, soaked overnight in plenty of water and ¾ tsp bicarbonate of soda",
+  "OR",
+  "2 tins chickpeas (800g), drained (480g)",
+  "½ tsp bicarbonate of soda (if using dried)",
+  "1 pinch ground cumin",
+  "120–150g tahini",
+  "1 garlic clove, crushed, or more to taste",
+  "1½ tbsp lemon juice, or more to taste",
+  "salt"
  ],
- "slug": "skillet-blintzes-lemon-mascarpone-thyme",
- "url": "https://ottolenghi.co.uk/pages/recipes/skillet-blintzes-lemon-mascarpone-thyme",
+ "slug": "hummus-recipe",
+ "url": "https://ottolenghi.co.uk/pages/recipes/hummus-recipe",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Dried chickpeas: soak, then simmer with bicarbonate of soda for 30 to 50 minutes until very soft, salting and adding cumin near the end. Shake them in the water and skim off the loose skins.",
+  "Tinned chickpeas: rub between two tea towels to loosen the skins, discard them, then simmer 15 minutes with salt and cumin.",
+  "Drain, keeping the water. Blitz the warm chickpeas with the tahini, garlic, lemon juice, ice cubes, a little cooking water and salt.",
+  "Taste and add more tahini, lemon, garlic, salt or water as needed, and keep blitzing for several minutes until very smooth. It thickens as it sits.",
+  "Spread in a shallow bowl with a well in the middle and plenty of olive oil."
+ ],
  "note": "",
- "date": "2026-12-27"
+ "date": "2026-12-28"
 }
