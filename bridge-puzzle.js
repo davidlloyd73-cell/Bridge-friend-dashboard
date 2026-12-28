@@ -5,7 +5,7 @@
 // BIDDING follows Andrew Robson's flip chart (Acol: 12-14 1NT, four-card
 // majors, "Rule of 20" to open, "Rule of 14" to respond at the two level,
 // SQOT for overcalls, "Level of the Fit" over partner's overcall). Card numbers
-// in the explanations refer to that chart. "Tip 2♣" to "Tip 9♣" refer to his
+// in the explanations refer to that chart. "Tip 2♣" to "Tip 10♣" refer to his
 // book "Bridge: A Pack of Do's and Don'ts", one tip per playing card (see
 // ROBSON'S TIPS below).
 //
@@ -1314,6 +1314,7 @@ function genScoring(rand) {
 // Tip 8♣: overcall on a good suit with fewer than opening points (SQOT).
 // Tip 9♣: as declarer in no-trumps, set up your extra tricks before cashing
 //         your top tricks.
+// Tip 10♣: lead high from the shorter length and low from the longer length.
 // =============================================================================
 const TIP2C = "Tip 2♣ · Balanced or unbalanced?";
 const TIP3C = "Tip 3♣ · Two suits of equal length";
@@ -1579,6 +1580,97 @@ function genExtraTricks(rand) {
   };
 }
 
+/** Tip 10♣ — with sequential high cards split between the hands: from the
+ *  hand with the shorter length lead the highest card; from the hand with the
+ *  longer length lead the lowest ("L-L: Lowest-Longest").
+ *
+ *  suitTricks() plays the suit out with no outside entries: whichever hand
+ *  wins a trick must lead the next one, and play stops when the opponents can
+ *  win a round or the hand on lead has no cards left. The opponents hold every
+ *  other card of the suit and throw two of their lowest each round. Returns the
+ *  most tricks for each card the leader could lead first. */
+export function suitTricks(leader, partner) {
+  const ours = new Set([...leader, ...partner]);
+  const opp0 = [];
+  for (let r = 2; r <= 14; r++) if (!ours.has(r)) opp0.push(r);
+  const memo = new Map();
+  const without = (arr, r) => arr.filter((x) => x !== r);
+  // Best tricks from here, `a` on lead, `b` opposite, `opp` the outstanding cards (ascending).
+  const best = (a, b, opp) => {
+    if (!a.length) return 0;
+    const key = `${a}|${b}|${opp.length}`;
+    if (memo.has(key)) return memo.get(key);
+    let m = 0;
+    for (const c of new Set(a)) m = Math.max(m, round(a, b, opp, c));
+    memo.set(key, m);
+    return m;
+  };
+  const round = (a, b, opp, c) => {
+    let m = 0;
+    const replies = b.length ? [...new Set(b)] : [null];
+    for (const d of replies) {
+      const hi = d === null ? c : Math.max(c, d);
+      if (opp.length && opp[opp.length - 1] > hi) continue; // they win: the suit stops
+      const a2 = without(a, c), b2 = d === null ? b : without(b, d), opp2 = opp.slice(2);
+      const more = hi === c ? best(a2, b2, opp2) : best(b2, a2, opp2);
+      m = Math.max(m, 1 + more);
+    }
+    return m;
+  };
+  const out = {};
+  [...new Set(leader)].forEach((c) => { out[c] = round(leader, partner, opp0, c); });
+  return out;
+}
+const TIP10C = "Tip 10♣ · Lowest from the longest";
+function genLowestLongest(rand) {
+  const s = Math.floor(rand() * 4);
+  const n = pick(rand, [3, 4, 4, 5]);
+  const run = [14, 13, 12, 11, 10].slice(0, n);
+  const k = pick(rand, [2, 2, 3]), m = k + 1 + Math.floor(rand() * 3);
+  if (m > 6) return null;
+  const sh = 1 + Math.floor(rand() * Math.min(k, n - 1));
+  if (n - sh > m) return null;
+  const hon = run.slice().sort(() => rand() - 0.5);
+  const spotTop = run[run.length - 1] - 2; // keep spot cards out of the sequence
+  const spots = [];
+  for (let r = 2; r <= spotTop; r++) spots.push(r);
+  for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
+  const need = (k - sh) + (m - (n - sh));
+  if (need > spots.length) return null;
+  const desc = (x) => x.sort((p, q) => q - p);
+  const short = desc([...hon.slice(0, sh), ...spots.slice(0, k - sh)]);
+  const long = desc([...hon.slice(sh), ...spots.slice(k - sh, need)]);
+  if (long[long.length - 1] >= 10) return null; // the long hand needs a low card to lead
+  const fromLong = rand() < 0.6;
+  const [lead, other] = fromLong ? [long, short] : [short, long];
+  const res = suitTricks(lead, other);
+  const most = Math.max(...Object.values(res));
+  const good = lead.filter((r) => res[r] === most);
+  const rule = fromLong ? lead[lead.length - 1] : lead[0];
+  if (!good.includes(rule) || good.length === lead.length || most < m) return null;
+  const worst = Math.min(...Object.values(res));
+  const wrong = lead.find((r) => res[r] === worst);
+  const youShort = rand() < 0.5;
+  const leadWho = (fromLong ? !youShort : youShort) ? "Y" : "D";
+  const leadName = leadWho === "Y" ? "your hand (South)" : "dummy (North)";
+  const otherName = leadWho === "Y" ? "dummy" : "your hand";
+  const tx = (r) => cardText(s, r);
+  const list = (rs) => rs.map(rankStr).join(" ");
+  const even = m > n ? " Assume the opponents' cards divide evenly." : "";
+  const back = otherName === "dummy" ? "Dummy wins with its high card and leads back" : "You win with your high card and lead back";
+  const how = fromLong
+    ? `You're leading from the hand with the longer length (${list(long)}), so lead the lowest card, the ${tx(rule)}, over to the ${list(short)} in ${otherName}. ${back} to the long hand.`
+    : `You're leading from the hand with the shorter length (${list(short)}), so lead the highest card first, the ${tx(rule)}, and keep playing high from the short hand until it runs out, ending in the long hand.`;
+  return {
+    kind: "suit", suit: s, trumps: false, contract: "3NT by South", leadFrom: leadWho,
+    dummyCards: youShort ? long : short, youCards: youShort ? short : long,
+    answers: good.map((r) => `${leadWho}:${r}`), best: `${leadWho}:${rule}`,
+    question: `You are in ${leadName}, with no way back to ${otherName} outside this suit. You want to take all ${m} ${SUIT_NAME[s].slice(0, -1)} tricks.${even} Which card do you lead first?`,
+    why: `${how} That takes all ${m} tricks. Start with the ${tx(wrong)} instead and the suit blocks: you make only ${worst}. Think L-L: Lowest from the Longest, or high from the short. (The same goes when you are missing the ace and knocking it out: lead the queen first from ${SYM[s]}Q 3 opposite ${SYM[s]}K J 10 2.)`,
+    card: TIP10C, tag: "Declarer play", you: 2, declarer: 2, dummySeat: 0,
+  };
+}
+
 // =============================================================================
 // Problem factory
 // =============================================================================
@@ -1620,6 +1712,7 @@ export const TYPES = [
   { key: "fourth", kind: "play", w: 1, make: genFourthHand },
   { key: "suitplay", kind: "play", w: 2, make: genSuitPlay },
   { key: "extratricks", kind: "play", w: 1, make: genExtraTricks },
+  { key: "lowlong", kind: "play", w: 1, make: genLowestLongest },
   { key: "signal", kind: "play", w: 1.5, make: genSignal },
   { key: "scoring", kind: "play", w: 0.7, make: genScoring },
 ];

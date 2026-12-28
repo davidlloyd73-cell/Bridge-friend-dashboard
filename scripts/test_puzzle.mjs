@@ -7,7 +7,7 @@ import {
   openingBidFor, openerAfter1NT, losers, openerAfterRaise, responderSecondBid, openerAfterTransferCont,
   respondTakeout, vs1NT, overOvercall, respond2C, respond2NT, respondPreempt, suitLead,
   weakTwoReply, afterIntervention, signalCard, doubledScore,
-  twoSuitOpening, responderSuitTip, longSuitOver1NT, lightOvercall, openerRebid,
+  twoSuitOpening, responderSuitTip, longSuitOver1NT, lightOvercall, openerRebid, suitTricks,
 } from "../bridge-puzzle.js";
 
 let fails = 0, passes = 0;
@@ -279,6 +279,24 @@ for (let seed = 1; seed <= 300; seed++) {
   const ok = new Set(cards).size === 26 && !both.includes(14) && [13, 12, 11, 10].every((r) => both.includes(r))
     && tops >= 6 && tops <= 8 && [0, 1, 2, 3].every((s) => s === e || p.hand.suits[s][0] === 14 || p.dummyHand.suits[s][0] === 14);
   if (!ok) { fails++; console.log("FAIL 9♣ deal", seed); }
+}
+passes++;
+
+// Tip 10♣: the book's holdings. Best first leads, and how many tricks.
+const bestLeads = (a, b) => { const r = suitTricks(a, b), m = Math.max(...Object.values(r)); return Object.keys(r).filter((c) => r[c] === m).map(Number).sort((x, y) => y - x).join(",") + "=" + m; };
+eq("10♣ (i) from ♥K3 → K, four tricks", bestLeads([13, 3], [14, 12, 11, 2]), "13=4");
+eq("10♣ (i) from ♥AQJ2 → the 2", bestLeads([14, 12, 11, 2], [13, 3]), "2=4");
+eq("10♣ (i) ♥3 first blocks: three tricks", suitTricks([13, 3], [14, 12, 11, 2])[3], 3);
+eq("10♣ (ii) ♠AQ3 opposite KJ42: any first card works (overtaking), so never asked", bestLeads([14, 12, 3], [13, 11, 4, 2]), "14,12,3=4");
+for (let seed = 1; seed <= 500; seed++) {
+  const p = makeProblem(seed, "lowlong");
+  const lead = p.leadFrom === "Y" ? p.youCards : p.dummyCards, other = p.leadFrom === "Y" ? p.dummyCards : p.youCards;
+  const r = Number(p.best.split(":")[1]);
+  const rule = lead.length > other.length ? Math.min(...lead) : Math.max(...lead);
+  const all = new Set([...lead, ...other]);
+  const ok = p && r === rule && p.answers.includes(p.best) && p.answers.length < lead.length
+    && all.size === lead.length + other.length && lead.length !== other.length && p.best.startsWith(p.leadFrom);
+  if (!ok) { fails++; console.log("FAIL 10♣", seed, p && p.best); }
 }
 passes++;
 
