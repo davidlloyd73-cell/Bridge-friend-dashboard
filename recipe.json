@@ -1,28 +1,30 @@
 {
- "name": "Hummus",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Creamy_dreamy_hummus_621c0cf1-fdb9-4e5e-a6e6-93b60a523eac.jpg?v=1716187271&width=1000",
- "category": "Starters",
+ "name": "Harissa-spiced mackerel picnic cake",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Harissa-spiced_mackerel_picnic_cake.jpg?v=1716187314&width=1000",
+ "category": "Mains",
  "ingredients": [
-  "200g dried chickpeas, soaked overnight in plenty of water and ¾ tsp bicarbonate of soda",
-  "OR",
-  "2 tins chickpeas (800g), drained (480g)",
-  "½ tsp bicarbonate of soda (if using dried)",
-  "1 pinch ground cumin",
-  "120–150g tahini",
-  "1 garlic clove, crushed, or more to taste",
-  "1½ tbsp lemon juice, or more to taste",
-  "salt"
+  "750g small to medium new potatoes",
+  "flaky salt and black pepper",
+  "7 eggs",
+  "100g mayonnaise",
+  "1 tbsp dijon mustard",
+  "240g tinned mackerel in olive oil, drained",
+  "4 spring onions, finely sliced",
+  "200g pitted kalamata olives, roughly chopped",
+  "300g cherry tomatoes, halved",
+  "60ml olive oil",
+  "3 tbsp harissa, or less, depending on your taste for spice",
+  "2 tsp maple syrup",
+  "1½ tbsp flat leaf parsley, finely chopped",
+  "1 lemon, finely zested to get 1 tsp; and juiced, to get 1½ tbsp",
+  "1 garlic clove, peeled and crushed",
+  "2 tbsp oil",
+  "1 big pinch flaky salt and black pepper"
  ],
- "slug": "hummus-recipe",
- "url": "https://ottolenghi.co.uk/pages/recipes/hummus-recipe",
+ "slug": "harissa-spiced-mackerel-picnic-cake",
+ "url": "https://ottolenghi.co.uk/pages/recipes/harissa-spiced-mackerel-picnic-cake",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Dried chickpeas: soak, then simmer with bicarbonate of soda for 30 to 50 minutes until very soft, salting and adding cumin near the end. Shake them in the water and skim off the loose skins.",
-  "Tinned chickpeas: rub between two tea towels to loosen the skins, discard them, then simmer 15 minutes with salt and cumin.",
-  "Drain, keeping the water. Blitz the warm chickpeas with the tahini, garlic, lemon juice, ice cubes, a little cooking water and salt.",
-  "Taste and add more tahini, lemon, garlic, salt or water as needed, and keep blitzing for several minutes until very smooth. It thickens as it sits.",
-  "Spread in a shallow bowl with a well in the middle and plenty of olive oil."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-28"
+ "date": "2026-12-29"
 }
