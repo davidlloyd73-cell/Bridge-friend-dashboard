@@ -1,30 +1,29 @@
 {
- "name": "Harissa-spiced mackerel picnic cake",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Harissa-spiced_mackerel_picnic_cake.jpg?v=1716187314&width=1000",
+ "name": "Chicken with potatoes, prunes and pomegranate molasses",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Chicken_with_potatoes_prunes_and_pomegranate_molasses.jpg?v=1716187771&width=1000",
  "category": "Mains",
  "ingredients": [
-  "750g small to medium new potatoes",
-  "flaky salt and black pepper",
-  "7 eggs",
-  "100g mayonnaise",
-  "1 tbsp dijon mustard",
-  "240g tinned mackerel in olive oil, drained",
-  "4 spring onions, finely sliced",
-  "200g pitted kalamata olives, roughly chopped",
-  "300g cherry tomatoes, halved",
-  "60ml olive oil",
-  "3 tbsp harissa, or less, depending on your taste for spice",
-  "2 tsp maple syrup",
-  "1½ tbsp flat leaf parsley, finely chopped",
-  "1 lemon, finely zested to get 1 tsp; and juiced, to get 1½ tbsp",
-  "1 garlic clove, peeled and crushed",
-  "2 tbsp oil",
-  "1 big pinch flaky salt and black pepper"
+  "8 whole chicken legs (ie, each with a drumstick and a thigh; 2kg in all)",
+  "16 medium Charlotte potatoes, peeled (about 800g net)",
+  "3 large onions, peeled and quartered",
+  "120g pitted prunes",
+  "30g grated fresh ginger",
+  "100ml soy sauce",
+  "90ml pomegranate molasses",
+  "1 tbsp maple syrup",
+  "120g sweet mango chutney",
+  "½ tsp whole black peppercorns",
+  "20g oregano sprigs, plus a few picked leaves to garnish"
  ],
- "slug": "harissa-spiced-mackerel-picnic-cake",
- "url": "https://ottolenghi.co.uk/pages/recipes/harissa-spiced-mackerel-picnic-cake",
+ "slug": "chicken-potatoes-prunes-pomegranate-molasses",
+ "url": "https://ottolenghi.co.uk/pages/recipes/chicken-potatoes-prunes-pomegranate-molasses",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Mix everything together and tip into a large casserole.",
+  "Cover and bake at 200°C fan for 10 minutes, then at 180°C fan for two hours, stirring now and then.",
+  "Stir, cover again and rest at least 15 minutes.",
+  "Serve with oregano leaves, a sharp green salad and bread for the juices."
+ ],
  "note": "",
- "date": "2026-12-29"
+ "date": "2026-12-30"
 }

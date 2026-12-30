@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-29T23:34:19+00:00",
+ "updated": "2026-12-30T06:18:09+00:00",
  "windows": {
   "art": [
+   {
+    "title": "Modern Monet, radical Rembrandt and burnished Bauhaus: the best art shows and architecture in 2027",
+    "url": "https://www.theguardian.com/artanddesign/2026/dec/30/the-best-art-shows-and-architecture-in-2027",
+    "source": "The Guardian",
+    "date": "2026-12-30T06:00:12+00:00",
+    "summary": "Unmissable events this coming year include prints from the Dutch master, a renovated archive of the German art and design movement and an exhibition at the Tate that goes far beyond water lilies …• More from the 2027…"
+   },
    {
     "title": "A Year of New York Art",
     "url": "https://hyperallergic.com/a-year-of-new-york-art/",
@@ -22,43 +29,36 @@
     "source": "ARTnews",
     "date": "2026-12-29T22:34:12+00:00",
     "summary": "Trump claimed the White House ballroom “won’t interfere with the current building” that was the East Wing, but new evidence shows plans were already in place to demolish the structure."
-   },
-   {
-    "title": "Russian Culture Campaign Features Art Looted from Kherson, Museum Says",
-    "url": "https://www.artnews.com/art-news/news/russian-culture-campaign-art-looted-kherson-museum-1234811905/",
-    "source": "ARTnews",
-    "date": "2026-12-29T20:56:49+00:00",
-    "summary": "At an event for the campaign, titled \"Boundless Russia,\" organizers allegedly gave foreign nationals booklets illustrated with two looted paintings."
    }
   ],
   "film": [
    {
-    "title": "‘Coyote Vs. Acme’: Read The Screenplay For Samy Burch’s Take On Looney Tunes Meets ‘The Insider’",
-    "url": "https://deadline.com/2026/12/coyote-vs-acme-script-read-the-screenplay-samy-burch-1237259754/",
-    "source": "Deadline",
-    "date": "2026-12-29T23:15:00+00:00",
-    "summary": "Deadline’s Read the Screenplay series spotlighting the scripts behind awards season’s buzziest movies continues with Coyote vs. Acme, which this year became Exhibit A in a case of life imitating art. The Warner Bros…"
-   },
-   {
-    "title": "Marlin “Boots” Southerland’s Cause Of Death Revealed; ‘Yellowstone’ Actor Was 80",
-    "url": "https://deadline.com/2026/12/marlin-southerland-cause-of-death-yellowstone-actor-1237259871/",
-    "source": "Deadline",
-    "date": "2026-12-29T23:08:39+00:00",
-    "summary": "Marlin “Boots” Southerland, who appeared on Yellowstone, died of stomach cancer on Christmas Day, his daughter Tara told TMZ. The stuntman, horseman and real-life cowboy was apparently diagnosed in September, but his…"
-   },
-   {
-    "title": "Seth Rogen’s Mom Slams Author Joyce Carol Oates for Calling Him ‘Thoroughly Unattractive’ in ‘The Invite’: ‘You Are Not a Nice Person!’",
-    "url": "https://variety.com/2026/film/news/seth-rogen-mom-slams-joyce-carol-oates-unattractive-1236985654/",
+    "title": "Marvel Studios Is Developing a ‘Canon Map’ Database So That MCU Screenwriters Can ‘Pull Up, Access and Reference Anything’ in the Franchise",
+    "url": "https://variety.com/2026/film/news/marvel-developing-story-database-screenwriters-franchise-1236985873/",
     "source": "Variety",
-    "date": "2026-12-29T21:32:34+00:00",
-    "summary": "Joyce Carol Oates may be lauded for her literary work, but she’s made an enemy for her film criticism. The author, who sometimes weighs in with movie opinions on X, wrote about “The Invite” on Dec. 28. Although Olivia…"
+    "date": "2026-12-30T03:35:28+00:00",
+    "summary": "If you’ve ever wondered how Marvel’s screenwriters keep track of every character, plot point and storyline within the 39-film franchise, you’re not alone. During a recent episode of the “HUGE Conversations” podcast,…"
    },
    {
-    "title": "Francesca Eastwood Shares a Final Photo She Took of Dad Clint Eastwood Before His Death: ‘We Never Said Goodbye, Just See You Later’",
-    "url": "https://variety.com/2026/film/news/clint-eastwood-final-photo-daughter-francesca-death-1236985546/",
+    "title": "Bomb Cyclone Forecast To Dump More Than Half A Year’s Worth Of Rain On L.A. In Just A Few Days",
+    "url": "https://deadline.com/2026/12/los-angeles-bomb-cyclone-rain-1237259916/",
+    "source": "Deadline",
+    "date": "2026-12-30T03:04:56+00:00",
+    "summary": "El Niño may have finally arrived. ABC7 Chief Meteorologist Dallas Raines warned this evening of an impending “bomb cyclone” set to hit Los Angeles in the next few days. A bomb cyclone would generate an atmospheric river…"
+   },
+   {
+    "title": "Original Doctor Doom Actor Who Appears in ‘Avengers: Doomsday’ Urges Fans to Sign Petition Calling for the Release of 1994’s Shelved ‘Fantastic Four’ Movie",
+    "url": "https://variety.com/2026/film/news/doctor-doom-avengers-doomsday-release-fantastic-four-movie-1236985846/",
     "source": "Variety",
-    "date": "2026-12-29T18:20:46+00:00",
-    "summary": "Francesca Eastwood, the daughter of Clint Eastwood and Frances Fischer, took to Instagram in the aftermath of her father’s death to share one of the final photos she took of the Hollywood icon. Clint Eastwood died at 96…"
+    "date": "2026-12-30T00:35:17+00:00",
+    "summary": "Before there was Robert Downey Jr., there was Joseph Culp — the original Victor Von Doom. Only his portrayal of the supervillain never officially made it to the big screen, since “The Fantastic Four,” the unreleased…"
+   },
+   {
+    "title": "With NFL Playoff Field Nearly Set, Final Weekend Of Regular Season May Not Be Must-See TV",
+    "url": "https://deadline.com/2026/12/nfl-week-18-tv-schedule-playoffs-1237259822/",
+    "source": "Deadline",
+    "date": "2026-12-30T00:15:09+00:00",
+    "summary": "It may be a champagne problem, but a problem nonetheless for the NFL and its media partners. The league, for all its dominance in the ratings and popular culture, is heading toward a final regular-season weekend in…"
    }
   ],
   "theatre": [
@@ -67,14 +67,14 @@
     "url": "https://www.whatsonstage.com/news/productions-wed-love-to-see-return-in-2027_1739795/",
     "source": "WhatsOnStage",
     "date": "2026-12-29T10:30:00+00:00",
-    "summary": "Editorial Staff| The WhatsOnStage editorial team have been making some Christmas wishes! ||Nationwide|A Knights Tale,As You Like It,Sing Street [...]\nRead More... from Productions we’d love to see return in 2027\nThe…"
+    "summary": "Editorial Staff| The WhatsOnStage editorial team have been making some Christmas wishes! ||Nationwide|A Knights Tale,As You Like It,Sing Street [...]Read More... from Productions we’d love to see return in 2027"
    },
    {
     "title": "New plays to watch in 2027",
     "url": "https://www.whatsonstage.com/news/new-plays-to-watch-in-2027_1736931/",
     "source": "WhatsOnStage",
     "date": "2026-12-29T10:00:00+00:00",
-    "summary": "Tanyel Gumushan| Lots to look forward to! ||Nationwide|New Plays,RSC,Young Vic [...]\nRead More... from New plays to watch in 2027\nThe post New plays to watch in 2027 first appeared on WhatsOnStage.com."
+    "summary": "Tanyel Gumushan| Lots to look forward to! ||Nationwide|New Plays,RSC,Young Vic [...]Read More... from New plays to watch in 2027"
    },
    {
     "title": "‘Old wrecks in specs still like to have lots of sex’: Fascinating Aïda’s fabulously funny Bawdacious!",
@@ -243,47 +243,47 @@
   ],
   "doom": [
    {
-    "title": "Open Weights Game Theory as Stepping Stone for Alignment Theory",
-    "url": "https://www.lesswrong.com/posts/BxwnwgFxAdxewGPam/open-weights-game-theory-as-stepping-stone-for-alignment",
-    "source": "LessWrong",
-    "date": "2026-12-29T22:12:04+00:00",
-    "summary": "Epistemic status: I am not an expert in Open Source Game Theory or Mechanistic Estimation, though I have read some of the major prior work on the subjects and chatted with my AIs. It is likely I’m missing something…"
-   },
-   {
-    "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
-    "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
+    "title": "AI growth, rising interest rates and more: five charts that underpin the UK economy in 2027",
+    "url": "https://www.theguardian.com/business/2026/dec/30/ai-interest-rates-uk-economy-2027-iran-war",
     "source": "The Guardian",
-    "date": "2026-12-29T22:09:49+00:00",
-    "summary": "Kailum Graves, who won at least eight awards in 2026, has denied using generative AI, but some of the prize-givers now say they have serious concernsAn Australian writer has been accused of winning a swathe of local and…"
+    "date": "2026-12-30T06:00:13+00:00",
+    "summary": "Britain has been more resilient than expected despite the Iran war, but growth is forecast to slowBritain’s economy defied expectations for a slowdown in 2026 amid the fallout from the conflict in the Middle…"
    },
    {
-    "title": "[Linkpost] Bengio: ‘If you prioritize safety, leave frontier AI companies’",
-    "url": "https://www.lesswrong.com/posts/E5m8tjvreoZCJt5wK/linkpost-bengio-if-you-prioritize-safety-leave-frontier-ai",
+    "title": "Some Observations on RSI",
+    "url": "https://www.lesswrong.com/posts/wgRJRLbh2582CKfgb/some-observations-on-rsi",
     "source": "LessWrong",
-    "date": "2026-12-29T22:09:21+00:00",
-    "summary": "This open letter by Yoshua Bengio was published around two months ago, and I find it weird that no one cross-posted it…"
+    "date": "2026-12-30T05:50:50+00:00",
+    "summary": "Over the past few weeks I summarized my notes from dozens of discussions with people working on recursive self-improvement from different angles, folks at the labs, evaluators and people in DC, and thought it would be…"
    },
    {
-    "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
-    "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+    "title": "What Anthropic Employees Really Think",
+    "url": "https://www.lesswrong.com/posts/GWg4LkvkSrHMNJXFB/what-anthropic-employees-really-think",
+    "source": "LessWrong",
+    "date": "2026-12-30T05:46:39+00:00",
+    "summary": "The following is a list of statements made by Anthropic and its staff about transhumanism, handoverism, successionism, brain emulation, machine consciousness, moral rights for AI, etc. I made this list in an attempt to…"
+   },
+   {
+    "title": "Black Box: The Chatbots | Happy Accident | Ep 3 – podcast",
+    "url": "https://www.theguardian.com/news/audio/2026/dec/30/black-box-the-chatbots-happy-accident-ep-3-podcast",
     "source": "The Guardian",
-    "date": "2026-12-29T21:57:03+00:00",
-    "summary": "Independent researchers discovered Umber Finch tool was quietly collecting information from some Claude accountsAnthropic turned off a fraud-prevention test from its Claude Desktop product that had scanned data on some…"
+    "date": "2026-12-30T03:00:09+00:00",
+    "summary": "Why are AI chatbots pulling so many people down a rabbit hole? Our answer starts with the world’s first-ever chatbot, the strange effect it had on people and the ‘time bomb’ that exploded when ChatGPT was released four…"
    }
   ]
  },
  "doom_sample": [
-  "Open Weights Game Theory as Stepping Stone for Alignment Theory Epistemic status: I am not an expert in Open Source Game Theory or Mechanistic Estimation, though I have read some of the major prior work on the subjects and chatted with my AIs. It is likely I’m missing something…",
-  "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI Kailum Graves, who won at least eight awards in 2026, has denied using generative AI, but some of the prize-givers now say they have serious concernsAn Australian writer has been accused of winning a swathe of local and…",
-  "[Linkpost] Bengio: ‘If you prioritize safety, leave frontier AI companies’ This open letter by Yoshua Bengio was published around two months ago, and I find it weird that no one cross-posted it…",
-  "Anthropic turns off cybersecurity test after AI scanned users’ desktops Independent researchers discovered Umber Finch tool was quietly collecting information from some Claude accountsAnthropic turned off a fraud-prevention test from its Claude Desktop product that had scanned data on some…",
-  "We Should Expect Domestication We are going to be domesticated by AI. We won't be wearing collars and bells, but in a meaningful abstraction of domestication that currently applies to the human-animal relationship, we will be the domesticated (d) and…",
-  "Loebian descent: an algorithm for UDT that doesn't need to know its own source code Disclosures: No AI was used in this post. I'm currently on a 6 month grant from Resolution to do independent research in agent foundations.IntroductionSeveral formalizations of UDT (proof-based, oracle-based, modal) use…",
-  "Tips for Using AI Matchmakers I recently created Wish Network, a website where you can list things you want to happen and AI matchmakes you with other people who have compatible\n      [1]\n     wishes. More than 70 people have tried it out so far,…",
-  "Monthly Roundup #49: December 2026 There will always be one day a month that is not about AI. Right?\nIf you missed the Secular Solstice, it’s not the same on video but here is the 2026 Bay Area Secular Solstice. I hope to write reflections on my…",
-  "Monthly Roundup #49: December 2026 There will always be one day a month that is not about AI. Right? If you missed the Secular Solstice, it’s not the same on video but here is the 2026 Bay Area Secular Solstice. I hope to write reflections … Continue…",
-  "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI Hearing comes as Democrats prepare to regulate artificial intelligence amid mounting concerns over its risksFive of the world’s most prominent technology executives, including Elon Musk, Mark Zuckerberg and Sam Altman,…",
-  "Cyber-attackers steal code linked to Google’s Gemini AI models Gemini 4 Hydrogen and 4 Carbon targeted in hack involving ‘employee credential’, Alphabet-owned company saysGoogle has said hackers have obtained copies of code behind two of its Gemini AI models after a…",
-  "Beyond the UK, 1975 was also a landmark year | Brief letters Making history | Manual labour | On occasion | With relish | Annual downersHelen McCarthy is right to highlight 1975 as a watershed year (The best year, 23 December), but wrong to focus so narrowly on Britain. That year…"
+  "AI growth, rising interest rates and more: five charts that underpin the UK economy in 2027 Britain has been more resilient than expected despite the Iran war, but growth is forecast to slowBritain’s economy defied expectations for a slowdown in 2026 amid the fallout from the conflict in the Middle…",
+  "Some Observations on RSI Over the past few weeks I summarized my notes from dozens of discussions with people working on recursive self-improvement from different angles, folks at the labs, evaluators and people in DC, and thought it would be…",
+  "What Anthropic Employees Really Think The following is a list of statements made by Anthropic and its staff about transhumanism, handoverism, successionism, brain emulation, machine consciousness, moral rights for AI, etc. I made this list in an attempt to…",
+  "Two Reviews of Historical Policy Writing I have a sense that great technical and policy reports exist, and are better than the status quo for AI policy and technical reports, so I am reading some to get a better sense of what's possible. Here are two I read…",
+  "How is automating AI alignment research? (a dialogue) Note: this is intended as a second post for the Pretext Writing sprint challenge https://www.pretextwriting.com/ running Dec 21-Jan 17! Also, I admit my use of Simplicio and Salviati here might not map totally onto what…",
+  "Collusion through conventions An emergent capability that I think is hard to prevent or defend againstThe threat modelFirst, what I mean by collusion is covert coordination between agents that intend to behave in ways that contradict their…",
+  "3D Objects from Kid Drawings We recently got a \n\n3D\nprinter.  Designing prints used to be hard, but it turns out AI\ncan fill in the missing pieces to turn sketches into printable\nobjects.  It's pretty amazing, and Lily made three Christmas…",
+  "Black Box: The Chatbots | Happy Accident | Ep 3 – podcast Why are AI chatbots pulling so many people down a rabbit hole? Our answer starts with the world’s first-ever chatbot, the strange effect it had on people and the ‘time bomb’ that exploded when ChatGPT was released four…",
+  "Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment Paper: https://arxiv.org/abs/2612.37493Thread: https://x.com/_thierry_123/status/2137639288062050613TL;DR: As LLM agents work longer with less supervision, oversight increasingly depends on monitors to detect scheming. …",
+  "Little Creature Guys as a Service Reviewing (and disagreeing with) Seb Krier’s Intelligence as a ResourceOriginally published on Gold TakesIs AI an agent? Is it a tool? Is it a corporation? Is it a scam perpetuated by techies? Is it you and me? Is it…",
+  "Could Chinese IP theft destroy the US AI lead? US AI companies often justify continued AI development by arguing that it is crucial for US national security for US AI models to maintain a substantial lead over Chinese ones. An obvious and widely-discussed flaw in…",
+  "Diligence: a target for superintelligence IntroductionAI companies shouldn’t race to build superintelligence because this would probably lead to a hostile AI takeover. But if they build superintelligence regardless, what is the least bad kind to aim for?My…"
  ]
 }
