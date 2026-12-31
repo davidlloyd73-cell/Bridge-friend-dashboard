@@ -1,29 +1,24 @@
 {
- "name": "Chicken with potatoes, prunes and pomegranate molasses",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Chicken_with_potatoes_prunes_and_pomegranate_molasses.jpg?v=1716187771&width=1000",
+ "name": "Marinated turkey breast with cumin, coriander and white wine",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Marinated_turkey_breast_with_cumin_coriander_and_white_wine.jpg?v=1716187928&width=1000",
  "category": "Mains",
  "ingredients": [
-  "8 whole chicken legs (ie, each with a drumstick and a thigh; 2kg in all)",
-  "16 medium Charlotte potatoes, peeled (about 800g net)",
-  "3 large onions, peeled and quartered",
-  "120g pitted prunes",
-  "30g grated fresh ginger",
-  "100ml soy sauce",
-  "90ml pomegranate molasses",
-  "1 tbsp maple syrup",
-  "120g sweet mango chutney",
-  "½ tsp whole black peppercorns",
-  "20g oregano sprigs, plus a few picked leaves to garnish"
+  "4 tbsp mint leaves",
+  "4 tbsp parsley leaves",
+  "4 tbsp coriander leaves",
+  "1 garlic clove, peeled",
+  "60ml lemon juice",
+  "60ml olive oil",
+  "125ml white wine",
+  "½ tsp ground cumin",
+  "½ tsp salt",
+  "½ tsp black pepper",
+  "½ small organic or free-range turkey breast (about 1kg)"
  ],
- "slug": "chicken-potatoes-prunes-pomegranate-molasses",
- "url": "https://ottolenghi.co.uk/pages/recipes/chicken-potatoes-prunes-pomegranate-molasses",
+ "slug": "marinated-turkey-breast-cumin-coriander-white-wine",
+ "url": "https://ottolenghi.co.uk/pages/recipes/marinated-turkey-breast-cumin-coriander-white-wine",
  "source": "ottolenghi.co.uk",
- "outline": [
-  "Mix everything together and tip into a large casserole.",
-  "Cover and bake at 200°C fan for 10 minutes, then at 180°C fan for two hours, stirring now and then.",
-  "Stir, cover again and rest at least 15 minutes.",
-  "Serve with oregano leaves, a sharp green salad and bread for the juices."
- ],
+ "outline": [],
  "note": "",
- "date": "2026-12-30"
+ "date": "2026-12-31"
 }
