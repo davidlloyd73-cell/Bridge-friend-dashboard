@@ -146,4 +146,35 @@ export const CONFIG = {
     },
     RANGE: "Puzzle log!A:I",
   },
+
+  // ---------------------------------------------------------------------------
+  // THE SITE'S OWN "ADD A HAND" PAGE (enter.html).
+  //
+  // It posts to the SAME Google Form as FORM_URL above, so the sheet, the
+  // dashboard and the totals are unchanged. These are that Form's ids: the long
+  // one from its address (…/forms/d/e/THIS_PART/viewform) and one "entry.N" per
+  // question. If anyone edits the Form's questions these can go stale, and
+  // the page will then say "not on the scoresheet" rather than "✓".
+  //
+  //   • LIVE — false = practice: nothing is sent, a pretend row is added on the
+  //     page only. Only set true once a test against a copy of the Form has
+  //     shown rows arriving. (Running from this computer, localhost, is always
+  //     practice unless the address ends ?live=1.)
+  // ---------------------------------------------------------------------------
+  SCORE_FORM: {
+    LIVE: false,
+    FORM_ID: "1FAIpQLSdtBN0V00g4awbqJ4yPdHRrU4-BrOScOPjCNYjnu3whnkgABA",
+    ENTRY: {
+      hand: "entry.592149045",       // Hand Number
+      player: "entry.1459534124",    // Player
+      hcp: "entry.229247448",        // Point count of hand
+      won: "entry.208953191",        // Did your team win the Auction?  (No skips to Score)
+      declarer: "entry.1891506045",  // Declarer
+      level: "entry.1376192831",     // How Many Tricks did you contract to make?
+      suit: "entry.2098569453",      // In what Suit?
+      tricks: "entry.101692534",     // How Many Tricks did you make?
+      doubled: "entry.664888293",    // Doubled (optional)
+      score: "entry.1029553177",     // Now Many Points did you score?
+    },
+  },
 };

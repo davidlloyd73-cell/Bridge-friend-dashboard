@@ -97,7 +97,7 @@
     draw(pick(day, list.length), 0);
   }
 
-  fetch("pictures.json?v=20261228b")
+  fetch("pictures.json?v=20270101a")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { list = d.pictures; show(); })
     .catch(sorry);

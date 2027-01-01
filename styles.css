@@ -1,4 +1,4 @@
-@import url("tokens.css?v=20261228b");
+@import url("tokens.css?v=20270101a");
 
 /* =============================================================================
    styles.css — Bridge Friends Live Dashboard
@@ -434,6 +434,7 @@ table.standings th .swatch {
   text-decoration: none;
   box-shadow: var(--shadow);
 }
+.btn[hidden] { display: none; }
 .btn:hover { border-color: var(--teal-dim); background: var(--navy-800); }
 .btn-primary { background: var(--gold); color: var(--navy-900); border-color: var(--gold); }
 .btn-primary:hover { filter: brightness(1.08); border-color: var(--gold); }
