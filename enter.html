@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add a hand — Bridge Friends</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0E2338" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)" />
+  <script src="theme.js?v=20270101a"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Spectral:wght@400;600&amp;display=swap" />
+  <link rel="stylesheet" href="tokens.css?v=20270101a" />
+  <link rel="stylesheet" href="enter.css?v=20270101a" />
+  <link rel="preconnect" href="https://sheets.googleapis.com" />
+</head>
+<!-- Made for the slim window beside Trickster: one column, big taps, the
+     scores on the same page so nobody has to switch tabs. enter.js runs it. -->
+<body>
+  <div id="practice-banner" class="practice" hidden>
+    <strong>Practice:</strong> nothing is sent to the scoresheet.
+    <button type="button" id="practice-clear" class="link-btn" hidden>Clear practice hands</button>
+  </div>
+
+  <header class="top">
+    <h1><span class="suit" aria-hidden="true">♠</span> Add a hand</h1>
+    <a class="top-link" href="index.html">Full scores →</a>
+  </header>
+
+  <!-- Who is entering: asked once per device, then just shown. -->
+  <section id="who-pick" class="card" hidden aria-labelledby="who-pick-title">
+    <h2 id="who-pick-title">Who are you?</h2>
+    <p class="muted small">This device will remember.</p>
+    <div class="choices names" id="who-buttons"></div>
+  </section>
+
+  <main id="main" hidden>
+    <p class="as">Entering as <strong id="as-name"></strong> · <button type="button" class="link-btn" id="as-change">change</button></p>
+
+    <!-- Tonight, at a glance (so the dashboard tab isn't needed mid-game). -->
+    <section class="card board" aria-label="Tonight's scores" aria-live="polite">
+      <div class="board-head">
+        <span id="board-title">Tonight</span>
+        <span id="board-status" class="muted small">Loading…</span>
+      </div>
+      <div class="board-grid" id="board"></div>
+      <p class="small muted" id="hand-progress"></p>
+    </section>
+
+    <form id="entry" class="card" novalidate autocomplete="off">
+      <div class="row two">
+        <label class="field">
+          <span class="label">Hand number</span>
+          <span class="stepper">
+            <button type="button" class="step" data-step="hand" data-by="-1" aria-label="One less">−</button>
+            <input id="f-hand" name="hand" inputmode="numeric" pattern="[0-9]*" />
+            <button type="button" class="step" data-step="hand" data-by="1" aria-label="One more">+</button>
+          </span>
+        </label>
+        <label class="field">
+          <span class="label">Your points (HCP)</span>
+          <input id="f-hcp" name="hcp" inputmode="numeric" pattern="[0-9]*" placeholder="0–37" />
+        </label>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">Did your side win the auction?</legend>
+        <div class="choices" data-group="won">
+          <button type="button" data-value="Yes">Yes</button>
+          <button type="button" data-value="No">No</button>
+        </div>
+      </fieldset>
+
+      <div id="contract" hidden>
+        <fieldset class="field">
+          <legend class="label">Declarer</legend>
+          <div class="choices names" data-group="declarer" id="declarer-buttons"></div>
+        </fieldset>
+        <fieldset class="field">
+          <legend class="label">Contract</legend>
+          <div class="choices levels" data-group="level">
+            <button type="button" data-value="1">1</button><button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button><button type="button" data-value="4">4</button>
+            <button type="button" data-value="5">5</button><button type="button" data-value="6">6</button>
+            <button type="button" data-value="7">7</button>
+          </div>
+          <div class="choices suits" data-group="suit">
+            <button type="button" data-value="Clubs" aria-label="Clubs">♣</button>
+            <button type="button" data-value="Diamonds" aria-label="Diamonds" class="red">♦</button>
+            <button type="button" data-value="Hearts" aria-label="Hearts" class="red">♥</button>
+            <button type="button" data-value="Spades" aria-label="Spades">♠</button>
+            <button type="button" data-value="No Trumps" aria-label="No Trumps">NT</button>
+          </div>
+        </fieldset>
+        <div class="row two">
+          <fieldset class="field">
+            <legend class="label">Doubled?</legend>
+            <div class="choices small-choices" data-group="doubled">
+              <button type="button" data-value="No">No</button>
+              <button type="button" data-value="Doubled">X</button>
+              <button type="button" data-value="Redoubled">XX</button>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span class="label">Tricks made</span>
+            <span class="stepper">
+              <button type="button" class="step" data-step="tricks" data-by="-1" aria-label="One fewer">−</button>
+              <input id="f-tricks" name="tricks" inputmode="numeric" pattern="[0-9]*" />
+              <button type="button" class="step" data-step="tricks" data-by="1" aria-label="One more">+</button>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="label">Points you scored</span>
+        <input id="f-score" name="score" inputmode="numeric" pattern="[0-9]*" placeholder="0 if the other side scored" />
+      </label>
+
+      <p class="filled small" id="filled-note" hidden></p>
+      <div class="problems" id="problems" role="alert" hidden></div>
+
+      <button type="submit" class="send" id="send">Send hand</button>
+      <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <p class="foot small muted">
+      Something not working? Use the <a id="backup-link" href="#" target="_blank" rel="noopener">old Google Form</a>.
+      Mistakes are fixed in the Google Sheet, as before.
+    </p>
+  </main>
+
+  <script type="module" src="enter.js?v=20270101a"></script>
+</body>
+</html>
