@@ -1,24 +1,28 @@
 {
- "name": "Marinated turkey breast with cumin, coriander and white wine",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Marinated_turkey_breast_with_cumin_coriander_and_white_wine.jpg?v=1716187928&width=1000",
+ "name": "Chilli braised tomatoes and beans",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Chilli_braised_tomatoes_and_beans.jpg?v=1718207823&width=1000",
  "category": "Mains",
  "ingredients": [
-  "4 tbsp mint leaves",
-  "4 tbsp parsley leaves",
-  "4 tbsp coriander leaves",
-  "1 garlic clove, peeled",
-  "60ml lemon juice",
-  "60ml olive oil",
-  "125ml white wine",
-  "½ tsp ground cumin",
-  "½ tsp salt",
-  "½ tsp black pepper",
-  "½ small organic or free-range turkey breast (about 1kg)"
+  "250g cherry tomatoes",
+  "1 tin cannellini beans, drained and rinsed (240g)",
+  "4-5 thyme sprigs, leaves picked",
+  "3 garlic cloves, thinly sliced",
+  "50g pitted black olives",
+  "1 tsp Ottolenghi aleppo and other chillis blend",
+  "½ tsp Ottolenghi sweet and smokey spice blend",
+  "1 tbsp sherry vinegar",
+  "120ml olive oil",
+  "10g basil leaves, roughly torn, for serving",
+  "flaked sea salt and freshly cracked black pepper"
  ],
- "slug": "marinated-turkey-breast-cumin-coriander-white-wine",
- "url": "https://ottolenghi.co.uk/pages/recipes/marinated-turkey-breast-cumin-coriander-white-wine",
+ "slug": "chilli-braised-tomatoes-beans",
+ "url": "https://ottolenghi.co.uk/pages/recipes/chilli-braised-tomatoes-beans",
  "source": "ottolenghi.co.uk",
- "outline": [],
+ "outline": [
+  "Put half the tomatoes whole in a shallow oven dish and halve the rest.",
+  "Add everything else except the basil, season and mix.",
+  "Bake at 180°C fan for 30 minutes, then stir in the basil."
+ ],
  "note": "",
- "date": "2026-12-31"
+ "date": "2027-01-01"
 }
