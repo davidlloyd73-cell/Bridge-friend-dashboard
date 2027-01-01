@@ -262,7 +262,7 @@
    "venue": "Noël Coward Theatre",
    "starts": "2027-04-17",
    "ends": "2027-08-07",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-animals-come-to-the-table-111474982/": {
    "title": "The Animals Come To The Table",
@@ -273,11 +273,11 @@
   },
   "https://officiallondontheatre.com/show/august-osage-county-111475259/": {
    "title": "August: Osage County",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/austentatious-improvised-jane-austen-novel-111436863/": {
    "title": "Austentatious: An Improvised Jane Austen Novel",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/avenue-q-111466206/": {
    "title": "Avenue Q",
@@ -291,22 +291,22 @@
    "venue": "The Other Palace",
    "starts": "2027-04-11",
    "ends": "2027-07-04",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/ballet-icons-gala-111474681/": {
    "title": "Ballet Icons Gala 2027",
    "venue": "London Coliseum",
    "starts": "2027-02-21",
    "ends": "2027-02-22",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/ballet-shoes-111449136/": {
    "title": "Ballet Shoes",
+   "kids": true,
    "venue": "Sadler’s Wells",
    "starts": "2027-08-25",
    "ends": "2027-09-11",
-   "checked": "2026-12-25",
-   "kids": true
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/beetlejuice-the-musical-111465049/": {
    "title": "Beetlejuice The Musical",
@@ -320,14 +320,14 @@
    "venue": "Lyric Hammersmith",
    "starts": "2027-06-18",
    "ends": "2027-07-17",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/berlin-111473748/": {
    "title": "Berlin",
    "venue": "Kiln Theatre",
    "starts": "2027-03-10",
    "ends": "2027-04-17",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/bill-bailey-vaudevillean-111470391/": {
    "title": "Bill Bailey: Vaudevillean",
@@ -338,7 +338,7 @@
   },
   "https://officiallondontheatre.com/show/billy-elliot-the-musical-111472396/": {
    "title": "Billy Elliot The Musical",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/black-colour-voice-111447857/": {
    "title": "Black Is The Color Of My Voice",
@@ -349,32 +349,32 @@
   },
   "https://officiallondontheatre.com/show/the-book-of-mormon-157833/": {
    "title": "The Book Of Mormon",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-book-thief-111478532/": {
    "title": "The Book Thief",
    "venue": "Lyric Hammersmith",
    "starts": "2027-07-26",
    "ends": "2027-08-28",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/breaking-the-waves-111473023/": {
    "title": "Breaking The Waves",
    "venue": "London Coliseum",
    "starts": "2027-02-13",
    "ends": "2027-02-25",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/brocks-mill-111478526/": {
    "title": "Brock’s Mill",
    "venue": "Lyric Hammersmith",
    "starts": "2027-05-14",
    "ends": "2027-06-05",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/cabaret-111429752/": {
    "title": "Cabaret",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-captain-111479212/": {
    "title": "The Captain",
@@ -388,21 +388,21 @@
    "venue": "Sadler’s Wells",
    "starts": "2027-04-07",
    "ends": "2027-04-17",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/ceilidh-111474916/": {
    "title": "Ceilidh",
    "venue": "Shoreditch Town Hall",
    "starts": "2026-12-28",
    "ends": "2027-02-28",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/charlie-and-the-chocolate-factory-111476525/": {
    "title": "Charlie And The Chocolate Factory",
    "venue": "London Coliseum",
    "starts": "2027-06-04",
    "ends": "2027-09-18",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-cherry-orchard-111472380/": {
    "title": "The Cherry Orchard",
@@ -413,7 +413,7 @@
   },
   "https://officiallondontheatre.com/show/choir-of-man-tickets-111429032/": {
    "title": "The Choir Of Man",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/christmas-carol-goes-wrong-111474261/": {
    "title": "Christmas Carol Goes Wrong",
@@ -424,11 +424,11 @@
   },
   "https://officiallondontheatre.com/show/cinderella-111478903/": {
    "title": "Cinderella",
-   "kids": true,
    "venue": "Lyric Hammersmith",
    "starts": "2026-12-26",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/cinderella-buttons-undone-111476093/": {
    "title": "Cinderella: Buttons Undone!",
@@ -439,11 +439,11 @@
   },
   "https://officiallondontheatre.com/show/cirque-alice-111477273/": {
    "title": "Cirque Alice",
-   "kids": true,
    "venue": "Southbank Centre",
    "starts": "2026-12-26",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/club-nvrlnd-111477915/": {
    "title": "Club Nvrlnd",
@@ -454,21 +454,21 @@
   },
   "https://officiallondontheatre.com/show/come-alive-111446665/": {
    "title": "Come Alive! The Greatest Showman Circus Spectacular",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/damage-control-111479888/": {
    "title": "Damage Control",
    "venue": "Kiln Theatre",
    "starts": "2027-05-05",
    "ends": "2027-06-12",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/death-note-the-musical-111470448/": {
    "title": "Death Note The Musical",
    "venue": "Barbican Theatre",
    "starts": "2027-03-23",
    "ends": "2027-05-15",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/derren-brown-only-human-111474491/": {
    "title": "Derren Brown: Only Human",
@@ -479,15 +479,15 @@
   },
   "https://officiallondontheatre.com/show/devil-wears-prada-111442287/": {
    "title": "The Devil Wears Prada",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/dick-whittington-and-his-cat-111476632/": {
    "title": "Dick Whittington And His Cat",
-   "kids": true,
    "venue": "King’s Head Theatre",
    "starts": "2026-12-26",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/dick-whittington-adults-only-111476635/": {
    "title": "Dick Whittington: Adults Only",
@@ -501,11 +501,11 @@
    "venue": "Prince Edward Theatre",
    "starts": "2027-01-19",
    "ends": "2027-04-24",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/disneys-the-lion-king-92712/": {
    "title": "Disney’s The Lion King",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/ebony-scrooge-zoonation-111450058/": {
    "title": "Ebony Scrooge",
@@ -519,69 +519,69 @@
    "venue": "Barbican Theatre",
    "starts": "2027-06-10",
    "ends": "2027-09-05",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/frankenstein-111476918/": {
    "title": "Frankenstein",
    "venue": "Rose Theatre",
    "starts": "2027-04-16",
    "ends": "2027-05-08",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/gianni-schicchi-or-where-theres-a-will-111479218/": {
    "title": "Gianni Schicchi (Or Where There’s A Will)",
    "venue": "Park Theatre",
    "starts": "2027-04-14",
    "ends": "2027-05-08",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/global-majority-111474182/": {
    "title": "Global Majority",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-guilty-111478069/": {
    "title": "The Guilty",
    "venue": "Harold Pinter Theatre",
    "starts": "2027-01-16",
    "ends": "2027-04-03",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/hadestown-111440588/": {
    "title": "Hadestown",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/hamilton-tickets-366811/": {
    "title": "Hamilton",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/happy-days-111480211/": {
    "title": "Happy Days",
    "venue": "Lyric Hammersmith",
    "starts": "2027-03-10",
    "ends": "2027-04-03",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/harry-potter-and-the-cursed-child-tickets-347931/": {
    "title": "Harry Potter And The Cursed Child",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/high-school-musical-111473306/": {
    "title": "High School Musical",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-history-boys-111478178/": {
    "title": "The History Boys",
    "venue": "Theatre Royal Haymarket",
    "starts": "2027-04-10",
    "ends": "2027-07-24",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-humans-111478678/": {
    "title": "The Humans",
    "venue": "Theatre Royal Haymarket",
    "starts": "2027-10-30",
    "ends": "2028-01-29",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/the-hunger-games-on-stage-111466358/": {
    "title": "The Hunger Games: On Stage",
@@ -687,11 +687,11 @@
   },
   "https://officiallondontheatre.com/show/the-little-match-girl-111473713/": {
    "title": "The Little Match Girl",
-   "kids": true,
    "venue": "Wilton’s Music Hall",
    "starts": "2026-12-28",
    "ends": "2027-01-02",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/the-lives-of-others-111473908/": {
    "title": "The Lives Of Others",
@@ -716,11 +716,11 @@
   },
   "https://officiallondontheatre.com/show/mark-thompsons-spectacular-science-show-111479343/": {
    "title": "Mark Thompson’s Spectacular Science Show",
-   "kids": true,
    "venue": "The Arts at Marble Arch",
    "starts": "2027-01-30",
    "ends": "2027-01-31",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/matilda-the-musical-116048/": {
    "title": "Matilda The Musical",
@@ -844,11 +844,11 @@
   },
   "https://officiallondontheatre.com/show/the-nutcracker-and-the-mouse-king-111478695/": {
    "title": "The Nutcracker And The Mouse King",
-   "kids": true,
    "venue": "Soho Theatre Walthamstow",
    "starts": "2026-12-27",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/oh-mary-111465023/": {
    "title": "Oh, Mary!",
@@ -908,11 +908,11 @@
   },
   "https://officiallondontheatre.com/show/peppa-pigs-big-family-show-111448875/": {
    "title": "Peppa Pig’s Big Family Show!",
-   "kids": true,
    "venue": "Theatre Royal Haymarket",
    "starts": "2026-12-27",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/peter-pan-111468368/": {
    "title": "Peter Pan",
@@ -927,11 +927,11 @@
   },
   "https://officiallondontheatre.com/show/pinocchio-111475023/": {
    "title": "Pinocchio",
-   "kids": true,
    "venue": "Shakespeare’s Globe",
    "starts": "2026-12-27",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/the-play-that-goes-wrong-228430/": {
    "title": "The Play That Goes Wrong",
@@ -1000,19 +1000,19 @@
   },
   "https://officiallondontheatre.com/show/room-broom-111445705/": {
    "title": "Room On The Broom",
-   "kids": true,
    "venue": "Lyric Theatre",
    "starts": "2026-12-27",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/santas-first-christmas-111477710/": {
    "title": "Santa’s First Christmas",
-   "kids": true,
    "venue": "Unicorn Theatre",
    "starts": "2026-12-27",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/the-seagull-111474965/": {
    "title": "The Seagull",
@@ -1052,11 +1052,11 @@
   },
   "https://officiallondontheatre.com/show/the-smartest-giant-in-town-111473985/": {
    "title": "The Smartest Giant In Town",
-   "kids": true,
    "venue": "St Martin’s Theatre",
    "starts": "2026-12-26",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/the-snail-and-the-whale-111480077/": {
    "title": "The Snail And The Whale",
@@ -1068,11 +1068,11 @@
   },
   "https://officiallondontheatre.com/show/the-snowman-111476363/": {
    "title": "The Snowman",
-   "kids": true,
    "venue": "Peacock Theatre",
    "starts": "2026-12-26",
    "ends": "2027-01-03",
-   "checked": "2027-01-01"
+   "checked": "2027-01-01",
+   "kids": true
   },
   "https://officiallondontheatre.com/show/solo-111480237/": {
    "title": "Solo",
@@ -1085,14 +1085,14 @@
    "title": "Sophie’s Surprise Christmas Party",
    "venue": "Underbelly Boulevard",
    "ends": "2027-01-10",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/speculations-111477147/": {
    "title": "Speculations",
    "venue": "Marylebone Theatre",
    "starts": "2026-12-27",
    "ends": "2027-01-17",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/spitfire-girls-111477606/": {
    "title": "Spitfire Girls",
@@ -1103,11 +1103,11 @@
   },
   "https://officiallondontheatre.com/show/stick-man-111448268/": {
    "title": "Stick Man",
+   "kids": true,
    "venue": "Bloomsbury Theatre",
    "starts": "2026-12-27",
    "ends": "2027-01-03",
-   "checked": "2026-12-31",
-   "kids": true
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/swan-lake-111476620/": {
    "title": "Swan Lake",
@@ -1207,11 +1207,11 @@
   },
   "https://officiallondontheatre.com/show/wind-in-the-willows-111477265/": {
    "title": "The Wind In The Willows",
+   "kids": true,
    "venue": "Rose Theatre",
    "starts": "2026-12-26",
    "ends": "2027-01-03",
-   "checked": "2026-12-31",
-   "kids": true
+   "checked": "2027-01-01"
   },
   "https://officiallondontheatre.com/show/witness-for-the-prosecution-397188/": {
    "title": "Witness For The Prosecution",
