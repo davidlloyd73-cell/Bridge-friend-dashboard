@@ -1,28 +1,30 @@
 {
- "name": "Chilli braised tomatoes and beans",
- "image": "https://ottolenghi.co.uk/cdn/shop/files/Chilli_braised_tomatoes_and_beans.jpg?v=1718207823&width=1000",
+ "name": "Ginger egg fried rice",
+ "image": "https://ottolenghi.co.uk/cdn/shop/files/Ginger_egg_fried_rice.jpg?v=1716838512&width=1000",
  "category": "Mains",
  "ingredients": [
-  "250g cherry tomatoes",
-  "1 tin cannellini beans, drained and rinsed (240g)",
-  "4-5 thyme sprigs, leaves picked",
-  "3 garlic cloves, thinly sliced",
-  "50g pitted black olives",
-  "1 tsp Ottolenghi aleppo and other chillis blend",
-  "½ tsp Ottolenghi sweet and smokey spice blend",
-  "1 tbsp sherry vinegar",
-  "120ml olive oil",
-  "10g basil leaves, roughly torn, for serving",
-  "flaked sea salt and freshly cracked black pepper"
+  "2 tbsp olive oil",
+  "25g piece fresh ginger, peeled and finely grated",
+  "4 garlic cloves, peeled and crushed",
+  "⅛ tsp aleppo chilli",
+  "30g unsalted butter",
+  "1 large leek (or 2 smaller ones), trimmed, cut in half lengthways and then into 2cm-thick half-moons (250g net weight)",
+  "salt",
+  "250g packet pre-cooked jasmine rice (or leftover cooked rice)",
+  "1 spring onion, trimmed and finely sliced",
+  "2 tsp soy sauce",
+  "1 tsp toasted sesame oil",
+  "1 large egg"
  ],
- "slug": "chilli-braised-tomatoes-beans",
- "url": "https://ottolenghi.co.uk/pages/recipes/chilli-braised-tomatoes-beans",
+ "slug": "ginger-egg-fried-rice",
+ "url": "https://ottolenghi.co.uk/pages/recipes/ginger-egg-fried-rice",
  "source": "ottolenghi.co.uk",
  "outline": [
-  "Put half the tomatoes whole in a shallow oven dish and halve the rest.",
-  "Add everything else except the basil, season and mix.",
-  "Bake at 180°C fan for 30 minutes, then stir in the basil."
+  "Cook the ginger and garlic slowly in oil for 15 to 18 minutes until crisp and golden, add the chilli and spread out on a plate.",
+  "Soften the leek in butter and oil, then turn the heat up, add the cooked rice and let it brown in patches for 4 to 5 minutes. Stir in the spring onion, soy and sesame oil.",
+  "Fry the egg, scattering the crisp ginger mix over the white, until the white is set and the yolk runny.",
+  "Serve the rice with the egg on top."
  ],
  "note": "",
- "date": "2027-01-01"
+ "date": "2027-01-02"
 }
